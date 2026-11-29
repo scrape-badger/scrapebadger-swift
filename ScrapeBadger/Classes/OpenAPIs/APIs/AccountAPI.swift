@@ -33,7 +33,7 @@ open class AccountAPI {
     /**
      Get account info
      - GET /v1/account/me
-     - Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+     - Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth

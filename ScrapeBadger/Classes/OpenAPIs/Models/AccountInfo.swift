@@ -10,23 +10,23 @@ import Foundation
 import AnyCodable
 #endif
 
-/** Account information response. */
+/** Account information response: credit balances and max concurrency. */
 public struct AccountInfo: Codable, JSONEncodable, Hashable {
 
     public var creditsBalance: Int
     public var subscriptionCreditsBalance: Int
     public var totalCreditsBalance: Int
-    public var tier: String?
-    public var rateLimitPerMinute: Int?
+    public var maxConcurrency: Int
+    public var concurrentRequests: Int
     public var subscription: SubscriptionInfo?
     public var agentTrial: AgentTrialInfo?
 
-    public init(creditsBalance: Int, subscriptionCreditsBalance: Int, totalCreditsBalance: Int, tier: String?, rateLimitPerMinute: Int?, subscription: SubscriptionInfo? = nil, agentTrial: AgentTrialInfo? = nil) {
+    public init(creditsBalance: Int, subscriptionCreditsBalance: Int, totalCreditsBalance: Int, maxConcurrency: Int, concurrentRequests: Int, subscription: SubscriptionInfo? = nil, agentTrial: AgentTrialInfo? = nil) {
         self.creditsBalance = creditsBalance
         self.subscriptionCreditsBalance = subscriptionCreditsBalance
         self.totalCreditsBalance = totalCreditsBalance
-        self.tier = tier
-        self.rateLimitPerMinute = rateLimitPerMinute
+        self.maxConcurrency = maxConcurrency
+        self.concurrentRequests = concurrentRequests
         self.subscription = subscription
         self.agentTrial = agentTrial
     }
@@ -35,8 +35,8 @@ public struct AccountInfo: Codable, JSONEncodable, Hashable {
         case creditsBalance = "credits_balance"
         case subscriptionCreditsBalance = "subscription_credits_balance"
         case totalCreditsBalance = "total_credits_balance"
-        case tier
-        case rateLimitPerMinute = "rate_limit_per_minute"
+        case maxConcurrency = "max_concurrency"
+        case concurrentRequests = "concurrent_requests"
         case subscription
         case agentTrial = "agent_trial"
     }
@@ -48,8 +48,8 @@ public struct AccountInfo: Codable, JSONEncodable, Hashable {
         try container.encode(creditsBalance, forKey: .creditsBalance)
         try container.encode(subscriptionCreditsBalance, forKey: .subscriptionCreditsBalance)
         try container.encode(totalCreditsBalance, forKey: .totalCreditsBalance)
-        try container.encode(tier, forKey: .tier)
-        try container.encode(rateLimitPerMinute, forKey: .rateLimitPerMinute)
+        try container.encode(maxConcurrency, forKey: .maxConcurrency)
+        try container.encode(concurrentRequests, forKey: .concurrentRequests)
         try container.encodeIfPresent(subscription, forKey: .subscription)
         try container.encodeIfPresent(agentTrial, forKey: .agentTrial)
     }

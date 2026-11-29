@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **requestId** | **String** |  | 
 **batchId** | **String** |  | 
 **status** | **Int** | The call&#39;s own HTTP status. | 
-**headers** | **[String: String]** | The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier). | 
+**headers** | **[String: String]** | The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms). | 
 **resultUrl** | **String** |  | 
 **resultExpiresAt** | **Int** | Unix time. | 
 **bodySize** | **Int** |  | 

@@ -21,7 +21,7 @@ public struct WebhookEvent: Codable, JSONEncodable, Hashable {
     public var batchId: String?
     /** The call's own HTTP status. */
     public var status: Int
-    /** The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier). */
+    /** The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms). */
     public var headers: [String: String]
     public var resultUrl: String?
     /** Unix time. */

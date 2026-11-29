@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 **creditsBalance** | **Int** |  | 
 **subscriptionCreditsBalance** | **Int** |  | 
 **totalCreditsBalance** | **Int** |  | 
-**tier** | **String** |  | 
-**rateLimitPerMinute** | **Int** |  | 
+**maxConcurrency** | **Int** |  | 
+**concurrentRequests** | **Int** |  | 
 **subscription** | [**SubscriptionInfo**](SubscriptionInfo.md) |  | [optional] 
 **agentTrial** | [**AgentTrialInfo**](AgentTrialInfo.md) |  | [optional] 
 
