@@ -574,6 +574,7 @@ Class | Method | HTTP request | Description
 *TwitterAPI* | [**twitterSearchCommunities**](docs/TwitterAPI.md#twittersearchcommunities) | **GET** /v1/twitter/communities/search | Search communities
 *TwitterAPI* | [**twitterSearchListTweets**](docs/TwitterAPI.md#twittersearchlisttweets) | **GET** /v1/twitter/lists/{list_id}/search_tweets | Search list tweets
 *TwitterAPI* | [**twitterSearchPlaces**](docs/TwitterAPI.md#twittersearchplaces) | **GET** /v1/twitter/geo/search | Search places
+*TwitterAPI* | [**twitterSearchTweetsAcrossCommunities**](docs/TwitterAPI.md#twittersearchtweetsacrosscommunities) | **GET** /v1/twitter/communities/search_tweets | Search tweets across communities
 *TwitterAPI* | [**twitterSearchUsers**](docs/TwitterAPI.md#twittersearchusers) | **GET** /v1/twitter/users/search_users | Search users
 *TwitterAPI* | [**twitterTestWebhookDelivery**](docs/TwitterAPI.md#twittertestwebhookdelivery) | **POST** /v1/twitter/stream/webhooks/test | Test webhook delivery
 *TwitterAPI* | [**twitterTwitterScraperHealthCheck**](docs/TwitterAPI.md#twittertwitterscraperhealthcheck) | **GET** /v1/twitter/health | Twitter scraper health check
