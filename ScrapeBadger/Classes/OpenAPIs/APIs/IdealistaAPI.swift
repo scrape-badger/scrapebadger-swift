@@ -223,7 +223,7 @@ open class IdealistaAPI {
     /**
      Get listing engagement stats
      - GET /v1/idealista/properties/{property_code}/stats
-     - Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+     - Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing's own advertiser; for any other listing the answer is an unbilled 404.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth

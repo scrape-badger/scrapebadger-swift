@@ -18,7 +18,9 @@ public struct BraveResponse: Codable, JSONEncodable, Hashable {
     public var safeSearch: String
     public var resultCount: Int
     public var results: [BraveResult]
+    /** How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`. */
     public var queryInfo: [String: AnyCodable]
+    /** The Brave Search results page for the same request. */
     public var sourceUrl: String
     public var fetchedAt: String
     public var fetchedUtc: Double

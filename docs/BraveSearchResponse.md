@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **safeSearch** | **String** |  | 
 **resultCount** | **Int** |  | 
 **results** | [BraveResult] |  | 
-**queryInfo** | **[String: AnyCodable]** |  | 
-**sourceUrl** | **String** |  | 
+**queryInfo** | **[String: AnyCodable]** | How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the &#x60;applied_preferences&#x60;. | 
+**sourceUrl** | **String** | The Brave Search results page for the same request. | 
 **fetchedAt** | **String** |  | 
 **fetchedUtc** | **Double** |  | 
 **page** | **Int** |  | 

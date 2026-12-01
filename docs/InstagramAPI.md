@@ -162,7 +162,7 @@ Name | Type | Description  | Notes
 
 Get active stories
 
-Active stories (account pool only).
+Active stories.
 
 ### Example
 ```swift
@@ -354,7 +354,7 @@ Name | Type | Description  | Notes
 
 Get followers
 
-Followers list, paginated (account pool).
+Followers list, paginated.
 
 ### Example
 ```swift
@@ -1154,6 +1154,8 @@ This endpoint does not need any parameter.
 
 Recent hashtag posts
 
+Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
+
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
@@ -1405,6 +1407,8 @@ Name | Type | Description  | Notes
 ```
 
 Top hashtag posts
+
+Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
 
 ### Example
 ```swift

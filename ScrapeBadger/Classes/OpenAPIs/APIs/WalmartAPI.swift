@@ -430,7 +430,7 @@ open class WalmartAPI {
     /**
      Get seller profile
      - GET /v1/walmart/sellers/{seller_id}
-     - Marketplace seller profile — contact details, address, rating, policies.  No `page`: adding one makes Walmart's own SSR throw. Use `/sellers/{id}/products` for the catalogue.
+     - Marketplace seller profile — contact details, address, rating, policies.  Takes no `page` parameter: use `/sellers/{id}/products` for the catalogue.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth

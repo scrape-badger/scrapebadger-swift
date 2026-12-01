@@ -124,7 +124,7 @@ open class GooglePlayAPI {
     /**
      Get app detail
      - GET /v1/google-play/apps/{app_id}
-     - Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what's-new.
+     - Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what's-new.  `developer.developer_id` is the id from the app's developer link: numeric where Play has a custom developer page, otherwise the developer name (e.g. \"Spotify AB\"). Pass it as-is to `/developers/{developer}`. `version` and `android_version_text` can be \"Varies with device\"; `android_version` is then null.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
@@ -280,7 +280,7 @@ open class GooglePlayAPI {
     /**
      Get app reviews
      - GET /v1/google-play/apps/{app_id}/reviews
-     - Paginated app reviews via the Play batchexecute RPC.
+     - Paginated app reviews: send `next_page_token` back as `page_token` for the next page.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
@@ -336,7 +336,7 @@ open class GooglePlayAPI {
     /**
      Get developer apps
      
-     - parameter developer: (path) Developer name or numeric id 
+     - parameter developer: (path) Developer name or numeric id: &#x60;developer.developer_id&#x60; from app detail 
      - parameter country: (query) Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39; (optional, default to "US")
      - parameter lang: (query) Play content language (hl), e.g. &#39;en&#39; or &#39;pt-BR&#39; (optional, default to "en")
      - parameter num: (query) Max apps; follows rail continuations above the page&#39;s directly-rendered slice (optional, default to 100)
@@ -369,7 +369,7 @@ open class GooglePlayAPI {
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
-     - parameter developer: (path) Developer name or numeric id 
+     - parameter developer: (path) Developer name or numeric id: &#x60;developer.developer_id&#x60; from app detail 
      - parameter country: (query) Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39; (optional, default to "US")
      - parameter lang: (query) Play content language (hl), e.g. &#39;en&#39; or &#39;pt-BR&#39; (optional, default to "en")
      - parameter num: (query) Max apps; follows rail continuations above the page&#39;s directly-rendered slice (optional, default to 100)
@@ -658,7 +658,7 @@ open class GooglePlayAPI {
     /**
      Search apps
      - GET /v1/google-play/search
-     - Search Google Play for apps and games (the ~30 server-rendered results; Play exposes no page parameter).
+     - Search Google Play for apps and games (Play's first ~30 results; Play has no further pages).
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth

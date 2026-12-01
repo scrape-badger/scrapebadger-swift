@@ -182,7 +182,7 @@ open class InstagramAPI {
     /**
      Get active stories
      - GET /v1/instagram/users/{username}/stories
-     - Active stories (account pool only).
+     - Active stories.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
@@ -405,7 +405,7 @@ open class InstagramAPI {
     /**
      Get followers
      - GET /v1/instagram/users/{username}/followers
-     - Followers list, paginated (account pool).
+     - Followers list, paginated.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
@@ -1310,6 +1310,7 @@ open class InstagramAPI {
     /**
      Recent hashtag posts
      - GET /v1/instagram/hashtags/{tag}/recent
+     - Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
@@ -1596,6 +1597,7 @@ open class InstagramAPI {
     /**
      Top hashtag posts
      - GET /v1/instagram/hashtags/{tag}/top
+     - Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth

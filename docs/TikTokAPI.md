@@ -2420,7 +2420,7 @@ Name | Type | Description  | Notes
 
 TikTok Shop theme ranking
 
-Native category/theme ranking. ID, PH, TH and VN are locally verified.  Types: 1 high seller, 2 trending, 3 ratings. Coverage depends on the configured guest profile; a category recommendation feed is not used as a substitute.
+Native category/theme ranking. ID, PH, TH and VN are locally verified.  Types: 1 high seller, 2 trending, 3 ratings. Coverage varies by region and category; a category recommendation feed is not used as a substitute.
 
 ### Example
 ```swift

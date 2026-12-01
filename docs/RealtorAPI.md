@@ -324,7 +324,7 @@ let bathsMin = 987 // Int |  (optional)
 let sqftMin = 987 // Int | US only (optional)
 let sqftMax = 987 // Int | US only (optional)
 let propertyType = "propertyType_example" // String | US only, CSV of property types (optional)
-let sort = "sort_example" // String | relevant | newest | price_low | price_high | photo_count (optional) (default to "relevant")
+let sort = "sort_example" // String | relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and `newest` means) most recently sold first. (optional) (default to "relevant")
 let page = 987 // Int |  (optional) (default to 1)
 let limit = 987 // Int |  (optional)
 let latMin = 987 // Double | CA bbox south (optional)
@@ -366,7 +366,7 @@ Name | Type | Description  | Notes
  **sqftMin** | **Int** | US only | [optional] 
  **sqftMax** | **Int** | US only | [optional] 
  **propertyType** | **String** | US only, CSV of property types | [optional] 
- **sort** | **String** | relevant | newest | price_low | price_high | photo_count | [optional] [default to &quot;relevant&quot;]
+ **sort** | **String** | relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. | [optional] [default to &quot;relevant&quot;]
  **page** | **Int** |  | [optional] [default to 1]
  **limit** | **Int** |  | [optional] 
  **latMin** | **Double** | CA bbox south | [optional] 

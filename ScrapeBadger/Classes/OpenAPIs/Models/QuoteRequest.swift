@@ -15,6 +15,9 @@ public struct QuoteRequest: Codable, JSONEncodable, Hashable {
     public enum Method: String, Codable, CaseIterable {
         case _get = "GET"
         case post = "POST"
+        case put = "PUT"
+        case patch = "PATCH"
+        case delete = "DELETE"
     }
     static let pathRule = StringRule(minLength: nil, maxLength: 500, pattern: nil)
     public var method: Method? = ._get

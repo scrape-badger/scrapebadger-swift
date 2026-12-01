@@ -501,7 +501,7 @@ open class RedfinAPI {
     /**
      Search properties
      - GET /v1/redfin/search
-     - Search Redfin for for-sale / for-rent / recently-sold properties.
+     - Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth

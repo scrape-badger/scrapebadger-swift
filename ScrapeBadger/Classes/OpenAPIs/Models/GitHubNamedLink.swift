@@ -12,17 +12,21 @@ import AnyCodable
 
 public struct GitHubNamedLink: Codable, JSONEncodable, Hashable {
 
+    static let repositoryCountRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public var name: String
     public var link: String
+    public var repositoryCount: Int?
 
-    public init(name: String, link: String) {
+    public init(name: String, link: String, repositoryCount: Int? = nil) {
         self.name = name
         self.link = link
+        self.repositoryCount = repositoryCount
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case name
         case link
+        case repositoryCount = "repository_count"
     }
 
     public var additionalProperties: [String: AnyCodable] = [:]
@@ -46,6 +50,7 @@ public struct GitHubNamedLink: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(link, forKey: .link)
+        try container.encodeIfPresent(repositoryCount, forKey: .repositoryCount)
         var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
         try additionalPropertiesContainer.encodeMap(additionalProperties)
     }
@@ -57,9 +62,11 @@ public struct GitHubNamedLink: Codable, JSONEncodable, Hashable {
 
         name = try container.decode(String.self, forKey: .name)
         link = try container.decode(String.self, forKey: .link)
+        repositoryCount = try container.decodeIfPresent(Int.self, forKey: .repositoryCount)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("name")
         nonAdditionalPropertyKeys.insert("link")
+        nonAdditionalPropertyKeys.insert("repository_count")
         let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
         additionalProperties = try additionalPropertiesContainer.decodeMap(AnyCodable.self, excludedKeys: nonAdditionalPropertyKeys)
     }

@@ -2074,7 +2074,7 @@ open class YouTubeAPI {
     /**
      Stream formats
      - GET /v1/youtube/videos/{video_id}/streams
-     - Stream/format metadata (best-effort; media URLs may be PO-token gated).
+     - Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
