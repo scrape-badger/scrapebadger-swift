@@ -691,9 +691,9 @@ Search Leboncoin classifieds (France; scope by region/department/city).
 import ScrapeBadger
 
 let text = "text_example" // String | Free-text query (optional)
-let category = "category_example" // String | Category id (see /categories) (optional)
-let regionId = "regionId_example" // String | Region id (see /regions) (optional)
-let departmentId = "departmentId_example" // String | Department id, e.g. 75 (optional)
+let category = "category_example" // String | Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)
+let regionId = "regionId_example" // String | Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)
+let departmentId = "departmentId_example" // String | Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id=9). (optional)
 let city = "city_example" // String |  (optional)
 let zipcode = "zipcode_example" // String |  (optional)
 let priceMin = 987 // Int |  (optional)
@@ -729,9 +729,9 @@ LeboncoinAPI.leboncoinSearchLeboncoinAds(text: text, category: category, regionI
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **text** | **String** | Free-text query | [optional] 
- **category** | **String** | Category id (see /categories) | [optional] 
- **regionId** | **String** | Region id (see /regions) | [optional] 
- **departmentId** | **String** | Department id, e.g. 75 | [optional] 
+ **category** | **String** | Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. | [optional] 
+ **regionId** | **String** | Region id, key or name from /regions, e.g. 12 or Ile-de-France | [optional] 
+ **departmentId** | **String** | Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). | [optional] 
  **city** | **String** |  | [optional] 
  **zipcode** | **String** |  | [optional] 
  **priceMin** | **Int** |  | [optional] 

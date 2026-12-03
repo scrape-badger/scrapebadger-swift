@@ -1638,7 +1638,7 @@ import ScrapeBadger
 
 let query = "query_example" // String | Search keywords
 let type = "type_example" // String | video|channel|playlist|movie|all (optional)
-let sortBy = "sortBy_example" // String | relevance|date|views|rating (optional)
+let sortBy = "sortBy_example" // String | relevance|views (YouTube's Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads (optional)
 let uploadDate = "uploadDate_example" // String | hour|today|week|month|year (optional)
 let duration = "duration_example" // String | short|medium|long (optional)
 let features = "features_example" // String | hd,4k,360,vr180,3d,hdr,cc,subtitles,live (optional)
@@ -1672,7 +1672,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **query** | **String** | Search keywords | 
  **type** | **String** | video|channel|playlist|movie|all | [optional] 
- **sortBy** | **String** | relevance|date|views|rating | [optional] 
+ **sortBy** | **String** | relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads | [optional] 
  **uploadDate** | **String** | hour|today|week|month|year | [optional] 
  **duration** | **String** | short|medium|long | [optional] 
  **features** | **String** | hd,4k,360,vr180,3d,hdr,cc,subtitles,live | [optional] 

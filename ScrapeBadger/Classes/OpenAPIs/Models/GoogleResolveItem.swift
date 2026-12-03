@@ -14,7 +14,7 @@ import AnyCodable
 public struct GoogleResolveItem: Codable, JSONEncodable, Hashable {
 
     static let linkTokenRule = StringRule(minLength: 1, maxLength: 12000, pattern: nil)
-    /** The `link_token` of an organic result, from a Google Search or Light Search response or from an earlier resolve response. */
+    /** The `link_token` of an organic result, from a Google Search response or from an earlier resolve response. */
     public var linkToken: String
 
     public init(linkToken: String) {

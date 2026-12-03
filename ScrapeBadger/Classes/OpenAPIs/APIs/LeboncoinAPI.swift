@@ -739,9 +739,9 @@ open class LeboncoinAPI {
      Search Leboncoin ads
      
      - parameter text: (query) Free-text query (optional)
-     - parameter category: (query) Category id (see /categories) (optional)
-     - parameter regionId: (query) Region id (see /regions) (optional)
-     - parameter departmentId: (query) Department id, e.g. 75 (optional)
+     - parameter category: (query) Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)
+     - parameter regionId: (query) Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)
+     - parameter departmentId: (query) Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). (optional)
      - parameter city: (query)  (optional)
      - parameter zipcode: (query)  (optional)
      - parameter priceMin: (query)  (optional)
@@ -781,9 +781,9 @@ open class LeboncoinAPI {
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
      - parameter text: (query) Free-text query (optional)
-     - parameter category: (query) Category id (see /categories) (optional)
-     - parameter regionId: (query) Region id (see /regions) (optional)
-     - parameter departmentId: (query) Department id, e.g. 75 (optional)
+     - parameter category: (query) Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)
+     - parameter regionId: (query) Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)
+     - parameter departmentId: (query) Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). (optional)
      - parameter city: (query)  (optional)
      - parameter zipcode: (query)  (optional)
      - parameter priceMin: (query)  (optional)

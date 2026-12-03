@@ -1815,7 +1815,7 @@ open class YouTubeAPI {
      
      - parameter query: (query) Search keywords 
      - parameter type: (query) video|channel|playlist|movie|all (optional)
-     - parameter sortBy: (query) relevance|date|views|rating (optional)
+     - parameter sortBy: (query) relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads (optional)
      - parameter uploadDate: (query) hour|today|week|month|year (optional)
      - parameter duration: (query) short|medium|long (optional)
      - parameter features: (query) hd,4k,360,vr180,3d,hdr,cc,subtitles,live (optional)
@@ -1853,7 +1853,7 @@ open class YouTubeAPI {
        - name: ApiKeyAuth
      - parameter query: (query) Search keywords 
      - parameter type: (query) video|channel|playlist|movie|all (optional)
-     - parameter sortBy: (query) relevance|date|views|rating (optional)
+     - parameter sortBy: (query) relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads (optional)
      - parameter uploadDate: (query) hour|today|week|month|year (optional)
      - parameter duration: (query) short|medium|long (optional)
      - parameter features: (query) hd,4k,360,vr180,3d,hdr,cc,subtitles,live (optional)
