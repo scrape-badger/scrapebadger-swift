@@ -12,14 +12,141 @@ import AnyCodable
 
 public struct Review: Codable, JSONEncodable, Hashable {
 
+    static let ratingRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 5, exclusiveMaximum: false, multipleOf: nil)
+    public var id: String
+    public var url: String
+    public var title: String?
+    public var text: String
+    public var rating: Int
+    public var language: String?
+    public var publishedAt: String?
+    public var experiencedAt: String?
+    public var updatedAt: String?
+    public var likes: Int
+    public var source: String?
+    public var isVerified: Bool
+    public var verificationLevel: String?
+    public var verificationSource: String?
+    public var consumer: Consumer
+    public var reply: Reply?
 
-    public enum CodingKeys: CodingKey, CaseIterable {
+    public init(id: String, url: String, title: String? = nil, text: String, rating: Int, language: String? = nil, publishedAt: String? = nil, experiencedAt: String? = nil, updatedAt: String? = nil, likes: Int, source: String? = nil, isVerified: Bool, verificationLevel: String? = nil, verificationSource: String? = nil, consumer: Consumer, reply: Reply? = nil) {
+        self.id = id
+        self.url = url
+        self.title = title
+        self.text = text
+        self.rating = rating
+        self.language = language
+        self.publishedAt = publishedAt
+        self.experiencedAt = experiencedAt
+        self.updatedAt = updatedAt
+        self.likes = likes
+        self.source = source
+        self.isVerified = isVerified
+        self.verificationLevel = verificationLevel
+        self.verificationSource = verificationSource
+        self.consumer = consumer
+        self.reply = reply
+    }
+
+    public enum CodingKeys: String, CodingKey, CaseIterable {
+        case id
+        case url
+        case title
+        case text
+        case rating
+        case language
+        case publishedAt = "published_at"
+        case experiencedAt = "experienced_at"
+        case updatedAt = "updated_at"
+        case likes
+        case source
+        case isVerified = "is_verified"
+        case verificationLevel = "verification_level"
+        case verificationSource = "verification_source"
+        case consumer
+        case reply
+    }
+
+    public var additionalProperties: [String: AnyCodable] = [:]
+
+    public subscript(key: String) -> AnyCodable? {
+        get {
+            if let value = additionalProperties[key] {
+                return value
+            }
+            return nil
+        }
+
+        set {
+            additionalProperties[key] = newValue
+        }
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(id, forKey: .id)
+        try container.encode(url, forKey: .url)
+        try container.encodeIfPresent(title, forKey: .title)
+        try container.encode(text, forKey: .text)
+        try container.encode(rating, forKey: .rating)
+        try container.encodeIfPresent(language, forKey: .language)
+        try container.encodeIfPresent(publishedAt, forKey: .publishedAt)
+        try container.encodeIfPresent(experiencedAt, forKey: .experiencedAt)
+        try container.encodeIfPresent(updatedAt, forKey: .updatedAt)
+        try container.encode(likes, forKey: .likes)
+        try container.encodeIfPresent(source, forKey: .source)
+        try container.encode(isVerified, forKey: .isVerified)
+        try container.encodeIfPresent(verificationLevel, forKey: .verificationLevel)
+        try container.encodeIfPresent(verificationSource, forKey: .verificationSource)
+        try container.encode(consumer, forKey: .consumer)
+        try container.encodeIfPresent(reply, forKey: .reply)
+        var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
+        try additionalPropertiesContainer.encodeMap(additionalProperties)
+    }
+
+    // Decodable protocol methods
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+
+        id = try container.decode(String.self, forKey: .id)
+        url = try container.decode(String.self, forKey: .url)
+        title = try container.decodeIfPresent(String.self, forKey: .title)
+        text = try container.decode(String.self, forKey: .text)
+        rating = try container.decode(Int.self, forKey: .rating)
+        language = try container.decodeIfPresent(String.self, forKey: .language)
+        publishedAt = try container.decodeIfPresent(String.self, forKey: .publishedAt)
+        experiencedAt = try container.decodeIfPresent(String.self, forKey: .experiencedAt)
+        updatedAt = try container.decodeIfPresent(String.self, forKey: .updatedAt)
+        likes = try container.decode(Int.self, forKey: .likes)
+        source = try container.decodeIfPresent(String.self, forKey: .source)
+        isVerified = try container.decode(Bool.self, forKey: .isVerified)
+        verificationLevel = try container.decodeIfPresent(String.self, forKey: .verificationLevel)
+        verificationSource = try container.decodeIfPresent(String.self, forKey: .verificationSource)
+        consumer = try container.decode(Consumer.self, forKey: .consumer)
+        reply = try container.decodeIfPresent(Reply.self, forKey: .reply)
+        var nonAdditionalPropertyKeys = Set<String>()
+        nonAdditionalPropertyKeys.insert("id")
+        nonAdditionalPropertyKeys.insert("url")
+        nonAdditionalPropertyKeys.insert("title")
+        nonAdditionalPropertyKeys.insert("text")
+        nonAdditionalPropertyKeys.insert("rating")
+        nonAdditionalPropertyKeys.insert("language")
+        nonAdditionalPropertyKeys.insert("published_at")
+        nonAdditionalPropertyKeys.insert("experienced_at")
+        nonAdditionalPropertyKeys.insert("updated_at")
+        nonAdditionalPropertyKeys.insert("likes")
+        nonAdditionalPropertyKeys.insert("source")
+        nonAdditionalPropertyKeys.insert("is_verified")
+        nonAdditionalPropertyKeys.insert("verification_level")
+        nonAdditionalPropertyKeys.insert("verification_source")
+        nonAdditionalPropertyKeys.insert("consumer")
+        nonAdditionalPropertyKeys.insert("reply")
+        let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
+        additionalProperties = try additionalPropertiesContainer.decodeMap(AnyCodable.self, excludedKeys: nonAdditionalPropertyKeys)
     }
 }
 

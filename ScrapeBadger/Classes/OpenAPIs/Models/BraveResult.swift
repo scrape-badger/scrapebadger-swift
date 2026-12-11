@@ -19,7 +19,7 @@ public struct BraveResult: Codable, JSONEncodable, Hashable {
     public var description: Description?
     public var displayUrl: DisplayUrl?
     public var siteName: SiteName?
-    public var language: Language?
+    public var language: Language1?
     public var type: ModelType?
     public var subtype: Subtype?
     public var isLive: IsLive?
@@ -37,12 +37,12 @@ public struct BraveResult: Codable, JSONEncodable, Hashable {
     public var article: Article?
     public var book: Book?
     public var organization: Organization?
-    public var location: Location?
+    public var location: Location1?
     public var product: Product1?
     public var productCluster: ProductCluster?
     public var rating: Rating?
     public var recipe: Recipe?
-    public var review: Review?
+    public var review: Review1?
     public var software: Software?
     public var faq: Faq?
     public var qa: Qa?
@@ -55,7 +55,7 @@ public struct BraveResult: Codable, JSONEncodable, Hashable {
     public var confidence: Confidence?
     public var source: Source?
 
-    public init(position: Int, title: String, url: String, snippet: Snippet? = nil, description: Description? = nil, displayUrl: DisplayUrl? = nil, siteName: SiteName? = nil, language: Language? = nil, type: ModelType? = nil, subtype: Subtype? = nil, isLive: IsLive? = nil, profile: Profile? = nil, metaUrl: MetaUrl? = nil, thumbnail: Thumbnail? = nil, age: Age? = nil, pageAge: PageAge? = nil, publishedAt: PublishedAt? = nil, publishedUtc: PublishedUtc? = nil, pageFetched: PageFetched? = nil, pageFetchedAt: PageFetchedAt? = nil, pageFetchedUtc: PageFetchedUtc? = nil, sitelinks: [[String: AnyCodable]]? = nil, article: Article? = nil, book: Book? = nil, organization: Organization? = nil, location: Location? = nil, product: Product1? = nil, productCluster: ProductCluster? = nil, rating: Rating? = nil, recipe: Recipe? = nil, review: Review? = nil, software: Software? = nil, faq: Faq? = nil, qa: Qa? = nil, deepResults: DeepResults? = nil, cluster: Cluster? = nil, video: Video? = nil, properties: Properties? = nil, data: ModelData? = nil, familyFriendly: FamilyFriendly? = nil, confidence: Confidence? = nil, source: Source? = nil) {
+    public init(position: Int, title: String, url: String, snippet: Snippet? = nil, description: Description? = nil, displayUrl: DisplayUrl? = nil, siteName: SiteName? = nil, language: Language1? = nil, type: ModelType? = nil, subtype: Subtype? = nil, isLive: IsLive? = nil, profile: Profile? = nil, metaUrl: MetaUrl? = nil, thumbnail: Thumbnail? = nil, age: Age? = nil, pageAge: PageAge? = nil, publishedAt: PublishedAt? = nil, publishedUtc: PublishedUtc? = nil, pageFetched: PageFetched? = nil, pageFetchedAt: PageFetchedAt? = nil, pageFetchedUtc: PageFetchedUtc? = nil, sitelinks: [[String: AnyCodable]]? = nil, article: Article? = nil, book: Book? = nil, organization: Organization? = nil, location: Location1? = nil, product: Product1? = nil, productCluster: ProductCluster? = nil, rating: Rating? = nil, recipe: Recipe? = nil, review: Review1? = nil, software: Software? = nil, faq: Faq? = nil, qa: Qa? = nil, deepResults: DeepResults? = nil, cluster: Cluster? = nil, video: Video? = nil, properties: Properties? = nil, data: ModelData? = nil, familyFriendly: FamilyFriendly? = nil, confidence: Confidence? = nil, source: Source? = nil) {
         self.position = position
         self.title = title
         self.url = url
@@ -222,7 +222,7 @@ public struct BraveResult: Codable, JSONEncodable, Hashable {
         description = try container.decodeIfPresent(Description.self, forKey: .description)
         displayUrl = try container.decodeIfPresent(DisplayUrl.self, forKey: .displayUrl)
         siteName = try container.decodeIfPresent(SiteName.self, forKey: .siteName)
-        language = try container.decodeIfPresent(Language.self, forKey: .language)
+        language = try container.decodeIfPresent(Language1.self, forKey: .language)
         type = try container.decodeIfPresent(ModelType.self, forKey: .type)
         subtype = try container.decodeIfPresent(Subtype.self, forKey: .subtype)
         isLive = try container.decodeIfPresent(IsLive.self, forKey: .isLive)
@@ -240,12 +240,12 @@ public struct BraveResult: Codable, JSONEncodable, Hashable {
         article = try container.decodeIfPresent(Article.self, forKey: .article)
         book = try container.decodeIfPresent(Book.self, forKey: .book)
         organization = try container.decodeIfPresent(Organization.self, forKey: .organization)
-        location = try container.decodeIfPresent(Location.self, forKey: .location)
+        location = try container.decodeIfPresent(Location1.self, forKey: .location)
         product = try container.decodeIfPresent(Product1.self, forKey: .product)
         productCluster = try container.decodeIfPresent(ProductCluster.self, forKey: .productCluster)
         rating = try container.decodeIfPresent(Rating.self, forKey: .rating)
         recipe = try container.decodeIfPresent(Recipe.self, forKey: .recipe)
-        review = try container.decodeIfPresent(Review.self, forKey: .review)
+        review = try container.decodeIfPresent(Review1.self, forKey: .review)
         software = try container.decodeIfPresent(Software.self, forKey: .software)
         faq = try container.decodeIfPresent(Faq.self, forKey: .faq)
         qa = try container.decodeIfPresent(Qa.self, forKey: .qa)

@@ -12,14 +12,62 @@ import AnyCodable
 
 public struct Language: Codable, JSONEncodable, Hashable {
 
+    public var code: String
+    public var name: String
+    public var reviewCount: Int
 
-    public enum CodingKeys: CodingKey, CaseIterable {
+    public init(code: String, name: String, reviewCount: Int) {
+        self.code = code
+        self.name = name
+        self.reviewCount = reviewCount
+    }
+
+    public enum CodingKeys: String, CodingKey, CaseIterable {
+        case code
+        case name
+        case reviewCount = "review_count"
+    }
+
+    public var additionalProperties: [String: AnyCodable] = [:]
+
+    public subscript(key: String) -> AnyCodable? {
+        get {
+            if let value = additionalProperties[key] {
+                return value
+            }
+            return nil
+        }
+
+        set {
+            additionalProperties[key] = newValue
+        }
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(code, forKey: .code)
+        try container.encode(name, forKey: .name)
+        try container.encode(reviewCount, forKey: .reviewCount)
+        var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
+        try additionalPropertiesContainer.encodeMap(additionalProperties)
+    }
+
+    // Decodable protocol methods
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+
+        code = try container.decode(String.self, forKey: .code)
+        name = try container.decode(String.self, forKey: .name)
+        reviewCount = try container.decode(Int.self, forKey: .reviewCount)
+        var nonAdditionalPropertyKeys = Set<String>()
+        nonAdditionalPropertyKeys.insert("code")
+        nonAdditionalPropertyKeys.insert("name")
+        nonAdditionalPropertyKeys.insert("review_count")
+        let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
+        additionalProperties = try additionalPropertiesContainer.decodeMap(AnyCodable.self, excludedKeys: nonAdditionalPropertyKeys)
     }
 }
 

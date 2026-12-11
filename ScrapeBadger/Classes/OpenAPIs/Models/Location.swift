@@ -12,14 +12,68 @@ import AnyCodable
 
 public struct Location: Codable, JSONEncodable, Hashable {
 
+    public var address: String?
+    public var city: String?
+    public var zipCode: String?
+    public var country: String?
 
-    public enum CodingKeys: CodingKey, CaseIterable {
+    public init(address: String? = nil, city: String? = nil, zipCode: String? = nil, country: String? = nil) {
+        self.address = address
+        self.city = city
+        self.zipCode = zipCode
+        self.country = country
+    }
+
+    public enum CodingKeys: String, CodingKey, CaseIterable {
+        case address
+        case city
+        case zipCode = "zip_code"
+        case country
+    }
+
+    public var additionalProperties: [String: AnyCodable] = [:]
+
+    public subscript(key: String) -> AnyCodable? {
+        get {
+            if let value = additionalProperties[key] {
+                return value
+            }
+            return nil
+        }
+
+        set {
+            additionalProperties[key] = newValue
+        }
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(address, forKey: .address)
+        try container.encodeIfPresent(city, forKey: .city)
+        try container.encodeIfPresent(zipCode, forKey: .zipCode)
+        try container.encodeIfPresent(country, forKey: .country)
+        var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
+        try additionalPropertiesContainer.encodeMap(additionalProperties)
+    }
+
+    // Decodable protocol methods
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+
+        address = try container.decodeIfPresent(String.self, forKey: .address)
+        city = try container.decodeIfPresent(String.self, forKey: .city)
+        zipCode = try container.decodeIfPresent(String.self, forKey: .zipCode)
+        country = try container.decodeIfPresent(String.self, forKey: .country)
+        var nonAdditionalPropertyKeys = Set<String>()
+        nonAdditionalPropertyKeys.insert("address")
+        nonAdditionalPropertyKeys.insert("city")
+        nonAdditionalPropertyKeys.insert("zip_code")
+        nonAdditionalPropertyKeys.insert("country")
+        let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
+        additionalProperties = try additionalPropertiesContainer.decodeMap(AnyCodable.self, excludedKeys: nonAdditionalPropertyKeys)
     }
 }
 
