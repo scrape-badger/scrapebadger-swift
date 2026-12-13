@@ -105,6 +105,17 @@ Class | Method | HTTP request | Description
 *AliExpressAPI* | [**aliexpressGetStoreProducts**](docs/AliExpressAPI.md#aliexpressgetstoreproducts) | **GET** /v1/aliexpress/stores/{store_id}/products | Get store products
 *AliExpressAPI* | [**aliexpressGetStoreProfile**](docs/AliExpressAPI.md#aliexpressgetstoreprofile) | **GET** /v1/aliexpress/stores/{store_id} | Get store profile
 *AliExpressAPI* | [**aliexpressSearchProducts**](docs/AliExpressAPI.md#aliexpresssearchproducts) | **GET** /v1/aliexpress/search | Search products
+*AllegroAPI* | [**allegroBrowseCategory**](docs/AllegroAPI.md#allegrobrowsecategory) | **GET** /v1/allegro/categories/{category} | Browse category
+*AllegroAPI* | [**allegroGetOffer**](docs/AllegroAPI.md#allegrogetoffer) | **GET** /v1/allegro/offers/{offer_id} | Get offer
+*AllegroAPI* | [**allegroGetProductOffers**](docs/AllegroAPI.md#allegrogetproductoffers) | **GET** /v1/allegro/products/{product}/offers | Get product offers
+*AllegroAPI* | [**allegroGetProductReviews**](docs/AllegroAPI.md#allegrogetproductreviews) | **GET** /v1/allegro/offers/{offer_id}/reviews | Get product reviews
+*AllegroAPI* | [**allegroGetSellerOffers**](docs/AllegroAPI.md#allegrogetselleroffers) | **GET** /v1/allegro/sellers/{login}/offers | Get seller offers
+*AllegroAPI* | [**allegroGetSellerShop**](docs/AllegroAPI.md#allegrogetsellershop) | **GET** /v1/allegro/sellers/{login}/shop | Get seller shop
+*AllegroAPI* | [**allegroGetSellerSummary**](docs/AllegroAPI.md#allegrogetsellersummary) | **GET** /v1/allegro/sellers/{login}/summary | Get seller summary
+*AllegroAPI* | [**allegroGetSuggestions**](docs/AllegroAPI.md#allegrogetsuggestions) | **GET** /v1/allegro/suggestions | Get suggestions
+*AllegroAPI* | [**allegroListProductReviews**](docs/AllegroAPI.md#allegrolistproductreviews) | **GET** /v1/allegro/products/{product_id}/reviews | List product reviews
+*AllegroAPI* | [**allegroListSellerRatings**](docs/AllegroAPI.md#allegrolistsellerratings) | **GET** /v1/allegro/sellers/{seller_id}/ratings | List seller ratings
+*AllegroAPI* | [**allegroSearchOffers**](docs/AllegroAPI.md#allegrosearchoffers) | **GET** /v1/allegro/search | Search offers
 *AmazonAPI* | [**amazonAmazonScraperHealthCheck**](docs/AmazonAPI.md#amazonamazonscraperhealthcheck) | **GET** /v1/amazon/health | Amazon scraper health check
 *AmazonAPI* | [**amazonAmazonScraperHealthCheckHead**](docs/AmazonAPI.md#amazonamazonscraperhealthcheckhead) | **HEAD** /v1/amazon/health | Amazon scraper health check
 *AmazonAPI* | [**amazonBestsellersByCategory**](docs/AmazonAPI.md#amazonbestsellersbycategory) | **GET** /v1/amazon/bestsellers | Bestsellers by category
@@ -750,6 +761,25 @@ Class | Method | HTTP request | Description
  - [Address](docs/Address.md)
  - [Age](docs/Age.md)
  - [AgentTrialInfo](docs/AgentTrialInfo.md)
+ - [AllegroBreadcrumb](docs/AllegroBreadcrumb.md)
+ - [AllegroDetail](docs/AllegroDetail.md)
+ - [AllegroFeature](docs/AllegroFeature.md)
+ - [AllegroItem](docs/AllegroItem.md)
+ - [AllegroOpinion](docs/AllegroOpinion.md)
+ - [AllegroOpinions](docs/AllegroOpinions.md)
+ - [AllegroPage](docs/AllegroPage.md)
+ - [AllegroRatedOffer](docs/AllegroRatedOffer.md)
+ - [AllegroRating](docs/AllegroRating.md)
+ - [AllegroRatingBucket](docs/AllegroRatingBucket.md)
+ - [AllegroRatings](docs/AllegroRatings.md)
+ - [AllegroReview](docs/AllegroReview.md)
+ - [AllegroReviews](docs/AllegroReviews.md)
+ - [AllegroSellerSummary](docs/AllegroSellerSummary.md)
+ - [AllegroShippingOption](docs/AllegroShippingOption.md)
+ - [AllegroShop](docs/AllegroShop.md)
+ - [AllegroShopTab](docs/AllegroShopTab.md)
+ - [AllegroSuggestion](docs/AllegroSuggestion.md)
+ - [AllegroSuggestions](docs/AllegroSuggestions.md)
  - [AppliedFilters](docs/AppliedFilters.md)
  - [Article](docs/Article.md)
  - [AsyncAccepted](docs/AsyncAccepted.md)
