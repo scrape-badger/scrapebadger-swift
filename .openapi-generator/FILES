@@ -94,6 +94,7 @@ ScrapeBadger/Classes/OpenAPIs/Models/AllegroRatings.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroRepresentativeOffer.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroReview.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroReviews.swift
+ScrapeBadger/Classes/OpenAPIs/Models/AllegroSellerReply.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroSellerSummary.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroShippingOption.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroShop.swift
@@ -347,6 +348,7 @@ docs/AllegroRatings.md
 docs/AllegroRepresentativeOffer.md
 docs/AllegroReview.md
 docs/AllegroReviews.md
+docs/AllegroSellerReply.md
 docs/AllegroSellerSummary.md
 docs/AllegroShippingOption.md
 docs/AllegroShop.md

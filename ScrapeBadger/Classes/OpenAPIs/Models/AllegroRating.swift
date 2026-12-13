@@ -12,6 +12,13 @@ import AnyCodable
 
 public struct AllegroRating: Codable, JSONEncodable, Hashable {
 
+    public var translatedComment: String? = ""
+    public var translationLanguage: String? = ""
+    public var sellerReply: AllegroSellerReply?
+    public var editedAt: String?
+    public var editedUtc: Double?
+    public var exclusionCode: String? = ""
+    public var exclusionDescription: String? = ""
     public var id: String
     public var recommended: Bool
     public var comment: String
@@ -25,7 +32,14 @@ public struct AllegroRating: Codable, JSONEncodable, Hashable {
     public var updatedAt: String?
     public var updatedUtc: Double?
 
-    public init(id: String, recommended: Bool, comment: String, language: String, ratedAgain: Bool, excluded: Bool, reasons: [String]?, offers: [AllegroRatedOffer]?, createdAt: String, createdUtc: Double, updatedAt: String?, updatedUtc: Double?) {
+    public init(translatedComment: String? = "", translationLanguage: String? = "", sellerReply: AllegroSellerReply? = nil, editedAt: String? = nil, editedUtc: Double? = nil, exclusionCode: String? = "", exclusionDescription: String? = "", id: String, recommended: Bool, comment: String, language: String, ratedAgain: Bool, excluded: Bool, reasons: [String]?, offers: [AllegroRatedOffer]?, createdAt: String, createdUtc: Double, updatedAt: String?, updatedUtc: Double?) {
+        self.translatedComment = translatedComment
+        self.translationLanguage = translationLanguage
+        self.sellerReply = sellerReply
+        self.editedAt = editedAt
+        self.editedUtc = editedUtc
+        self.exclusionCode = exclusionCode
+        self.exclusionDescription = exclusionDescription
         self.id = id
         self.recommended = recommended
         self.comment = comment
@@ -41,6 +55,13 @@ public struct AllegroRating: Codable, JSONEncodable, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case translatedComment = "translated_comment"
+        case translationLanguage = "translation_language"
+        case sellerReply = "seller_reply"
+        case editedAt = "edited_at"
+        case editedUtc = "edited_utc"
+        case exclusionCode = "exclusion_code"
+        case exclusionDescription = "exclusion_description"
         case id
         case recommended
         case comment
@@ -59,6 +80,13 @@ public struct AllegroRating: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(translatedComment, forKey: .translatedComment)
+        try container.encodeIfPresent(translationLanguage, forKey: .translationLanguage)
+        try container.encodeIfPresent(sellerReply, forKey: .sellerReply)
+        try container.encodeIfPresent(editedAt, forKey: .editedAt)
+        try container.encodeIfPresent(editedUtc, forKey: .editedUtc)
+        try container.encodeIfPresent(exclusionCode, forKey: .exclusionCode)
+        try container.encodeIfPresent(exclusionDescription, forKey: .exclusionDescription)
         try container.encode(id, forKey: .id)
         try container.encode(recommended, forKey: .recommended)
         try container.encode(comment, forKey: .comment)

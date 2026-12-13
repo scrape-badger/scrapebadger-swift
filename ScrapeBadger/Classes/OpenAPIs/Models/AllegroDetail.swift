@@ -24,6 +24,35 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
     public var rating: Double?
     public var ratingCount: Int?
     public var parameters: [String: [String]]
+    public var offerStatus: String? = ""
+    public var originalTitle: String? = ""
+    public var buyNow: Bool?
+    public var buyerCount: Int?
+    public var offerCount: Int?
+    public var productOffersUrl: String? = ""
+    public var dispatchCountry: String? = ""
+    public var dispatchCountryName: String? = ""
+    public var foreignDispatch: Bool?
+    public var handlingTimeLabel: String? = ""
+    public var cheapestDeliveryPrice: String?
+    public var priceWithDeliveryLabel: String? = ""
+    public var warrantyPeriodLabel: String? = ""
+    public var warrantyTypeLabel: String? = ""
+    public var impliedWarrantyPeriodLabel: String? = ""
+    public var businessImpliedWarrantyPeriodLabel: String? = ""
+    public var withdrawalPeriodLabel: String? = ""
+    public var returnCostLabel: String? = ""
+    public var sellerCompanyVerified: Bool?
+    public var sellerPositiveCountLastYear: Int?
+    public var sellerNegativeCountLastYear: Int?
+    public var sellerPositivePercentLastYear: Double?
+    public var sellerNegativePercentLastYear: Double?
+    public var startedAt: String?
+    public var startedUtc: Double?
+    public var endingAt: String?
+    public var endingUtc: Double?
+    public var endedAt: String?
+    public var endedUtc: Double?
     public var productName: String? = ""
     public var sellerLogo: String? = ""
     public var pharmacy: Bool?
@@ -64,7 +93,7 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
     public var sellerRating: String
     public var reviews: [AllegroReview]
 
-    public init(offerId: String, productId: String, title: String, url: String, price: String, currency: String, seller: String, sellerId: String, superSeller: Bool?, rating: Double?, ratingCount: Int?, parameters: [String: [String]], productName: String? = "", sellerLogo: String? = "", pharmacy: Bool? = nil, auction: Bool? = nil, categoryId: String? = "", categoryName: String? = "", shippingCountry: String? = "", gallery: [AllegroGalleryImage]? = nil, shippingOptions: [AllegroShippingOption], returnPolicyUrl: String, returnPolicyCategory: String, returnMethods: [String], popularity: String, popularityTooltip: String, stockLabel: String, stockType: String, stockHidden: Bool?, purchaseLimit: Int?, verifiedInternationalSeller: Bool?, ratingLabel: String, reviewCount: Int?, deletedRatingCount: Int?, ratingDistribution: [String: AllegroRatingBucket], features: [AllegroFeature], breadcrumbs: [AllegroBreadcrumb], deliveryCostLabel: String, sellerUrl: String, privateSeller: Bool?, market: String, gtin: String, brand: String, description: String, images: [String], condition: String, availability: String, stock: Int?, returnDays: Int?, sellerRating: String, reviews: [AllegroReview]) {
+    public init(offerId: String, productId: String, title: String, url: String, price: String, currency: String, seller: String, sellerId: String, superSeller: Bool?, rating: Double?, ratingCount: Int?, parameters: [String: [String]], offerStatus: String? = "", originalTitle: String? = "", buyNow: Bool? = nil, buyerCount: Int? = nil, offerCount: Int? = nil, productOffersUrl: String? = "", dispatchCountry: String? = "", dispatchCountryName: String? = "", foreignDispatch: Bool? = nil, handlingTimeLabel: String? = "", cheapestDeliveryPrice: String? = nil, priceWithDeliveryLabel: String? = "", warrantyPeriodLabel: String? = "", warrantyTypeLabel: String? = "", impliedWarrantyPeriodLabel: String? = "", businessImpliedWarrantyPeriodLabel: String? = "", withdrawalPeriodLabel: String? = "", returnCostLabel: String? = "", sellerCompanyVerified: Bool? = nil, sellerPositiveCountLastYear: Int? = nil, sellerNegativeCountLastYear: Int? = nil, sellerPositivePercentLastYear: Double? = nil, sellerNegativePercentLastYear: Double? = nil, startedAt: String? = nil, startedUtc: Double? = nil, endingAt: String? = nil, endingUtc: Double? = nil, endedAt: String? = nil, endedUtc: Double? = nil, productName: String? = "", sellerLogo: String? = "", pharmacy: Bool? = nil, auction: Bool? = nil, categoryId: String? = "", categoryName: String? = "", shippingCountry: String? = "", gallery: [AllegroGalleryImage]? = nil, shippingOptions: [AllegroShippingOption], returnPolicyUrl: String, returnPolicyCategory: String, returnMethods: [String], popularity: String, popularityTooltip: String, stockLabel: String, stockType: String, stockHidden: Bool?, purchaseLimit: Int?, verifiedInternationalSeller: Bool?, ratingLabel: String, reviewCount: Int?, deletedRatingCount: Int?, ratingDistribution: [String: AllegroRatingBucket], features: [AllegroFeature], breadcrumbs: [AllegroBreadcrumb], deliveryCostLabel: String, sellerUrl: String, privateSeller: Bool?, market: String, gtin: String, brand: String, description: String, images: [String], condition: String, availability: String, stock: Int?, returnDays: Int?, sellerRating: String, reviews: [AllegroReview]) {
         self.offerId = offerId
         self.productId = productId
         self.title = title
@@ -77,6 +106,35 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
         self.rating = rating
         self.ratingCount = ratingCount
         self.parameters = parameters
+        self.offerStatus = offerStatus
+        self.originalTitle = originalTitle
+        self.buyNow = buyNow
+        self.buyerCount = buyerCount
+        self.offerCount = offerCount
+        self.productOffersUrl = productOffersUrl
+        self.dispatchCountry = dispatchCountry
+        self.dispatchCountryName = dispatchCountryName
+        self.foreignDispatch = foreignDispatch
+        self.handlingTimeLabel = handlingTimeLabel
+        self.cheapestDeliveryPrice = cheapestDeliveryPrice
+        self.priceWithDeliveryLabel = priceWithDeliveryLabel
+        self.warrantyPeriodLabel = warrantyPeriodLabel
+        self.warrantyTypeLabel = warrantyTypeLabel
+        self.impliedWarrantyPeriodLabel = impliedWarrantyPeriodLabel
+        self.businessImpliedWarrantyPeriodLabel = businessImpliedWarrantyPeriodLabel
+        self.withdrawalPeriodLabel = withdrawalPeriodLabel
+        self.returnCostLabel = returnCostLabel
+        self.sellerCompanyVerified = sellerCompanyVerified
+        self.sellerPositiveCountLastYear = sellerPositiveCountLastYear
+        self.sellerNegativeCountLastYear = sellerNegativeCountLastYear
+        self.sellerPositivePercentLastYear = sellerPositivePercentLastYear
+        self.sellerNegativePercentLastYear = sellerNegativePercentLastYear
+        self.startedAt = startedAt
+        self.startedUtc = startedUtc
+        self.endingAt = endingAt
+        self.endingUtc = endingUtc
+        self.endedAt = endedAt
+        self.endedUtc = endedUtc
         self.productName = productName
         self.sellerLogo = sellerLogo
         self.pharmacy = pharmacy
@@ -131,6 +189,35 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
         case rating
         case ratingCount = "rating_count"
         case parameters
+        case offerStatus = "offer_status"
+        case originalTitle = "original_title"
+        case buyNow = "buy_now"
+        case buyerCount = "buyer_count"
+        case offerCount = "offer_count"
+        case productOffersUrl = "product_offers_url"
+        case dispatchCountry = "dispatch_country"
+        case dispatchCountryName = "dispatch_country_name"
+        case foreignDispatch = "foreign_dispatch"
+        case handlingTimeLabel = "handling_time_label"
+        case cheapestDeliveryPrice = "cheapest_delivery_price"
+        case priceWithDeliveryLabel = "price_with_delivery_label"
+        case warrantyPeriodLabel = "warranty_period_label"
+        case warrantyTypeLabel = "warranty_type_label"
+        case impliedWarrantyPeriodLabel = "implied_warranty_period_label"
+        case businessImpliedWarrantyPeriodLabel = "business_implied_warranty_period_label"
+        case withdrawalPeriodLabel = "withdrawal_period_label"
+        case returnCostLabel = "return_cost_label"
+        case sellerCompanyVerified = "seller_company_verified"
+        case sellerPositiveCountLastYear = "seller_positive_count_last_year"
+        case sellerNegativeCountLastYear = "seller_negative_count_last_year"
+        case sellerPositivePercentLastYear = "seller_positive_percent_last_year"
+        case sellerNegativePercentLastYear = "seller_negative_percent_last_year"
+        case startedAt = "started_at"
+        case startedUtc = "started_utc"
+        case endingAt = "ending_at"
+        case endingUtc = "ending_utc"
+        case endedAt = "ended_at"
+        case endedUtc = "ended_utc"
         case productName = "product_name"
         case sellerLogo = "seller_logo"
         case pharmacy
@@ -188,6 +275,35 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
         try container.encode(rating, forKey: .rating)
         try container.encode(ratingCount, forKey: .ratingCount)
         try container.encode(parameters, forKey: .parameters)
+        try container.encodeIfPresent(offerStatus, forKey: .offerStatus)
+        try container.encodeIfPresent(originalTitle, forKey: .originalTitle)
+        try container.encodeIfPresent(buyNow, forKey: .buyNow)
+        try container.encodeIfPresent(buyerCount, forKey: .buyerCount)
+        try container.encodeIfPresent(offerCount, forKey: .offerCount)
+        try container.encodeIfPresent(productOffersUrl, forKey: .productOffersUrl)
+        try container.encodeIfPresent(dispatchCountry, forKey: .dispatchCountry)
+        try container.encodeIfPresent(dispatchCountryName, forKey: .dispatchCountryName)
+        try container.encodeIfPresent(foreignDispatch, forKey: .foreignDispatch)
+        try container.encodeIfPresent(handlingTimeLabel, forKey: .handlingTimeLabel)
+        try container.encodeIfPresent(cheapestDeliveryPrice, forKey: .cheapestDeliveryPrice)
+        try container.encodeIfPresent(priceWithDeliveryLabel, forKey: .priceWithDeliveryLabel)
+        try container.encodeIfPresent(warrantyPeriodLabel, forKey: .warrantyPeriodLabel)
+        try container.encodeIfPresent(warrantyTypeLabel, forKey: .warrantyTypeLabel)
+        try container.encodeIfPresent(impliedWarrantyPeriodLabel, forKey: .impliedWarrantyPeriodLabel)
+        try container.encodeIfPresent(businessImpliedWarrantyPeriodLabel, forKey: .businessImpliedWarrantyPeriodLabel)
+        try container.encodeIfPresent(withdrawalPeriodLabel, forKey: .withdrawalPeriodLabel)
+        try container.encodeIfPresent(returnCostLabel, forKey: .returnCostLabel)
+        try container.encodeIfPresent(sellerCompanyVerified, forKey: .sellerCompanyVerified)
+        try container.encodeIfPresent(sellerPositiveCountLastYear, forKey: .sellerPositiveCountLastYear)
+        try container.encodeIfPresent(sellerNegativeCountLastYear, forKey: .sellerNegativeCountLastYear)
+        try container.encodeIfPresent(sellerPositivePercentLastYear, forKey: .sellerPositivePercentLastYear)
+        try container.encodeIfPresent(sellerNegativePercentLastYear, forKey: .sellerNegativePercentLastYear)
+        try container.encodeIfPresent(startedAt, forKey: .startedAt)
+        try container.encodeIfPresent(startedUtc, forKey: .startedUtc)
+        try container.encodeIfPresent(endingAt, forKey: .endingAt)
+        try container.encodeIfPresent(endingUtc, forKey: .endingUtc)
+        try container.encodeIfPresent(endedAt, forKey: .endedAt)
+        try container.encodeIfPresent(endedUtc, forKey: .endedUtc)
         try container.encodeIfPresent(productName, forKey: .productName)
         try container.encodeIfPresent(sellerLogo, forKey: .sellerLogo)
         try container.encodeIfPresent(pharmacy, forKey: .pharmacy)

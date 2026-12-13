@@ -3,6 +3,13 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**translatedComment** | **String** |  | [optional] [default to ""]
+**translationLanguage** | **String** |  | [optional] [default to ""]
+**sellerReply** | [**AllegroSellerReply**](AllegroSellerReply.md) |  | [optional] 
+**editedAt** | **String** |  | [optional] 
+**editedUtc** | **Double** |  | [optional] 
+**exclusionCode** | **String** |  | [optional] [default to ""]
+**exclusionDescription** | **String** |  | [optional] [default to ""]
 **id** | **String** |  | 
 **recommended** | **Bool** |  | 
 **comment** | **String** |  | 
