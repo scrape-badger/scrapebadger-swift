@@ -15,6 +15,13 @@ Name | Type | Description | Notes
 **rating** | **Double** |  | 
 **ratingCount** | **Int** |  | 
 **parameters** | [String: [String]] |  | 
+**largeImage** | **String** |  | [optional] [default to ""]
+**bundleLabel** | **String** |  | [optional] [default to ""]
+**variantsLabel** | **String** |  | [optional] [default to ""]
+**dispatchLabels** | **[String]** |  | [optional] 
+**smartLabels** | **[String]** |  | [optional] 
+**energyLabelIcon** | **String** |  | [optional] [default to ""]
+**promotionEmphasized** | **Bool** |  | [optional] 
 **productName** | **String** |  | 
 **representativeOfferId** | **String** |  | 
 **productUrl** | **String** |  | 

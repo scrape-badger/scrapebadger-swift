@@ -24,6 +24,13 @@ public struct AllegroItem: Codable, JSONEncodable, Hashable {
     public var rating: Double?
     public var ratingCount: Int?
     public var parameters: [String: [String]]
+    public var largeImage: String? = ""
+    public var bundleLabel: String? = ""
+    public var variantsLabel: String? = ""
+    public var dispatchLabels: [String]?
+    public var smartLabels: [String]?
+    public var energyLabelIcon: String? = ""
+    public var promotionEmphasized: Bool?
     public var productName: String
     public var representativeOfferId: String
     public var productUrl: String
@@ -56,7 +63,7 @@ public struct AllegroItem: Codable, JSONEncodable, Hashable {
     public var sponsored: Bool
     public var promoted: Bool
 
-    public init(offerId: String, productId: String, title: String, url: String, price: String, currency: String, seller: String, sellerId: String, superSeller: Bool?, rating: Double?, ratingCount: Int?, parameters: [String: [String]], productName: String, representativeOfferId: String, productUrl: String, productSlug: String, sellerTitle: String, sellerBrand: String, sellerLogo: String, navigationTree: String, unitPrices: [String], badges: [String: [String]], popularityTooltip: String, position: Int, images: [String], company: Bool?, sellerUrl: String, positiveFeedbackPercent: Double?, categoryId: String, categoryPath: [String], navigationCategoryId: String, freeDelivery: Bool?, freeReturn: Bool?, bestPriceGuarantee: Bool?, featured: Bool?, image: String, shipping: String?, priceWithDelivery: String?, delivery: String, popularity: String, offerCount: Int?, sponsored: Bool, promoted: Bool) {
+    public init(offerId: String, productId: String, title: String, url: String, price: String, currency: String, seller: String, sellerId: String, superSeller: Bool?, rating: Double?, ratingCount: Int?, parameters: [String: [String]], largeImage: String? = "", bundleLabel: String? = "", variantsLabel: String? = "", dispatchLabels: [String]? = nil, smartLabels: [String]? = nil, energyLabelIcon: String? = "", promotionEmphasized: Bool? = nil, productName: String, representativeOfferId: String, productUrl: String, productSlug: String, sellerTitle: String, sellerBrand: String, sellerLogo: String, navigationTree: String, unitPrices: [String], badges: [String: [String]], popularityTooltip: String, position: Int, images: [String], company: Bool?, sellerUrl: String, positiveFeedbackPercent: Double?, categoryId: String, categoryPath: [String], navigationCategoryId: String, freeDelivery: Bool?, freeReturn: Bool?, bestPriceGuarantee: Bool?, featured: Bool?, image: String, shipping: String?, priceWithDelivery: String?, delivery: String, popularity: String, offerCount: Int?, sponsored: Bool, promoted: Bool) {
         self.offerId = offerId
         self.productId = productId
         self.title = title
@@ -69,6 +76,13 @@ public struct AllegroItem: Codable, JSONEncodable, Hashable {
         self.rating = rating
         self.ratingCount = ratingCount
         self.parameters = parameters
+        self.largeImage = largeImage
+        self.bundleLabel = bundleLabel
+        self.variantsLabel = variantsLabel
+        self.dispatchLabels = dispatchLabels
+        self.smartLabels = smartLabels
+        self.energyLabelIcon = energyLabelIcon
+        self.promotionEmphasized = promotionEmphasized
         self.productName = productName
         self.representativeOfferId = representativeOfferId
         self.productUrl = productUrl
@@ -115,6 +129,13 @@ public struct AllegroItem: Codable, JSONEncodable, Hashable {
         case rating
         case ratingCount = "rating_count"
         case parameters
+        case largeImage = "large_image"
+        case bundleLabel = "bundle_label"
+        case variantsLabel = "variants_label"
+        case dispatchLabels = "dispatch_labels"
+        case smartLabels = "smart_labels"
+        case energyLabelIcon = "energy_label_icon"
+        case promotionEmphasized = "promotion_emphasized"
         case productName = "product_name"
         case representativeOfferId = "representative_offer_id"
         case productUrl = "product_url"
@@ -164,6 +185,13 @@ public struct AllegroItem: Codable, JSONEncodable, Hashable {
         try container.encode(rating, forKey: .rating)
         try container.encode(ratingCount, forKey: .ratingCount)
         try container.encode(parameters, forKey: .parameters)
+        try container.encodeIfPresent(largeImage, forKey: .largeImage)
+        try container.encodeIfPresent(bundleLabel, forKey: .bundleLabel)
+        try container.encodeIfPresent(variantsLabel, forKey: .variantsLabel)
+        try container.encodeIfPresent(dispatchLabels, forKey: .dispatchLabels)
+        try container.encodeIfPresent(smartLabels, forKey: .smartLabels)
+        try container.encodeIfPresent(energyLabelIcon, forKey: .energyLabelIcon)
+        try container.encodeIfPresent(promotionEmphasized, forKey: .promotionEmphasized)
         try container.encode(productName, forKey: .productName)
         try container.encode(representativeOfferId, forKey: .representativeOfferId)
         try container.encode(productUrl, forKey: .productUrl)

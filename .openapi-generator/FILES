@@ -78,8 +78,10 @@ ScrapeBadger/Classes/OpenAPIs/Models/Address.swift
 ScrapeBadger/Classes/OpenAPIs/Models/Age.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AgentTrialInfo.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroBreadcrumb.swift
+ScrapeBadger/Classes/OpenAPIs/Models/AllegroCategoryNode.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroDetail.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroFeature.swift
+ScrapeBadger/Classes/OpenAPIs/Models/AllegroGalleryImage.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroItem.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroOpinion.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroOpinions.swift
@@ -327,8 +329,10 @@ docs/AirbnbAPI.md
 docs/AliExpressAPI.md
 docs/AllegroAPI.md
 docs/AllegroBreadcrumb.md
+docs/AllegroCategoryNode.md
 docs/AllegroDetail.md
 docs/AllegroFeature.md
+docs/AllegroGalleryImage.md
 docs/AllegroItem.md
 docs/AllegroOpinion.md
 docs/AllegroOpinions.md

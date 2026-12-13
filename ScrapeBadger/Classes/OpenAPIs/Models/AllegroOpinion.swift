@@ -16,6 +16,8 @@ public struct AllegroOpinion: Codable, JSONEncodable, Hashable {
     public var body: String
     public var publishedAt: String
     public var publishedUtc: Double
+    public var helpfulPercent: Double?
+    public var unhelpfulPercent: Double?
     public var flags: [String]
     public var translatedBody: String
     public var translatedPros: String
@@ -30,11 +32,13 @@ public struct AllegroOpinion: Codable, JSONEncodable, Hashable {
     public var helpful: Int
     public var unhelpful: Int
 
-    public init(rating: Double, body: String, publishedAt: String, publishedUtc: Double, flags: [String], translatedBody: String, translatedPros: String, translatedCons: String, id: String, ratingPercent: Int, pros: String, cons: String, language: String, source: String, seller: String, helpful: Int, unhelpful: Int) {
+    public init(rating: Double, body: String, publishedAt: String, publishedUtc: Double, helpfulPercent: Double? = nil, unhelpfulPercent: Double? = nil, flags: [String], translatedBody: String, translatedPros: String, translatedCons: String, id: String, ratingPercent: Int, pros: String, cons: String, language: String, source: String, seller: String, helpful: Int, unhelpful: Int) {
         self.rating = rating
         self.body = body
         self.publishedAt = publishedAt
         self.publishedUtc = publishedUtc
+        self.helpfulPercent = helpfulPercent
+        self.unhelpfulPercent = unhelpfulPercent
         self.flags = flags
         self.translatedBody = translatedBody
         self.translatedPros = translatedPros
@@ -55,6 +59,8 @@ public struct AllegroOpinion: Codable, JSONEncodable, Hashable {
         case body
         case publishedAt = "published_at"
         case publishedUtc = "published_utc"
+        case helpfulPercent = "helpful_percent"
+        case unhelpfulPercent = "unhelpful_percent"
         case flags
         case translatedBody = "translated_body"
         case translatedPros = "translated_pros"
@@ -78,6 +84,8 @@ public struct AllegroOpinion: Codable, JSONEncodable, Hashable {
         try container.encode(body, forKey: .body)
         try container.encode(publishedAt, forKey: .publishedAt)
         try container.encode(publishedUtc, forKey: .publishedUtc)
+        try container.encodeIfPresent(helpfulPercent, forKey: .helpfulPercent)
+        try container.encodeIfPresent(unhelpfulPercent, forKey: .unhelpfulPercent)
         try container.encode(flags, forKey: .flags)
         try container.encode(translatedBody, forKey: .translatedBody)
         try container.encode(translatedPros, forKey: .translatedPros)

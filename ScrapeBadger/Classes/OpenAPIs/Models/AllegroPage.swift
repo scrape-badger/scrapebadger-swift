@@ -12,6 +12,8 @@ import AnyCodable
 
 public struct AllegroPage: Codable, JSONEncodable, Hashable {
 
+    /** Localized suggested category hierarchy, from root to leaf. */
+    public var suggestedCategoryPath: [AllegroCategoryNode]?
     public var searchPhrase: String
     public var order: String
     public var availableCount: Int?
@@ -26,7 +28,8 @@ public struct AllegroPage: Codable, JSONEncodable, Hashable {
     public var nextPage: Int?
     public var items: [AllegroItem]
 
-    public init(searchPhrase: String, order: String, availableCount: Int?, productsCount: Int?, appliedFiltersCount: Int?, productsListing: Bool?, resultSetTooLarge: Bool?, market: String, page: Int, totalResults: Int, totalPages: Int, nextPage: Int?, items: [AllegroItem]) {
+    public init(suggestedCategoryPath: [AllegroCategoryNode]? = nil, searchPhrase: String, order: String, availableCount: Int?, productsCount: Int?, appliedFiltersCount: Int?, productsListing: Bool?, resultSetTooLarge: Bool?, market: String, page: Int, totalResults: Int, totalPages: Int, nextPage: Int?, items: [AllegroItem]) {
+        self.suggestedCategoryPath = suggestedCategoryPath
         self.searchPhrase = searchPhrase
         self.order = order
         self.availableCount = availableCount
@@ -43,6 +46,7 @@ public struct AllegroPage: Codable, JSONEncodable, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case suggestedCategoryPath = "suggested_category_path"
         case searchPhrase = "search_phrase"
         case order
         case availableCount = "available_count"
@@ -62,6 +66,7 @@ public struct AllegroPage: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(suggestedCategoryPath, forKey: .suggestedCategoryPath)
         try container.encode(searchPhrase, forKey: .searchPhrase)
         try container.encode(order, forKey: .order)
         try container.encode(availableCount, forKey: .availableCount)

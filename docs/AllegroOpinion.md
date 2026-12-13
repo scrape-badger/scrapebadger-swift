@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **body** | **String** |  | 
 **publishedAt** | **String** |  | 
 **publishedUtc** | **Double** |  | 
+**helpfulPercent** | **Double** |  | [optional] 
+**unhelpfulPercent** | **Double** |  | [optional] 
 **flags** | **[String]** |  | 
 **translatedBody** | **String** |  | 
 **translatedPros** | **String** |  | 

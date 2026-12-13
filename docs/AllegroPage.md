@@ -3,6 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**suggestedCategoryPath** | [AllegroCategoryNode] | Localized suggested category hierarchy, from root to leaf. | [optional] 
 **searchPhrase** | **String** |  | 
 **order** | **String** |  | 
 **availableCount** | **Int** |  | 

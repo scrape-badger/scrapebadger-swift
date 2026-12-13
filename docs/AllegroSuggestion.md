@@ -3,6 +3,9 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**completionText** | **String** |  | [optional] [default to ""]
+**imageSize** | **String** |  | [optional] [default to ""]
+**imageAspect** | **Double** |  | [optional] 
 **groupType** | **String** |  | 
 **displayType** | **String** |  | 
 **query** | **String** |  | 

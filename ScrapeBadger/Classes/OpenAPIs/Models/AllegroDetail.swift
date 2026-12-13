@@ -24,6 +24,14 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
     public var rating: Double?
     public var ratingCount: Int?
     public var parameters: [String: [String]]
+    public var productName: String? = ""
+    public var sellerLogo: String? = ""
+    public var pharmacy: Bool?
+    public var auction: Bool?
+    public var categoryId: String? = ""
+    public var categoryName: String? = ""
+    public var shippingCountry: String? = ""
+    public var gallery: [AllegroGalleryImage]?
     public var shippingOptions: [AllegroShippingOption]
     public var returnPolicyUrl: String
     public var returnPolicyCategory: String
@@ -56,7 +64,7 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
     public var sellerRating: String
     public var reviews: [AllegroReview]
 
-    public init(offerId: String, productId: String, title: String, url: String, price: String, currency: String, seller: String, sellerId: String, superSeller: Bool?, rating: Double?, ratingCount: Int?, parameters: [String: [String]], shippingOptions: [AllegroShippingOption], returnPolicyUrl: String, returnPolicyCategory: String, returnMethods: [String], popularity: String, popularityTooltip: String, stockLabel: String, stockType: String, stockHidden: Bool?, purchaseLimit: Int?, verifiedInternationalSeller: Bool?, ratingLabel: String, reviewCount: Int?, deletedRatingCount: Int?, ratingDistribution: [String: AllegroRatingBucket], features: [AllegroFeature], breadcrumbs: [AllegroBreadcrumb], deliveryCostLabel: String, sellerUrl: String, privateSeller: Bool?, market: String, gtin: String, brand: String, description: String, images: [String], condition: String, availability: String, stock: Int?, returnDays: Int?, sellerRating: String, reviews: [AllegroReview]) {
+    public init(offerId: String, productId: String, title: String, url: String, price: String, currency: String, seller: String, sellerId: String, superSeller: Bool?, rating: Double?, ratingCount: Int?, parameters: [String: [String]], productName: String? = "", sellerLogo: String? = "", pharmacy: Bool? = nil, auction: Bool? = nil, categoryId: String? = "", categoryName: String? = "", shippingCountry: String? = "", gallery: [AllegroGalleryImage]? = nil, shippingOptions: [AllegroShippingOption], returnPolicyUrl: String, returnPolicyCategory: String, returnMethods: [String], popularity: String, popularityTooltip: String, stockLabel: String, stockType: String, stockHidden: Bool?, purchaseLimit: Int?, verifiedInternationalSeller: Bool?, ratingLabel: String, reviewCount: Int?, deletedRatingCount: Int?, ratingDistribution: [String: AllegroRatingBucket], features: [AllegroFeature], breadcrumbs: [AllegroBreadcrumb], deliveryCostLabel: String, sellerUrl: String, privateSeller: Bool?, market: String, gtin: String, brand: String, description: String, images: [String], condition: String, availability: String, stock: Int?, returnDays: Int?, sellerRating: String, reviews: [AllegroReview]) {
         self.offerId = offerId
         self.productId = productId
         self.title = title
@@ -69,6 +77,14 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
         self.rating = rating
         self.ratingCount = ratingCount
         self.parameters = parameters
+        self.productName = productName
+        self.sellerLogo = sellerLogo
+        self.pharmacy = pharmacy
+        self.auction = auction
+        self.categoryId = categoryId
+        self.categoryName = categoryName
+        self.shippingCountry = shippingCountry
+        self.gallery = gallery
         self.shippingOptions = shippingOptions
         self.returnPolicyUrl = returnPolicyUrl
         self.returnPolicyCategory = returnPolicyCategory
@@ -115,6 +131,14 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
         case rating
         case ratingCount = "rating_count"
         case parameters
+        case productName = "product_name"
+        case sellerLogo = "seller_logo"
+        case pharmacy
+        case auction
+        case categoryId = "category_id"
+        case categoryName = "category_name"
+        case shippingCountry = "shipping_country"
+        case gallery
         case shippingOptions = "shipping_options"
         case returnPolicyUrl = "return_policy_url"
         case returnPolicyCategory = "return_policy_category"
@@ -164,6 +188,14 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
         try container.encode(rating, forKey: .rating)
         try container.encode(ratingCount, forKey: .ratingCount)
         try container.encode(parameters, forKey: .parameters)
+        try container.encodeIfPresent(productName, forKey: .productName)
+        try container.encodeIfPresent(sellerLogo, forKey: .sellerLogo)
+        try container.encodeIfPresent(pharmacy, forKey: .pharmacy)
+        try container.encodeIfPresent(auction, forKey: .auction)
+        try container.encodeIfPresent(categoryId, forKey: .categoryId)
+        try container.encodeIfPresent(categoryName, forKey: .categoryName)
+        try container.encodeIfPresent(shippingCountry, forKey: .shippingCountry)
+        try container.encodeIfPresent(gallery, forKey: .gallery)
         try container.encode(shippingOptions, forKey: .shippingOptions)
         try container.encode(returnPolicyUrl, forKey: .returnPolicyUrl)
         try container.encode(returnPolicyCategory, forKey: .returnPolicyCategory)

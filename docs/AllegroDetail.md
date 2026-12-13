@@ -15,6 +15,14 @@ Name | Type | Description | Notes
 **rating** | **Double** |  | 
 **ratingCount** | **Int** |  | 
 **parameters** | [String: [String]] |  | 
+**productName** | **String** |  | [optional] [default to ""]
+**sellerLogo** | **String** |  | [optional] [default to ""]
+**pharmacy** | **Bool** |  | [optional] 
+**auction** | **Bool** |  | [optional] 
+**categoryId** | **String** |  | [optional] [default to ""]
+**categoryName** | **String** |  | [optional] [default to ""]
+**shippingCountry** | **String** |  | [optional] [default to ""]
+**gallery** | [AllegroGalleryImage] |  | [optional] 
 **shippingOptions** | [AllegroShippingOption] |  | 
 **returnPolicyUrl** | **String** |  | 
 **returnPolicyCategory** | **String** |  | 

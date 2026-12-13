@@ -12,6 +12,9 @@ import AnyCodable
 
 public struct AllegroSuggestion: Codable, JSONEncodable, Hashable {
 
+    public var completionText: String? = ""
+    public var imageSize: String? = ""
+    public var imageAspect: Double?
     public var groupType: String
     public var displayType: String
     public var query: String
@@ -20,7 +23,10 @@ public struct AllegroSuggestion: Codable, JSONEncodable, Hashable {
     public var type: String
     public var url: String
 
-    public init(groupType: String, displayType: String, query: String, label: String, image: String, type: String, url: String) {
+    public init(completionText: String? = "", imageSize: String? = "", imageAspect: Double? = nil, groupType: String, displayType: String, query: String, label: String, image: String, type: String, url: String) {
+        self.completionText = completionText
+        self.imageSize = imageSize
+        self.imageAspect = imageAspect
         self.groupType = groupType
         self.displayType = displayType
         self.query = query
@@ -31,6 +37,9 @@ public struct AllegroSuggestion: Codable, JSONEncodable, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case completionText = "completion_text"
+        case imageSize = "image_size"
+        case imageAspect = "image_aspect"
         case groupType = "group_type"
         case displayType = "display_type"
         case query
@@ -44,6 +53,9 @@ public struct AllegroSuggestion: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(completionText, forKey: .completionText)
+        try container.encodeIfPresent(imageSize, forKey: .imageSize)
+        try container.encodeIfPresent(imageAspect, forKey: .imageAspect)
         try container.encode(groupType, forKey: .groupType)
         try container.encode(displayType, forKey: .displayType)
         try container.encode(query, forKey: .query)
