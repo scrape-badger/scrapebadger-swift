@@ -109,6 +109,7 @@ Class | Method | HTTP request | Description
 *AllegroAPI* | [**allegroGetOffer**](docs/AllegroAPI.md#allegrogetoffer) | **GET** /v1/allegro/offers/{offer_id} | Get offer
 *AllegroAPI* | [**allegroGetProductOffers**](docs/AllegroAPI.md#allegrogetproductoffers) | **GET** /v1/allegro/products/{product}/offers | Get product offers
 *AllegroAPI* | [**allegroGetProductReviews**](docs/AllegroAPI.md#allegrogetproductreviews) | **GET** /v1/allegro/offers/{offer_id}/reviews | Get product reviews
+*AllegroAPI* | [**allegroGetRepresentativeOffer**](docs/AllegroAPI.md#allegrogetrepresentativeoffer) | **GET** /v1/allegro/products/{product_id}/representative-offer | Get representative offer
 *AllegroAPI* | [**allegroGetSellerOffers**](docs/AllegroAPI.md#allegrogetselleroffers) | **GET** /v1/allegro/sellers/{login}/offers | Get seller offers
 *AllegroAPI* | [**allegroGetSellerShop**](docs/AllegroAPI.md#allegrogetsellershop) | **GET** /v1/allegro/sellers/{login}/shop | Get seller shop
 *AllegroAPI* | [**allegroGetSellerSummary**](docs/AllegroAPI.md#allegrogetsellersummary) | **GET** /v1/allegro/sellers/{login}/summary | Get seller summary
@@ -765,6 +766,7 @@ Class | Method | HTTP request | Description
  - [AllegroCategoryNode](docs/AllegroCategoryNode.md)
  - [AllegroDetail](docs/AllegroDetail.md)
  - [AllegroFeature](docs/AllegroFeature.md)
+ - [AllegroFeatureMention](docs/AllegroFeatureMention.md)
  - [AllegroGalleryImage](docs/AllegroGalleryImage.md)
  - [AllegroItem](docs/AllegroItem.md)
  - [AllegroOpinion](docs/AllegroOpinion.md)
@@ -774,6 +776,7 @@ Class | Method | HTTP request | Description
  - [AllegroRating](docs/AllegroRating.md)
  - [AllegroRatingBucket](docs/AllegroRatingBucket.md)
  - [AllegroRatings](docs/AllegroRatings.md)
+ - [AllegroRepresentativeOffer](docs/AllegroRepresentativeOffer.md)
  - [AllegroReview](docs/AllegroReview.md)
  - [AllegroReviews](docs/AllegroReviews.md)
  - [AllegroSellerSummary](docs/AllegroSellerSummary.md)

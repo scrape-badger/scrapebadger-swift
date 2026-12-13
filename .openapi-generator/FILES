@@ -81,6 +81,7 @@ ScrapeBadger/Classes/OpenAPIs/Models/AllegroBreadcrumb.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroCategoryNode.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroDetail.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroFeature.swift
+ScrapeBadger/Classes/OpenAPIs/Models/AllegroFeatureMention.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroGalleryImage.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroItem.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroOpinion.swift
@@ -90,6 +91,7 @@ ScrapeBadger/Classes/OpenAPIs/Models/AllegroRatedOffer.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroRating.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroRatingBucket.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroRatings.swift
+ScrapeBadger/Classes/OpenAPIs/Models/AllegroRepresentativeOffer.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroReview.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroReviews.swift
 ScrapeBadger/Classes/OpenAPIs/Models/AllegroSellerSummary.swift
@@ -332,6 +334,7 @@ docs/AllegroBreadcrumb.md
 docs/AllegroCategoryNode.md
 docs/AllegroDetail.md
 docs/AllegroFeature.md
+docs/AllegroFeatureMention.md
 docs/AllegroGalleryImage.md
 docs/AllegroItem.md
 docs/AllegroOpinion.md
@@ -341,6 +344,7 @@ docs/AllegroRatedOffer.md
 docs/AllegroRating.md
 docs/AllegroRatingBucket.md
 docs/AllegroRatings.md
+docs/AllegroRepresentativeOffer.md
 docs/AllegroReview.md
 docs/AllegroReviews.md
 docs/AllegroSellerSummary.md

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **body** | **String** |  | 
 **publishedAt** | **String** |  | 
 **publishedUtc** | **Double** |  | 
+**featureMentions** | [AllegroFeatureMention] |  | [optional] 
 **helpfulPercent** | **Double** |  | [optional] 
 **unhelpfulPercent** | **Double** |  | [optional] 
 **flags** | **[String]** |  | 
