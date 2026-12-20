@@ -520,11 +520,6 @@ Class | Method | HTTP request | Description
 *RequestsAPI* | [**requestsCallbackStatus**](docs/RequestsAPI.md#requestscallbackstatus) | **GET** /v1/requests/{request_id}/callback | Callback status
 *RequestsAPI* | [**requestsPollAnAsyncRequest**](docs/RequestsAPI.md#requestspollanasyncrequest) | **GET** /v1/requests/{request_id} | Poll an async request
 *ResultsAPI* | [**resultsReReadAResultRemoved**](docs/ResultsAPI.md#resultsrereadaresultremoved) | **GET** /v1/results/{result_id} | Re-read a result (removed)
-*RufusAPI* | [**rufusAmazonRufusScraperHealthCheck**](docs/RufusAPI.md#rufusamazonrufusscraperhealthcheck) | **GET** /v1/rufus/health | Amazon Rufus scraper health check
-*RufusAPI* | [**rufusAmazonRufusScraperHealthCheckHead**](docs/RufusAPI.md#rufusamazonrufusscraperhealthcheckhead) | **HEAD** /v1/rufus/health | Amazon Rufus scraper health check
-*RufusAPI* | [**rufusAskAmazonRufusAQuestion**](docs/RufusAPI.md#rufusaskamazonrufusaquestion) | **GET** /v1/rufus/ask | Ask Amazon Rufus a question
-*RufusAPI* | [**rufusAskAmazonRufusAQuestionPost**](docs/RufusAPI.md#rufusaskamazonrufusaquestionpost) | **POST** /v1/rufus/ask | Ask Amazon Rufus a question (POST)
-*RufusAPI* | [**rufusListAmazonRufusModels**](docs/RufusAPI.md#rufuslistamazonrufusmodels) | **GET** /v1/rufus/models | List Amazon Rufus models
 *TargetAPI* | [**targetBrowseACategory**](docs/TargetAPI.md#targetbrowseacategory) | **GET** /v1/target/category | Browse a category
 *TargetAPI* | [**targetFindNearbyStores**](docs/TargetAPI.md#targetfindnearbystores) | **GET** /v1/target/stores | Find nearby stores
 *TargetAPI* | [**targetGetCategories**](docs/TargetAPI.md#targetgetcategories) | **GET** /v1/target/categories | Get categories
@@ -935,7 +930,6 @@ Class | Method | HTTP request | Description
  - [Review1](docs/Review1.md)
  - [ReviewResponse](docs/ReviewResponse.md)
  - [ReviewsResponse](docs/ReviewsResponse.md)
- - [RufusAskRequest](docs/RufusAskRequest.md)
  - [ScreenshotRequest](docs/ScreenshotRequest.md)
  - [SearchBusiness](docs/SearchBusiness.md)
  - [Searchterm](docs/Searchterm.md)

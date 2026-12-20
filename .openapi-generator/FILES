@@ -50,7 +50,6 @@ ScrapeBadger/Classes/OpenAPIs/APIs/RedditAPI.swift
 ScrapeBadger/Classes/OpenAPIs/APIs/RedfinAPI.swift
 ScrapeBadger/Classes/OpenAPIs/APIs/RequestsAPI.swift
 ScrapeBadger/Classes/OpenAPIs/APIs/ResultsAPI.swift
-ScrapeBadger/Classes/OpenAPIs/APIs/RufusAPI.swift
 ScrapeBadger/Classes/OpenAPIs/APIs/TargetAPI.swift
 ScrapeBadger/Classes/OpenAPIs/APIs/TikTokAPI.swift
 ScrapeBadger/Classes/OpenAPIs/APIs/TrustpilotAPI.swift
@@ -255,7 +254,6 @@ ScrapeBadger/Classes/OpenAPIs/Models/Review.swift
 ScrapeBadger/Classes/OpenAPIs/Models/Review1.swift
 ScrapeBadger/Classes/OpenAPIs/Models/ReviewResponse.swift
 ScrapeBadger/Classes/OpenAPIs/Models/ReviewsResponse.swift
-ScrapeBadger/Classes/OpenAPIs/Models/RufusAskRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/ScreenshotRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/SearchBusiness.swift
 ScrapeBadger/Classes/OpenAPIs/Models/Searchterm.swift
@@ -547,8 +545,6 @@ docs/Review.md
 docs/Review1.md
 docs/ReviewResponse.md
 docs/ReviewsResponse.md
-docs/RufusAPI.md
-docs/RufusAskRequest.md
 docs/ScreenshotRequest.md
 docs/SearchBusiness.md
 docs/Searchterm.md
