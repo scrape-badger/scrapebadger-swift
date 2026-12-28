@@ -542,6 +542,7 @@ Class | Method | HTTP request | Description
 *TikTokAPI* | [**tiktokGetLikedVideos**](docs/TikTokAPI.md#tiktokgetlikedvideos) | **GET** /v1/tiktok/users/{username}/liked | Get liked videos
 *TikTokAPI* | [**tiktokGetMusicSoundDetail**](docs/TikTokAPI.md#tiktokgetmusicsounddetail) | **GET** /v1/tiktok/music/{music_id} | Get music/sound detail
 *TikTokAPI* | [**tiktokGetMusicVideos**](docs/TikTokAPI.md#tiktokgetmusicvideos) | **GET** /v1/tiktok/music/{music_id}/videos | Get music videos
+*TikTokAPI* | [**tiktokGetNewHashtagVideos**](docs/TikTokAPI.md#tiktokgetnewhashtagvideos) | **GET** /v1/tiktok/hashtags/{name}/videos/new | Get new hashtag videos
 *TikTokAPI* | [**tiktokGetOembedMetadata**](docs/TikTokAPI.md#tiktokgetoembedmetadata) | **GET** /v1/tiktok/oembed | Get oEmbed metadata
 *TikTokAPI* | [**tiktokGetRelatedVideos**](docs/TikTokAPI.md#tiktokgetrelatedvideos) | **GET** /v1/tiktok/videos/{video_id}/related | Get related videos
 *TikTokAPI* | [**tiktokGetReposts**](docs/TikTokAPI.md#tiktokgetreposts) | **GET** /v1/tiktok/users/{username}/reposts | Get reposts
@@ -549,6 +550,7 @@ Class | Method | HTTP request | Description
 *TikTokAPI* | [**tiktokGetTranscript**](docs/TikTokAPI.md#tiktokgettranscript) | **GET** /v1/tiktok/videos/{video_id}/transcript | Get transcript
 *TikTokAPI* | [**tiktokGetUserProfile**](docs/TikTokAPI.md#tiktokgetuserprofile) | **GET** /v1/tiktok/users/{username} | Get user profile
 *TikTokAPI* | [**tiktokGetUserVideos**](docs/TikTokAPI.md#tiktokgetuservideos) | **GET** /v1/tiktok/users/{username}/videos | Get user videos
+*TikTokAPI* | [**tiktokGetVideoByUrl**](docs/TikTokAPI.md#tiktokgetvideobyurl) | **GET** /v1/tiktok/videos/by_url | Get video by URL
 *TikTokAPI* | [**tiktokGetVideoDetail**](docs/TikTokAPI.md#tiktokgetvideodetail) | **GET** /v1/tiktok/videos/{video_id} | Get video detail
 *TikTokAPI* | [**tiktokHealthCheck**](docs/TikTokAPI.md#tiktokhealthcheck) | **GET** /v1/tiktok/health | Health check
 *TikTokAPI* | [**tiktokHealthCheckHead**](docs/TikTokAPI.md#tiktokhealthcheckhead) | **HEAD** /v1/tiktok/health | Health check
