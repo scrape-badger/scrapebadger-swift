@@ -22,7 +22,7 @@ PRs here, request changes via the [roadmap](https://github.com/scrape-badger/roa
 ## 🚀 Install
 
 ```
-.package(url: "https://github.com/scrape-badger/scrapebadger-swift", from: "0.2.1")
+.package(url: "https://github.com/scrape-badger/scrapebadger-swift", from: "0.2.2")
 ```
 
 ## ⚡ Quick start
@@ -405,6 +405,7 @@ Class | Method | HTTP request | Description
 *LinkedInAPI* | [**linkedinGetAPublicPost**](docs/LinkedInAPI.md#linkedingetapublicpost) | **GET** /v1/linkedin/posts/{post_slug} | Get a public post
 *LinkedInAPI* | [**linkedinGetCompany**](docs/LinkedInAPI.md#linkedingetcompany) | **GET** /v1/linkedin/companies/{universal_name} | Get company
 *LinkedInAPI* | [**linkedinGetJobDetail**](docs/LinkedInAPI.md#linkedingetjobdetail) | **GET** /v1/linkedin/jobs/{job_id} | Get job detail
+*LinkedInAPI* | [**linkedinGetPeopleWhoWorkAtACompany**](docs/LinkedInAPI.md#linkedingetpeoplewhoworkatacompany) | **GET** /v1/linkedin/companies/{universal_name}/people | Get people who work at a company
 *LinkedInAPI* | [**linkedinGetPublicProfile**](docs/LinkedInAPI.md#linkedingetpublicprofile) | **GET** /v1/linkedin/profiles/{public_id} | Get public profile
 *LinkedInAPI* | [**linkedinGetSchool**](docs/LinkedInAPI.md#linkedingetschool) | **GET** /v1/linkedin/schools/{universal_name} | Get school
 *LinkedInAPI* | [**linkedinLinkedinScraperHealthCheck**](docs/LinkedInAPI.md#linkedinlinkedinscraperhealthcheck) | **GET** /v1/linkedin/health | LinkedIn scraper health check
