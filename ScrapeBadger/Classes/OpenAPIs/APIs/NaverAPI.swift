@@ -3363,8 +3363,8 @@ open class NaverAPI {
      * enum for parameter sortType
      */
     public enum SortType_naverShoppingBrandRankings: String, CaseIterable {
-        case popular = "BRAND_POPULAR"
-        case issue = "BRAND_ISSUE"
+        case brandPopular = "BRAND_POPULAR"
+        case brandIssue = "BRAND_ISSUE"
     }
 
     /**
@@ -4068,8 +4068,8 @@ open class NaverAPI {
      * enum for parameter tab
      */
     public enum Tab_naverShoppingProductSearch: String, CaseIterable {
-        case view = "m_view"
-        case shop = "m_shop"
+        case mView = "m_view"
+        case mShop = "m_shop"
     }
 
     /**

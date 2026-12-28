@@ -22,7 +22,7 @@ PRs here, request changes via the [roadmap](https://github.com/scrape-badger/roa
 ## 🚀 Install
 
 ```
-.package(url: "https://github.com/scrape-badger/scrapebadger-swift", from: "0.2.0")
+.package(url: "https://github.com/scrape-badger/scrapebadger-swift", from: "0.2.1")
 ```
 
 ## ⚡ Quick start
@@ -810,9 +810,13 @@ Class | Method | HTTP request | Description
  - [CategoryLevel](docs/CategoryLevel.md)
  - [CategoryNode](docs/CategoryNode.md)
  - [CategoryResponse](docs/CategoryResponse.md)
+ - [ChatGPTAskRequest](docs/ChatGPTAskRequest.md)
+ - [ChatGPTBrandVisibilityRequest](docs/ChatGPTBrandVisibilityRequest.md)
  - [ColorsResponse](docs/ColorsResponse.md)
  - [Consumer](docs/Consumer.md)
  - [Contact](docs/Contact.md)
+ - [CopilotAskRequest](docs/CopilotAskRequest.md)
+ - [CopilotBrandVisibilityRequest](docs/CopilotBrandVisibilityRequest.md)
  - [ExtractRequest](docs/ExtractRequest.md)
  - [ExtractRule](docs/ExtractRule.md)
  - [FeedbackRequest](docs/FeedbackRequest.md)
@@ -822,6 +826,8 @@ Class | Method | HTTP request | Description
  - [FilterRuleUpdate](docs/FilterRuleUpdate.md)
  - [FilterRuleValidateRequest](docs/FilterRuleValidateRequest.md)
  - [FilterRuleValidateResponse](docs/FilterRuleValidateResponse.md)
+ - [GeminiAskRequest](docs/GeminiAskRequest.md)
+ - [GeminiBrandVisibilityRequest](docs/GeminiBrandVisibilityRequest.md)
  - [GitHubAccountPreview](docs/GitHubAccountPreview.md)
  - [GitHubAchievement](docs/GitHubAchievement.md)
  - [GitHubActivityBlock](docs/GitHubActivityBlock.md)
@@ -860,12 +866,15 @@ Class | Method | HTTP request | Description
  - [GoogleResolveRequest](docs/GoogleResolveRequest.md)
  - [GoogleResolveResponse](docs/GoogleResolveResponse.md)
  - [GoogleResolveRow](docs/GoogleResolveRow.md)
+ - [GrokAskRequest](docs/GrokAskRequest.md)
+ - [GrokBrandVisibilityRequest](docs/GrokBrandVisibilityRequest.md)
  - [HTTPValidationError](docs/HTTPValidationError.md)
  - [HTTPValidationErrorDetail](docs/HTTPValidationErrorDetail.md)
  - [ItemDetailResponse](docs/ItemDetailResponse.md)
  - [Language](docs/Language.md)
  - [Location](docs/Location.md)
  - [MarketsResponse](docs/MarketsResponse.md)
+ - [MetaAIAskRequest](docs/MetaAIAskRequest.md)
  - [PortalApiRoutersV1AsosSearchResponse](docs/PortalApiRoutersV1AsosSearchResponse.md)
  - [PortalApiRoutersV1TrustpilotSearchResponse](docs/PortalApiRoutersV1TrustpilotSearchResponse.md)
  - [PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse](docs/PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse.md)
@@ -911,6 +920,8 @@ Class | Method | HTTP request | Description
  - [VintedStatus](docs/VintedStatus.md)
  - [VintedUserProfile](docs/VintedUserProfile.md)
  - [VintedUserSummary](docs/VintedUserSummary.md)
+ - [WebDetectRequest](docs/WebDetectRequest.md)
+ - [WebScrapeRequest](docs/WebScrapeRequest.md)
  - [WebhookCreate](docs/WebhookCreate.md)
  - [WebhookDeliveries](docs/WebhookDeliveries.md)
  - [WebhookDelivery](docs/WebhookDelivery.md)

@@ -132,9 +132,13 @@ ScrapeBadger/Classes/OpenAPIs/Models/CategoryInfo.swift
 ScrapeBadger/Classes/OpenAPIs/Models/CategoryLevel.swift
 ScrapeBadger/Classes/OpenAPIs/Models/CategoryNode.swift
 ScrapeBadger/Classes/OpenAPIs/Models/CategoryResponse.swift
+ScrapeBadger/Classes/OpenAPIs/Models/ChatGPTAskRequest.swift
+ScrapeBadger/Classes/OpenAPIs/Models/ChatGPTBrandVisibilityRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/ColorsResponse.swift
 ScrapeBadger/Classes/OpenAPIs/Models/Consumer.swift
 ScrapeBadger/Classes/OpenAPIs/Models/Contact.swift
+ScrapeBadger/Classes/OpenAPIs/Models/CopilotAskRequest.swift
+ScrapeBadger/Classes/OpenAPIs/Models/CopilotBrandVisibilityRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/ExtractRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/ExtractRule.swift
 ScrapeBadger/Classes/OpenAPIs/Models/FeedbackRequest.swift
@@ -144,6 +148,8 @@ ScrapeBadger/Classes/OpenAPIs/Models/FilterRuleResponse.swift
 ScrapeBadger/Classes/OpenAPIs/Models/FilterRuleUpdate.swift
 ScrapeBadger/Classes/OpenAPIs/Models/FilterRuleValidateRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/FilterRuleValidateResponse.swift
+ScrapeBadger/Classes/OpenAPIs/Models/GeminiAskRequest.swift
+ScrapeBadger/Classes/OpenAPIs/Models/GeminiBrandVisibilityRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/GitHubAccountPreview.swift
 ScrapeBadger/Classes/OpenAPIs/Models/GitHubAchievement.swift
 ScrapeBadger/Classes/OpenAPIs/Models/GitHubActivityBlock.swift
@@ -182,12 +188,15 @@ ScrapeBadger/Classes/OpenAPIs/Models/GoogleResolveItem.swift
 ScrapeBadger/Classes/OpenAPIs/Models/GoogleResolveRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/GoogleResolveResponse.swift
 ScrapeBadger/Classes/OpenAPIs/Models/GoogleResolveRow.swift
+ScrapeBadger/Classes/OpenAPIs/Models/GrokAskRequest.swift
+ScrapeBadger/Classes/OpenAPIs/Models/GrokBrandVisibilityRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/HTTPValidationError.swift
 ScrapeBadger/Classes/OpenAPIs/Models/HTTPValidationErrorDetail.swift
 ScrapeBadger/Classes/OpenAPIs/Models/ItemDetailResponse.swift
 ScrapeBadger/Classes/OpenAPIs/Models/Language.swift
 ScrapeBadger/Classes/OpenAPIs/Models/Location.swift
 ScrapeBadger/Classes/OpenAPIs/Models/MarketsResponse.swift
+ScrapeBadger/Classes/OpenAPIs/Models/MetaAIAskRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/PortalApiRoutersV1AsosSearchResponse.swift
 ScrapeBadger/Classes/OpenAPIs/Models/PortalApiRoutersV1TrustpilotSearchResponse.swift
 ScrapeBadger/Classes/OpenAPIs/Models/PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse.swift
@@ -233,6 +242,8 @@ ScrapeBadger/Classes/OpenAPIs/Models/VintedSellerSummary.swift
 ScrapeBadger/Classes/OpenAPIs/Models/VintedStatus.swift
 ScrapeBadger/Classes/OpenAPIs/Models/VintedUserProfile.swift
 ScrapeBadger/Classes/OpenAPIs/Models/VintedUserSummary.swift
+ScrapeBadger/Classes/OpenAPIs/Models/WebDetectRequest.swift
+ScrapeBadger/Classes/OpenAPIs/Models/WebScrapeRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/WebhookCreate.swift
 ScrapeBadger/Classes/OpenAPIs/Models/WebhookDeliveries.swift
 ScrapeBadger/Classes/OpenAPIs/Models/WebhookDelivery.swift
@@ -336,10 +347,14 @@ docs/CategoryLevel.md
 docs/CategoryNode.md
 docs/CategoryResponse.md
 docs/ChatGPTAPI.md
+docs/ChatGPTAskRequest.md
+docs/ChatGPTBrandVisibilityRequest.md
 docs/ColorsResponse.md
 docs/Consumer.md
 docs/Contact.md
 docs/CopilotAPI.md
+docs/CopilotAskRequest.md
+docs/CopilotBrandVisibilityRequest.md
 docs/DepopAPI.md
 docs/DuckDuckGoAPI.md
 docs/EBayAPI.md
@@ -356,6 +371,8 @@ docs/FilterRuleUpdate.md
 docs/FilterRuleValidateRequest.md
 docs/FilterRuleValidateResponse.md
 docs/GeminiAPI.md
+docs/GeminiAskRequest.md
+docs/GeminiBrandVisibilityRequest.md
 docs/GitHubAPI.md
 docs/GitHubAccountPreview.md
 docs/GitHubAchievement.md
@@ -398,6 +415,8 @@ docs/GoogleResolveRequest.md
 docs/GoogleResolveResponse.md
 docs/GoogleResolveRow.md
 docs/GrokAPI.md
+docs/GrokAskRequest.md
+docs/GrokBrandVisibilityRequest.md
 docs/GumtreeAPI.md
 docs/HTTPValidationError.md
 docs/HTTPValidationErrorDetail.md
@@ -411,6 +430,7 @@ docs/LinkedInAPI.md
 docs/Location.md
 docs/LoopNetAPI.md
 docs/MarketsResponse.md
+docs/MetaAIAskRequest.md
 docs/MetaAiAPI.md
 docs/NaverAPI.md
 docs/PortalApiRoutersV1AsosSearchResponse.md
@@ -472,6 +492,8 @@ docs/VintedUserSummary.md
 docs/WallapopAPI.md
 docs/WalmartAPI.md
 docs/WebAPI.md
+docs/WebDetectRequest.md
+docs/WebScrapeRequest.md
 docs/WebhookCreate.md
 docs/WebhookDeliveries.md
 docs/WebhookDelivery.md
