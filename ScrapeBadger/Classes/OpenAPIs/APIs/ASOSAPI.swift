@@ -32,7 +32,7 @@ open class ASOSAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func asosGetProductDetail(productId: Int, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: ProductResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func asosGetProductDetail(productId: Int64, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: ProductResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return asosGetProductDetailWithRequestBuilder(productId: productId, market: market, store: store, country: country, currency: currency, language: language, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -65,7 +65,7 @@ open class ASOSAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<ProductResponse> 
      */
-    open class func asosGetProductDetailWithRequestBuilder(productId: Int, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<ProductResponse> {
+    open class func asosGetProductDetailWithRequestBuilder(productId: Int64, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<ProductResponse> {
         var localVariablePath = "/v1/asos/products/{product_id}"
         let productIdPreEscape = "\(APIHelper.mapValueToPathItem(productId))"
         let productIdPostEscape = productIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -119,7 +119,7 @@ open class ASOSAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func asosGetStockAndPrices(productIds: String, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: StockResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func asosGetStockAndPrices(productIds: String, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: StockResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return asosGetStockAndPricesWithRequestBuilder(productIds: productIds, market: market, store: store, country: country, currency: currency, language: language, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -152,7 +152,7 @@ open class ASOSAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<StockResponse> 
      */
-    open class func asosGetStockAndPricesWithRequestBuilder(productIds: String, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<StockResponse> {
+    open class func asosGetStockAndPricesWithRequestBuilder(productIds: String, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<StockResponse> {
         let localVariablePath = "/v1/asos/stock-price"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -212,7 +212,7 @@ open class ASOSAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func asosListCategories(gender: Gender_asosListCategories? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func asosListCategories(gender: Gender_asosListCategories? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return asosListCategoriesWithRequestBuilder(gender: gender, market: market, store: store, country: country, currency: currency, language: language, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -245,7 +245,7 @@ open class ASOSAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func asosListCategoriesWithRequestBuilder(gender: Gender_asosListCategories? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func asosListCategoriesWithRequestBuilder(gender: Gender_asosListCategories? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/asos/categories"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -291,7 +291,7 @@ open class ASOSAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func asosListMarkets(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func asosListMarkets(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return asosListMarketsWithRequestBuilder(prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -317,7 +317,7 @@ open class ASOSAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func asosListMarketsWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func asosListMarketsWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/asos/markets"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -364,7 +364,7 @@ open class ASOSAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func asosListSearchFilters(query: String? = nil, categoryId: Int? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func asosListSearchFilters(query: String? = nil, categoryId: Int64? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return asosListSearchFiltersWithRequestBuilder(query: query, categoryId: categoryId, market: market, store: store, country: country, currency: currency, language: language, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -398,7 +398,7 @@ open class ASOSAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func asosListSearchFiltersWithRequestBuilder(query: String? = nil, categoryId: Int? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func asosListSearchFiltersWithRequestBuilder(query: String? = nil, categoryId: Int64? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/asos/filters"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -470,7 +470,7 @@ open class ASOSAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func asosSearchProducts(query: String? = nil, categoryId: Int? = nil, offset: Int? = nil, limit: Int? = nil, sort: Sort_asosSearchProducts? = nil, brand: String? = nil, colour: String? = nil, size: String? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: PortalApiRoutersV1AsosSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func asosSearchProducts(query: String? = nil, categoryId: Int64? = nil, offset: Int64? = nil, limit: Int64? = nil, sort: Sort_asosSearchProducts? = nil, brand: String? = nil, colour: String? = nil, size: String? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: PortalApiRoutersV1AsosSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return asosSearchProductsWithRequestBuilder(query: query, categoryId: categoryId, offset: offset, limit: limit, sort: sort, brand: brand, colour: colour, size: size, minPrice: minPrice, maxPrice: maxPrice, market: market, store: store, country: country, currency: currency, language: language, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -512,7 +512,7 @@ open class ASOSAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<PortalApiRoutersV1AsosSearchResponse> 
      */
-    open class func asosSearchProductsWithRequestBuilder(query: String? = nil, categoryId: Int? = nil, offset: Int? = nil, limit: Int? = nil, sort: Sort_asosSearchProducts? = nil, brand: String? = nil, colour: String? = nil, size: String? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<PortalApiRoutersV1AsosSearchResponse> {
+    open class func asosSearchProductsWithRequestBuilder(query: String? = nil, categoryId: Int64? = nil, offset: Int64? = nil, limit: Int64? = nil, sort: Sort_asosSearchProducts? = nil, brand: String? = nil, colour: String? = nil, size: String? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<PortalApiRoutersV1AsosSearchResponse> {
         let localVariablePath = "/v1/asos/search"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -573,7 +573,7 @@ open class ASOSAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func asosSearchSuggestions(query: String, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func asosSearchSuggestions(query: String, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return asosSearchSuggestionsWithRequestBuilder(query: query, market: market, store: store, country: country, currency: currency, language: language, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -606,7 +606,7 @@ open class ASOSAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func asosSearchSuggestionsWithRequestBuilder(query: String, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func asosSearchSuggestionsWithRequestBuilder(query: String, market: String? = nil, store: String? = nil, country: String? = nil, currency: String? = nil, language: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/asos/autocomplete"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

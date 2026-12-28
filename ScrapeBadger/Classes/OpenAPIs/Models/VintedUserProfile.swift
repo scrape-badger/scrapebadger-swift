@@ -13,28 +13,28 @@ import AnyCodable
 /** A seller&#39;s public profile. */
 public struct VintedUserProfile: Codable, JSONEncodable, Hashable {
 
-    public var id: Int
+    public var id: Int64
     public var login: String
     public var photoUrl: String?
     public var business: Bool? = false
     public var countryCode: String?
     public var city: String?
-    public var feedbackCount: Int? = 0
+    public var feedbackCount: Int64? = 0
     public var feedbackReputation: Double? = 0.0
-    public var positiveFeedbackCount: Int? = 0
-    public var neutralFeedbackCount: Int? = 0
-    public var negativeFeedbackCount: Int? = 0
-    public var itemCount: Int? = 0
-    public var totalItemsCount: Int? = 0
-    public var followersCount: Int? = 0
-    public var followingCount: Int? = 0
+    public var positiveFeedbackCount: Int64? = 0
+    public var neutralFeedbackCount: Int64? = 0
+    public var negativeFeedbackCount: Int64? = 0
+    public var itemCount: Int64? = 0
+    public var totalItemsCount: Int64? = 0
+    public var followersCount: Int64? = 0
+    public var followingCount: Int64? = 0
     public var isOnline: Bool? = false
     public var isOnHoliday: Bool? = false
     public var lastLogedOnTs: String?
     public var profileUrl: String?
     public var locale: String?
 
-    public init(id: Int, login: String, photoUrl: String? = nil, business: Bool? = false, countryCode: String? = nil, city: String? = nil, feedbackCount: Int? = 0, feedbackReputation: Double? = 0.0, positiveFeedbackCount: Int? = 0, neutralFeedbackCount: Int? = 0, negativeFeedbackCount: Int? = 0, itemCount: Int? = 0, totalItemsCount: Int? = 0, followersCount: Int? = 0, followingCount: Int? = 0, isOnline: Bool? = false, isOnHoliday: Bool? = false, lastLogedOnTs: String? = nil, profileUrl: String? = nil, locale: String? = nil) {
+    public init(id: Int64, login: String, photoUrl: String? = nil, business: Bool? = false, countryCode: String? = nil, city: String? = nil, feedbackCount: Int64? = 0, feedbackReputation: Double? = 0.0, positiveFeedbackCount: Int64? = 0, neutralFeedbackCount: Int64? = 0, negativeFeedbackCount: Int64? = 0, itemCount: Int64? = 0, totalItemsCount: Int64? = 0, followersCount: Int64? = 0, followingCount: Int64? = 0, isOnline: Bool? = false, isOnHoliday: Bool? = false, lastLogedOnTs: String? = nil, profileUrl: String? = nil, locale: String? = nil) {
         self.id = id
         self.login = login
         self.photoUrl = photoUrl

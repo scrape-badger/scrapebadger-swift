@@ -12,13 +12,13 @@ import AnyCodable
 
 public struct GitHubCalendarDay: Codable, JSONEncodable, Hashable {
 
-    static let countRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
-    static let levelRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 4, exclusiveMaximum: false, multipleOf: nil)
+    static let countRule = NumericRule<Int64>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
+    static let levelRule = NumericRule<Int64>(minimum: 0, exclusiveMinimum: false, maximum: 4, exclusiveMaximum: false, multipleOf: nil)
     public var date: Date
-    public var count: Int
-    public var level: Int
+    public var count: Int64
+    public var level: Int64
 
-    public init(date: Date, count: Int, level: Int) {
+    public init(date: Date, count: Int64, level: Int64) {
         self.date = date
         self.count = count
         self.level = level
@@ -62,8 +62,8 @@ public struct GitHubCalendarDay: Codable, JSONEncodable, Hashable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
         date = try container.decode(Date.self, forKey: .date)
-        count = try container.decode(Int.self, forKey: .count)
-        level = try container.decode(Int.self, forKey: .level)
+        count = try container.decode(Int64.self, forKey: .count)
+        level = try container.decode(Int64.self, forKey: .level)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("date")
         nonAdditionalPropertyKeys.insert("count")

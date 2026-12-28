@@ -17,7 +17,7 @@ public struct FilterRuleResponse: Codable, JSONEncodable, Hashable {
     public var tag: String
     public var query: String
     public var intervalSeconds: Double
-    public var maxResultsPerPoll: Int
+    public var maxResultsPerPoll: Int64
     public var status: String
     public var statusReason: String?
     public var webhookUrl: String?
@@ -26,7 +26,7 @@ public struct FilterRuleResponse: Codable, JSONEncodable, Hashable {
     public var createdAt: Date
     public var updatedAt: Date
 
-    public init(id: String, tag: String, query: String, intervalSeconds: Double, maxResultsPerPoll: Int, status: String, statusReason: String?, webhookUrl: String?, webhookSecretSet: Bool, totalCreditsBurned: Double, createdAt: Date, updatedAt: Date) {
+    public init(id: String, tag: String, query: String, intervalSeconds: Double, maxResultsPerPoll: Int64, status: String, statusReason: String?, webhookUrl: String?, webhookSecretSet: Bool, totalCreditsBurned: Double, createdAt: Date, updatedAt: Date) {
         self.id = id
         self.tag = tag
         self.query = query

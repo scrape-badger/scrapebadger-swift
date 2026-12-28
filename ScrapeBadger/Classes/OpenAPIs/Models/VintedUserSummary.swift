@@ -13,12 +13,12 @@ import AnyCodable
 /** Seller as nested in an item response. */
 public struct VintedUserSummary: Codable, JSONEncodable, Hashable {
 
-    public var id: Int
+    public var id: Int64
     public var login: String
     public var photoUrl: String?
     public var business: Bool? = false
 
-    public init(id: Int, login: String, photoUrl: String? = nil, business: Bool? = false) {
+    public init(id: Int64, login: String, photoUrl: String? = nil, business: Bool? = false) {
         self.id = id
         self.login = login
         self.photoUrl = photoUrl

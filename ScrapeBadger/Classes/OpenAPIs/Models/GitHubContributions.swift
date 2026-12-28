@@ -12,19 +12,19 @@ import AnyCodable
 
 public struct GitHubContributions: Codable, JSONEncodable, Hashable {
 
-    public var total: Int
+    public var total: Int64
     public var calendar: [GitHubCalendarDay]
     public var from: Date
     public var to: Date
     public var activityOverview: GitHubActivityOverview?
     public var activity: [GitHubActivityBlock]?
-    public var privateContributions: Int?
+    public var privateContributions: Int64?
     public var activityFrom: String?
     public var activityTo: String?
     public var previousActivityUrl: String?
-    public var years: [Int]?
+    public var years: [Int64]?
 
-    public init(total: Int, calendar: [GitHubCalendarDay], from: Date, to: Date, activityOverview: GitHubActivityOverview? = nil, activity: [GitHubActivityBlock]? = nil, privateContributions: Int? = nil, activityFrom: String? = nil, activityTo: String? = nil, previousActivityUrl: String? = nil, years: [Int]? = nil) {
+    public init(total: Int64, calendar: [GitHubCalendarDay], from: Date, to: Date, activityOverview: GitHubActivityOverview? = nil, activity: [GitHubActivityBlock]? = nil, privateContributions: Int64? = nil, activityFrom: String? = nil, activityTo: String? = nil, previousActivityUrl: String? = nil, years: [Int64]? = nil) {
         self.total = total
         self.calendar = calendar
         self.from = from
@@ -91,17 +91,17 @@ public struct GitHubContributions: Codable, JSONEncodable, Hashable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        total = try container.decode(Int.self, forKey: .total)
+        total = try container.decode(Int64.self, forKey: .total)
         calendar = try container.decode([GitHubCalendarDay].self, forKey: .calendar)
         from = try container.decode(Date.self, forKey: .from)
         to = try container.decode(Date.self, forKey: .to)
         activityOverview = try container.decodeIfPresent(GitHubActivityOverview.self, forKey: .activityOverview)
         activity = try container.decodeIfPresent([GitHubActivityBlock].self, forKey: .activity)
-        privateContributions = try container.decodeIfPresent(Int.self, forKey: .privateContributions)
+        privateContributions = try container.decodeIfPresent(Int64.self, forKey: .privateContributions)
         activityFrom = try container.decodeIfPresent(String.self, forKey: .activityFrom)
         activityTo = try container.decodeIfPresent(String.self, forKey: .activityTo)
         previousActivityUrl = try container.decodeIfPresent(String.self, forKey: .previousActivityUrl)
-        years = try container.decodeIfPresent([Int].self, forKey: .years)
+        years = try container.decodeIfPresent([Int64].self, forKey: .years)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("total")
         nonAdditionalPropertyKeys.insert("calendar")

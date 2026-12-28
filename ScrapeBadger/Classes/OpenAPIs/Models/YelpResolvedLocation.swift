@@ -15,6 +15,7 @@ public struct YelpResolvedLocation: Codable, JSONEncodable, Hashable {
     public var city: String?
     public var state: String?
     public var country: String?
+    /** Search centre, not a business. */
     public var latitude: Double?
     public var longitude: Double?
 

@@ -15,7 +15,7 @@ public struct AutoScout24Listing: Codable, JSONEncodable, Hashable {
 
     public var id: String
     public var crossReferenceId: String?
-    public var position: Int
+    public var position: Int64
     public var title: String
     public var url: String
     public var images: [String]?
@@ -23,7 +23,7 @@ public struct AutoScout24Listing: Codable, JSONEncodable, Hashable {
     public var price: Double?
     public var currency: String? = "EUR"
     public var priceFormatted: String?
-    public var priceEvaluation: Int?
+    public var priceEvaluation: Int64?
     public var priceEvaluationEnabled: Bool?
     public var priceDetails: [String: AnyCodable]?
     public var oldPriceFormatted: String?
@@ -32,7 +32,7 @@ public struct AutoScout24Listing: Codable, JSONEncodable, Hashable {
     public var vatLabelRequired: Bool?
     public var make: String?
     public var model: String?
-    public var modelId: Int?
+    public var modelId: Int64?
     public var modelGroup: String?
     public var variant: String?
     public var motorType: String?
@@ -43,22 +43,23 @@ public struct AutoScout24Listing: Codable, JSONEncodable, Hashable {
     public var fuel: String?
     public var fuelType: String?
     public var transmission: String?
-    public var mileageKm: Int?
+    public var mileageKm: Int64?
+    /** Month precision, YYYY-MM; no invented day. */
     public var firstRegistration: String?
-    public var registrationYear: Int?
-    public var registrationMonth: Int?
+    public var registrationYear: Int64?
+    public var registrationMonth: Int64?
     public var powerKw: Double?
     public var powerHp: Double?
-    public var displacementCc: Int?
+    public var displacementCc: Int64?
     public var isDamaged: Bool?
     public var availableNow: Bool?
     public var availableAt: String?
     public var availableUtc: Double?
-    public var availabilityInDays: Int?
+    public var availabilityInDays: Int64?
     public var location: [String: AnyCodable]?
     public var seller: [String: AnyCodable]?
     public var rating: Double?
-    public var ratingCount: Int?
+    public var ratingCount: Int64?
     public var ratingsEnabled: Bool?
     public var leasing: [String: AnyCodable]?
     public var seals: [[String: AnyCodable]]?
@@ -78,7 +79,7 @@ public struct AutoScout24Listing: Codable, JSONEncodable, Hashable {
     /** Additional native vehicle attributes, including localized labels. */
     public var vehicle: [String: AnyCodable]?
 
-    public init(id: String, crossReferenceId: String? = nil, position: Int, title: String, url: String, images: [String]? = nil, onlinePurchaseImages: [String]? = nil, price: Double? = nil, currency: String? = "EUR", priceFormatted: String? = nil, priceEvaluation: Int? = nil, priceEvaluationEnabled: Bool? = nil, priceDetails: [String: AnyCodable]? = nil, oldPriceFormatted: String? = nil, isSuperDeal: Bool? = nil, isConditionalPrice: Bool? = nil, vatLabelRequired: Bool? = nil, make: String? = nil, model: String? = nil, modelId: Int? = nil, modelGroup: String? = nil, variant: String? = nil, motorType: String? = nil, version: String? = nil, subtitle: String? = nil, articleType: String? = nil, offerType: String? = nil, fuel: String? = nil, fuelType: String? = nil, transmission: String? = nil, mileageKm: Int? = nil, firstRegistration: String? = nil, registrationYear: Int? = nil, registrationMonth: Int? = nil, powerKw: Double? = nil, powerHp: Double? = nil, displacementCc: Int? = nil, isDamaged: Bool? = nil, availableNow: Bool? = nil, availableAt: String? = nil, availableUtc: Double? = nil, availabilityInDays: Int? = nil, location: [String: AnyCodable]? = nil, seller: [String: AnyCodable]? = nil, rating: Double? = nil, ratingCount: Int? = nil, ratingsEnabled: Bool? = nil, leasing: [String: AnyCodable]? = nil, seals: [[String: AnyCodable]]? = nil, onlinePurchase: [String: AnyCodable]? = nil, electricVehicleBanner: [String: AnyCodable]? = nil, isDeliverable: Bool? = nil, hasVideo: Bool? = nil, has360Image: Bool? = nil, interestLevel: String? = nil, isTrending: Bool? = nil, adTier: String? = nil, resultType: String? = nil, resultSection: String? = nil, specialConditions: [AnyCodable]? = nil, vehicleDetails: [[String: AnyCodable]]? = nil, wltpValues: [String]? = nil, vehicle: [String: AnyCodable]? = nil) {
+    public init(id: String, crossReferenceId: String? = nil, position: Int64, title: String, url: String, images: [String]? = nil, onlinePurchaseImages: [String]? = nil, price: Double? = nil, currency: String? = "EUR", priceFormatted: String? = nil, priceEvaluation: Int64? = nil, priceEvaluationEnabled: Bool? = nil, priceDetails: [String: AnyCodable]? = nil, oldPriceFormatted: String? = nil, isSuperDeal: Bool? = nil, isConditionalPrice: Bool? = nil, vatLabelRequired: Bool? = nil, make: String? = nil, model: String? = nil, modelId: Int64? = nil, modelGroup: String? = nil, variant: String? = nil, motorType: String? = nil, version: String? = nil, subtitle: String? = nil, articleType: String? = nil, offerType: String? = nil, fuel: String? = nil, fuelType: String? = nil, transmission: String? = nil, mileageKm: Int64? = nil, firstRegistration: String? = nil, registrationYear: Int64? = nil, registrationMonth: Int64? = nil, powerKw: Double? = nil, powerHp: Double? = nil, displacementCc: Int64? = nil, isDamaged: Bool? = nil, availableNow: Bool? = nil, availableAt: String? = nil, availableUtc: Double? = nil, availabilityInDays: Int64? = nil, location: [String: AnyCodable]? = nil, seller: [String: AnyCodable]? = nil, rating: Double? = nil, ratingCount: Int64? = nil, ratingsEnabled: Bool? = nil, leasing: [String: AnyCodable]? = nil, seals: [[String: AnyCodable]]? = nil, onlinePurchase: [String: AnyCodable]? = nil, electricVehicleBanner: [String: AnyCodable]? = nil, isDeliverable: Bool? = nil, hasVideo: Bool? = nil, has360Image: Bool? = nil, interestLevel: String? = nil, isTrending: Bool? = nil, adTier: String? = nil, resultType: String? = nil, resultSection: String? = nil, specialConditions: [AnyCodable]? = nil, vehicleDetails: [[String: AnyCodable]]? = nil, wltpValues: [String]? = nil, vehicle: [String: AnyCodable]? = nil) {
         self.id = id
         self.crossReferenceId = crossReferenceId
         self.position = position

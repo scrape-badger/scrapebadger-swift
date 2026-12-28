@@ -22,6 +22,7 @@ public struct ExtractRule: Codable, JSONEncodable, Hashable {
     }
     /** CSS or XPath selector. */
     public var selector: String
+    /** Selector language; inferred from the selector when unset. */
     public var type: ModelType?
     /** Return every match as a list, not just the first. */
     public var all: Bool? = false
@@ -42,21 +43,6 @@ public struct ExtractRule: Codable, JSONEncodable, Hashable {
         case output
     }
 
-    public var additionalProperties: [String: AnyCodable] = [:]
-
-    public subscript(key: String) -> AnyCodable? {
-        get {
-            if let value = additionalProperties[key] {
-                return value
-            }
-            return nil
-        }
-
-        set {
-            additionalProperties[key] = newValue
-        }
-    }
-
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
@@ -65,26 +51,6 @@ public struct ExtractRule: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(all, forKey: .all)
         try container.encodeIfPresent(output, forKey: .output)
-        var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
-        try additionalPropertiesContainer.encodeMap(additionalProperties)
-    }
-
-    // Decodable protocol methods
-
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-
-        selector = try container.decode(String.self, forKey: .selector)
-        type = try container.decodeIfPresent(ModelType.self, forKey: .type)
-        all = try container.decodeIfPresent(Bool.self, forKey: .all)
-        output = try container.decodeIfPresent(Output.self, forKey: .output)
-        var nonAdditionalPropertyKeys = Set<String>()
-        nonAdditionalPropertyKeys.insert("selector")
-        nonAdditionalPropertyKeys.insert("type")
-        nonAdditionalPropertyKeys.insert("all")
-        nonAdditionalPropertyKeys.insert("output")
-        let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
-        additionalProperties = try additionalPropertiesContainer.decodeMap(AnyCodable.self, excludedKeys: nonAdditionalPropertyKeys)
     }
 }
 

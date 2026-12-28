@@ -3,11 +3,11 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**creditsBalance** | **Int** |  | 
-**subscriptionCreditsBalance** | **Int** |  | 
-**totalCreditsBalance** | **Int** |  | 
-**maxConcurrency** | **Int** |  | 
-**concurrentRequests** | **Int** |  | 
+**creditsBalance** | **Int64** |  | 
+**subscriptionCreditsBalance** | **Int64** |  | 
+**totalCreditsBalance** | **Int64** |  | 
+**maxConcurrency** | **Int64** |  | 
+**concurrentRequests** | **Int64** |  | 
 **subscription** | [**SubscriptionInfo**](SubscriptionInfo.md) |  | [optional] 
 **agentTrial** | [**AgentTrialInfo**](AgentTrialInfo.md) |  | [optional] 
 

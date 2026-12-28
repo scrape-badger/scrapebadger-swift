@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 **tag** | **String** |  | 
 **query** | **String** |  | 
 **intervalSeconds** | **Double** |  | 
-**maxResultsPerPoll** | **Int** |  | [optional] [default to 20]
+**maxResultsPerPoll** | **Int64** |  | [optional] [default to 20]
 **webhookUrl** | **String** |  | [optional] 
 **webhookSecret** | **String** |  | [optional] 
 

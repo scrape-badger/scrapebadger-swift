@@ -3,11 +3,11 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **Int** |  | 
+**id** | **Int64** |  | 
 **title** | **String** |  | 
 **slug** | **String** |  | 
-**itemCount** | **Int** |  | [optional] [default to 0]
-**favouriteCount** | **Int** |  | [optional] [default to 0]
+**itemCount** | **Int64** |  | [optional] [default to 0]
+**favouriteCount** | **Int64** |  | [optional] [default to 0]
 **isLuxury** | **Bool** |  | [optional] [default to false]
 **url** | **String** |  | [optional] 
 

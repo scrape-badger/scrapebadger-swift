@@ -13,12 +13,12 @@ import AnyCodable
 public struct RecentReview: Codable, JSONEncodable, Hashable {
 
     public var id: String
-    public var rating: Int
+    public var rating: Int64
     public var text: String
     public var publishedAt: String?
     public var consumerName: String
 
-    public init(id: String, rating: Int, text: String, publishedAt: String? = nil, consumerName: String) {
+    public init(id: String, rating: Int64, text: String, publishedAt: String? = nil, consumerName: String) {
         self.id = id
         self.rating = rating
         self.text = text
@@ -68,7 +68,7 @@ public struct RecentReview: Codable, JSONEncodable, Hashable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
         id = try container.decode(String.self, forKey: .id)
-        rating = try container.decode(Int.self, forKey: .rating)
+        rating = try container.decode(Int64.self, forKey: .rating)
         text = try container.decode(String.self, forKey: .text)
         publishedAt = try container.decodeIfPresent(String.self, forKey: .publishedAt)
         consumerName = try container.decode(String.self, forKey: .consumerName)

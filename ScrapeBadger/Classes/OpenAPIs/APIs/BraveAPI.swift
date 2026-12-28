@@ -73,7 +73,7 @@ open class BraveAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func braveAutocomplete(query: String, country: Country_braveAutocomplete? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BraveAutocompleteResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func braveAutocomplete(query: String, country: Country_braveAutocomplete? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BraveAutocompleteResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return braveAutocompleteWithRequestBuilder(query: query, country: country, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -102,7 +102,7 @@ open class BraveAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<BraveAutocompleteResponse> 
      */
-    open class func braveAutocompleteWithRequestBuilder(query: String, country: Country_braveAutocomplete? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BraveAutocompleteResponse> {
+    open class func braveAutocompleteWithRequestBuilder(query: String, country: Country_braveAutocomplete? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BraveAutocompleteResponse> {
         let localVariablePath = "/v1/brave/autocomplete"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -258,7 +258,7 @@ open class BraveAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func braveImageSearch(query: String, country: Country_braveImageSearch? = nil, uiLanguage: UiLanguage_braveImageSearch? = nil, safeSearch: SafeSearch_braveImageSearch? = nil, count: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BraveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func braveImageSearch(query: String, country: Country_braveImageSearch? = nil, uiLanguage: UiLanguage_braveImageSearch? = nil, safeSearch: SafeSearch_braveImageSearch? = nil, count: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BraveResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return braveImageSearchWithRequestBuilder(query: query, country: country, uiLanguage: uiLanguage, safeSearch: safeSearch, count: count, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -290,7 +290,7 @@ open class BraveAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<BraveResponse> 
      */
-    open class func braveImageSearchWithRequestBuilder(query: String, country: Country_braveImageSearch? = nil, uiLanguage: UiLanguage_braveImageSearch? = nil, safeSearch: SafeSearch_braveImageSearch? = nil, count: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BraveResponse> {
+    open class func braveImageSearchWithRequestBuilder(query: String, country: Country_braveImageSearch? = nil, uiLanguage: UiLanguage_braveImageSearch? = nil, safeSearch: SafeSearch_braveImageSearch? = nil, count: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BraveResponse> {
         let localVariablePath = "/v1/brave/images"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -335,7 +335,7 @@ open class BraveAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func braveListSupportedLocales(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BraveLocalesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func braveListSupportedLocales(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BraveLocalesResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return braveListSupportedLocalesWithRequestBuilder(prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -362,7 +362,7 @@ open class BraveAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<BraveLocalesResponse> 
      */
-    open class func braveListSupportedLocalesWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BraveLocalesResponse> {
+    open class func braveListSupportedLocalesWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BraveLocalesResponse> {
         let localVariablePath = "/v1/brave/locales"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -516,7 +516,7 @@ open class BraveAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func braveNewsSearch(query: String, country: Country_braveNewsSearch? = nil, uiLanguage: UiLanguage_braveNewsSearch? = nil, safeSearch: SafeSearch_braveNewsSearch? = nil, count: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BraveResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func braveNewsSearch(query: String, country: Country_braveNewsSearch? = nil, uiLanguage: UiLanguage_braveNewsSearch? = nil, safeSearch: SafeSearch_braveNewsSearch? = nil, count: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BraveResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return braveNewsSearchWithRequestBuilder(query: query, country: country, uiLanguage: uiLanguage, safeSearch: safeSearch, count: count, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -548,7 +548,7 @@ open class BraveAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<BraveResponse> 
      */
-    open class func braveNewsSearchWithRequestBuilder(query: String, country: Country_braveNewsSearch? = nil, uiLanguage: UiLanguage_braveNewsSearch? = nil, safeSearch: SafeSearch_braveNewsSearch? = nil, count: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BraveResponse> {
+    open class func braveNewsSearchWithRequestBuilder(query: String, country: Country_braveNewsSearch? = nil, uiLanguage: UiLanguage_braveNewsSearch? = nil, safeSearch: SafeSearch_braveNewsSearch? = nil, count: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BraveResponse> {
         let localVariablePath = "/v1/brave/news"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -708,7 +708,7 @@ open class BraveAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func braveVideoSearch(query: String, country: Country_braveVideoSearch? = nil, uiLanguage: UiLanguage_braveVideoSearch? = nil, safeSearch: SafeSearch_braveVideoSearch? = nil, page: Int? = nil, count: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BravePagedResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func braveVideoSearch(query: String, country: Country_braveVideoSearch? = nil, uiLanguage: UiLanguage_braveVideoSearch? = nil, safeSearch: SafeSearch_braveVideoSearch? = nil, page: Int64? = nil, count: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BravePagedResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return braveVideoSearchWithRequestBuilder(query: query, country: country, uiLanguage: uiLanguage, safeSearch: safeSearch, page: page, count: count, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -741,7 +741,7 @@ open class BraveAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<BravePagedResponse> 
      */
-    open class func braveVideoSearchWithRequestBuilder(query: String, country: Country_braveVideoSearch? = nil, uiLanguage: UiLanguage_braveVideoSearch? = nil, safeSearch: SafeSearch_braveVideoSearch? = nil, page: Int? = nil, count: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BravePagedResponse> {
+    open class func braveVideoSearchWithRequestBuilder(query: String, country: Country_braveVideoSearch? = nil, uiLanguage: UiLanguage_braveVideoSearch? = nil, safeSearch: SafeSearch_braveVideoSearch? = nil, page: Int64? = nil, count: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BravePagedResponse> {
         let localVariablePath = "/v1/brave/videos"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -915,7 +915,7 @@ open class BraveAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func braveWebSearch(query: String, country: Country_braveWebSearch? = nil, uiLanguage: UiLanguage_braveWebSearch? = nil, safeSearch: SafeSearch_braveWebSearch? = nil, page: Int? = nil, count: Int? = nil, freshness: Freshness_braveWebSearch? = nil, spellcheck: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BraveSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func braveWebSearch(query: String, country: Country_braveWebSearch? = nil, uiLanguage: UiLanguage_braveWebSearch? = nil, safeSearch: SafeSearch_braveWebSearch? = nil, page: Int64? = nil, count: Int64? = nil, freshness: Freshness_braveWebSearch? = nil, spellcheck: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BraveSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return braveWebSearchWithRequestBuilder(query: query, country: country, uiLanguage: uiLanguage, safeSearch: safeSearch, page: page, count: count, freshness: freshness, spellcheck: spellcheck, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -950,7 +950,7 @@ open class BraveAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<BraveSearchResponse> 
      */
-    open class func braveWebSearchWithRequestBuilder(query: String, country: Country_braveWebSearch? = nil, uiLanguage: UiLanguage_braveWebSearch? = nil, safeSearch: SafeSearch_braveWebSearch? = nil, page: Int? = nil, count: Int? = nil, freshness: Freshness_braveWebSearch? = nil, spellcheck: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BraveSearchResponse> {
+    open class func braveWebSearchWithRequestBuilder(query: String, country: Country_braveWebSearch? = nil, uiLanguage: UiLanguage_braveWebSearch? = nil, safeSearch: SafeSearch_braveWebSearch? = nil, page: Int64? = nil, count: Int64? = nil, freshness: Freshness_braveWebSearch? = nil, spellcheck: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BraveSearchResponse> {
         let localVariablePath = "/v1/brave/search"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

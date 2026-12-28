@@ -14,12 +14,14 @@ import AnyCodable
 public struct WebhookTestResponse: Codable, JSONEncodable, Hashable {
 
     public var success: Bool
-    public var statusCode: Int?
+    /** HTTP status code from the webhook URL */
+    public var statusCode: Int64?
     /** Round-trip time in milliseconds */
     public var responseTimeMs: Double
+    /** Error message if delivery failed */
     public var error: String?
 
-    public init(success: Bool, statusCode: Int? = nil, responseTimeMs: Double, error: String? = nil) {
+    public init(success: Bool, statusCode: Int64? = nil, responseTimeMs: Double, error: String? = nil) {
         self.success = success
         self.statusCode = statusCode
         self.responseTimeMs = responseTimeMs

@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**creditsRemaining** | **Int** |  | 
+**creditsRemaining** | **Int64** |  | 
 **expiresAt** | **Date** |  | [optional] 
 **claimUrl** | **String** |  | 
 

@@ -13,16 +13,16 @@ import AnyCodable
 public struct PortalApiRoutersV1AsosSearchResponse: Codable, JSONEncodable, Hashable {
 
     public var market: String
-    public var searchTerm: Searchterm?
-    public var categoryName: Categoryname?
-    public var totalResults: Int
-    public var offset: Int
-    public var limit: Int
-    public var nextOffset: NextOffset?
+    public var searchTerm: String?
+    public var categoryName: String?
+    public var totalResults: Int64
+    public var offset: Int64
+    public var limit: Int64
+    public var nextOffset: Int64?
     public var products: [Product]
     public var facets: [[String: AnyCodable]]?
 
-    public init(market: String, searchTerm: Searchterm? = nil, categoryName: Categoryname? = nil, totalResults: Int, offset: Int, limit: Int, nextOffset: NextOffset? = nil, products: [Product], facets: [[String: AnyCodable]]? = nil) {
+    public init(market: String, searchTerm: String? = nil, categoryName: String? = nil, totalResults: Int64, offset: Int64, limit: Int64, nextOffset: Int64? = nil, products: [Product], facets: [[String: AnyCodable]]? = nil) {
         self.market = market
         self.searchTerm = searchTerm
         self.categoryName = categoryName
@@ -84,12 +84,12 @@ public struct PortalApiRoutersV1AsosSearchResponse: Codable, JSONEncodable, Hash
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
         market = try container.decode(String.self, forKey: .market)
-        searchTerm = try container.decodeIfPresent(Searchterm.self, forKey: .searchTerm)
-        categoryName = try container.decodeIfPresent(Categoryname.self, forKey: .categoryName)
-        totalResults = try container.decode(Int.self, forKey: .totalResults)
-        offset = try container.decode(Int.self, forKey: .offset)
-        limit = try container.decode(Int.self, forKey: .limit)
-        nextOffset = try container.decodeIfPresent(NextOffset.self, forKey: .nextOffset)
+        searchTerm = try container.decodeIfPresent(String.self, forKey: .searchTerm)
+        categoryName = try container.decodeIfPresent(String.self, forKey: .categoryName)
+        totalResults = try container.decode(Int64.self, forKey: .totalResults)
+        offset = try container.decode(Int64.self, forKey: .offset)
+        limit = try container.decode(Int64.self, forKey: .limit)
+        nextOffset = try container.decodeIfPresent(Int64.self, forKey: .nextOffset)
         products = try container.decode([Product].self, forKey: .products)
         facets = try container.decodeIfPresent([[String: AnyCodable]].self, forKey: .facets)
         var nonAdditionalPropertyKeys = Set<String>()

@@ -15,14 +15,14 @@ Name | Type | Description | Notes
 **translatedPros** | **String** |  | 
 **translatedCons** | **String** |  | 
 **id** | **String** |  | 
-**ratingPercent** | **Int** |  | 
+**ratingPercent** | **Int64** |  | 
 **pros** | **String** |  | 
 **cons** | **String** |  | 
 **language** | **String** |  | 
 **source** | **String** |  | 
 **seller** | **String** |  | 
-**helpful** | **Int** |  | 
-**unhelpful** | **Int** |  | 
+**helpful** | **Int64** |  | 
+**unhelpful** | **Int64** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

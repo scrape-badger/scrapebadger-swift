@@ -15,10 +15,10 @@ public struct CategoryInfo: Codable, JSONEncodable, Hashable {
     public var id: String
     public var name: String
     public var parentId: String?
-    public var businessCount: Int?
+    public var businessCount: Int64?
     public var subcategories: [CategoryLevel]
 
-    public init(id: String, name: String, parentId: String? = nil, businessCount: Int? = nil, subcategories: [CategoryLevel]) {
+    public init(id: String, name: String, parentId: String? = nil, businessCount: Int64? = nil, subcategories: [CategoryLevel]) {
         self.id = id
         self.name = name
         self.parentId = parentId
@@ -70,7 +70,7 @@ public struct CategoryInfo: Codable, JSONEncodable, Hashable {
         id = try container.decode(String.self, forKey: .id)
         name = try container.decode(String.self, forKey: .name)
         parentId = try container.decodeIfPresent(String.self, forKey: .parentId)
-        businessCount = try container.decodeIfPresent(Int.self, forKey: .businessCount)
+        businessCount = try container.decodeIfPresent(Int64.self, forKey: .businessCount)
         subcategories = try container.decode([CategoryLevel].self, forKey: .subcategories)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("id")

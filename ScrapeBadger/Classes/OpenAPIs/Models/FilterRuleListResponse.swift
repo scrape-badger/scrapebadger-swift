@@ -14,11 +14,11 @@ import AnyCodable
 public struct FilterRuleListResponse: Codable, JSONEncodable, Hashable {
 
     public var rules: [FilterRuleResponse]
-    public var total: Int
-    public var page: Int
-    public var pageSize: Int
+    public var total: Int64
+    public var page: Int64
+    public var pageSize: Int64
 
-    public init(rules: [FilterRuleResponse], total: Int, page: Int, pageSize: Int) {
+    public init(rules: [FilterRuleResponse], total: Int64, page: Int64, pageSize: Int64) {
         self.rules = rules
         self.total = total
         self.page = page

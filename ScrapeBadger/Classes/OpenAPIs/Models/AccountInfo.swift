@@ -13,15 +13,15 @@ import AnyCodable
 /** Account information response: credit balances and max concurrency. */
 public struct AccountInfo: Codable, JSONEncodable, Hashable {
 
-    public var creditsBalance: Int
-    public var subscriptionCreditsBalance: Int
-    public var totalCreditsBalance: Int
-    public var maxConcurrency: Int
-    public var concurrentRequests: Int
+    public var creditsBalance: Int64
+    public var subscriptionCreditsBalance: Int64
+    public var totalCreditsBalance: Int64
+    public var maxConcurrency: Int64
+    public var concurrentRequests: Int64
     public var subscription: SubscriptionInfo?
     public var agentTrial: AgentTrialInfo?
 
-    public init(creditsBalance: Int, subscriptionCreditsBalance: Int, totalCreditsBalance: Int, maxConcurrency: Int, concurrentRequests: Int, subscription: SubscriptionInfo? = nil, agentTrial: AgentTrialInfo? = nil) {
+    public init(creditsBalance: Int64, subscriptionCreditsBalance: Int64, totalCreditsBalance: Int64, maxConcurrency: Int64, concurrentRequests: Int64, subscription: SubscriptionInfo? = nil, agentTrial: AgentTrialInfo? = nil) {
         self.creditsBalance = creditsBalance
         self.subscriptionCreditsBalance = subscriptionCreditsBalance
         self.totalCreditsBalance = totalCreditsBalance

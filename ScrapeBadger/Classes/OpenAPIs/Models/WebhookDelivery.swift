@@ -23,15 +23,15 @@ public struct WebhookDelivery: Codable, JSONEncodable, Hashable {
     public var endpoint: String
     /** `pending`: the call is still running. `delivering`: an attempt is under way or the next retry is due at `next_attempt_at`. `delivered`: the endpoint answered 2xx. `failed`: every attempt failed, a final status (not 408/429/5xx) came back, or a gateway restart interrupted the delivery (`last_error` \"interrupted (gateway restart)\"). */
     public var state: State
-    public var attempts: Int
-    public var lastStatus: Int?
+    public var attempts: Int64
+    public var lastStatus: Int64?
     public var lastError: String?
     /** Unix time the call was submitted. */
-    public var createdAt: Int
-    public var deliveredAt: Int?
+    public var createdAt: Int64
+    public var deliveredAt: Int64?
     public var callbackHost: String
 
-    public init(requestId: String, endpoint: String, state: State, attempts: Int, lastStatus: Int? = nil, lastError: String? = nil, createdAt: Int, deliveredAt: Int? = nil, callbackHost: String) {
+    public init(requestId: String, endpoint: String, state: State, attempts: Int64, lastStatus: Int64? = nil, lastError: String? = nil, createdAt: Int64, deliveredAt: Int64? = nil, callbackHost: String) {
         self.requestId = requestId
         self.endpoint = endpoint
         self.state = state

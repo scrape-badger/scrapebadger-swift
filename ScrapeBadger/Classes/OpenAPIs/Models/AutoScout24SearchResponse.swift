@@ -14,19 +14,19 @@ public struct AutoScout24SearchResponse: Codable, JSONEncodable, Hashable {
 
     public var market: String
     public var sourceUrl: String
-    public var totalResults: Int
-    public var totalPages: Int
-    public var page: Int
-    public var pageSize: Int? = 20
+    public var totalResults: Int64
+    public var totalPages: Int64
+    public var page: Int64
+    public var pageSize: Int64? = 20
     public var hasNextPage: Bool
-    public var nextPage: Int?
-    public var paginationCap: Int? = 200
+    public var nextPage: Int64?
+    public var paginationCap: Int64? = 200
     public var results: [AutoScout24Listing]
     public var filters: [String: AnyCodable]
     public var appliedFilters: [String: AnyCodable]
-    public var latencyMs: Int
+    public var latencyMs: Int64
 
-    public init(market: String, sourceUrl: String, totalResults: Int, totalPages: Int, page: Int, pageSize: Int? = 20, hasNextPage: Bool, nextPage: Int?, paginationCap: Int? = 200, results: [AutoScout24Listing], filters: [String: AnyCodable], appliedFilters: [String: AnyCodable], latencyMs: Int) {
+    public init(market: String, sourceUrl: String, totalResults: Int64, totalPages: Int64, page: Int64, pageSize: Int64? = 20, hasNextPage: Bool, nextPage: Int64?, paginationCap: Int64? = 200, results: [AutoScout24Listing], filters: [String: AnyCodable], appliedFilters: [String: AnyCodable], latencyMs: Int64) {
         self.market = market
         self.sourceUrl = sourceUrl
         self.totalResults = totalResults

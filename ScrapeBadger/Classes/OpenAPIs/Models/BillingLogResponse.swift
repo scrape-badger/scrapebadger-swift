@@ -17,12 +17,12 @@ public struct BillingLogResponse: Codable, JSONEncodable, Hashable {
     public var monitorId: String
     public var monitorName: String
     public var billedAt: Date
-    public var numAccounts: Int
+    public var numAccounts: Int64
     public var creditsDeducted: Double
     public var tierLabel: String
     public var rateApplied: Double
 
-    public init(id: String, monitorId: String, monitorName: String, billedAt: Date, numAccounts: Int, creditsDeducted: Double, tierLabel: String, rateApplied: Double) {
+    public init(id: String, monitorId: String, monitorName: String, billedAt: Date, numAccounts: Int64, creditsDeducted: Double, tierLabel: String, rateApplied: Double) {
         self.id = id
         self.monitorId = monitorId
         self.monitorName = monitorName

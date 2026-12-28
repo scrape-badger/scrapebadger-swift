@@ -18,9 +18,9 @@ public struct BusinessRef: Codable, JSONEncodable, Hashable {
     public var trustpilotUrl: String
     public var trustScore: Double?
     public var stars: Double?
-    public var reviewCount: Int?
+    public var reviewCount: Int64?
 
-    public init(id: String, name: String, domain: String, trustpilotUrl: String, trustScore: Double? = nil, stars: Double? = nil, reviewCount: Int? = nil) {
+    public init(id: String, name: String, domain: String, trustpilotUrl: String, trustScore: Double? = nil, stars: Double? = nil, reviewCount: Int64? = nil) {
         self.id = id
         self.name = name
         self.domain = domain
@@ -81,7 +81,7 @@ public struct BusinessRef: Codable, JSONEncodable, Hashable {
         trustpilotUrl = try container.decode(String.self, forKey: .trustpilotUrl)
         trustScore = try container.decodeIfPresent(Double.self, forKey: .trustScore)
         stars = try container.decodeIfPresent(Double.self, forKey: .stars)
-        reviewCount = try container.decodeIfPresent(Int.self, forKey: .reviewCount)
+        reviewCount = try container.decodeIfPresent(Int64.self, forKey: .reviewCount)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("id")
         nonAdditionalPropertyKeys.insert("name")

@@ -17,20 +17,24 @@ public struct ScreenshotRequest: Codable, JSONEncodable, Hashable {
         case premium = "premium"
         case ultra = "ultra"
     }
-    static let widthRule = NumericRule<Int>(minimum: 320, exclusiveMinimum: false, maximum: 3840, exclusiveMaximum: false, multipleOf: nil)
-    static let heightRule = NumericRule<Int>(minimum: 240, exclusiveMinimum: false, maximum: 4320, exclusiveMaximum: false, multipleOf: nil)
+    static let widthRule = NumericRule<Int64>(minimum: 320, exclusiveMinimum: false, maximum: 3840, exclusiveMaximum: false, multipleOf: nil)
+    static let heightRule = NumericRule<Int64>(minimum: 240, exclusiveMinimum: false, maximum: 4320, exclusiveMaximum: false, multipleOf: nil)
     /** The page to fetch. */
     public var url: String
+    /** CSS selector to wait for before capturing (browser render). */
     public var waitFor: String?
+    /** Proxy exit country (ISO code). */
     public var country: String?
     /** Proxy pool: simple, premium or ultra. */
     public var proxyTier: ProxyTier? = .simple
     /** Capture the whole scrollable page instead of the viewport. */
     public var fullPage: Bool? = false
-    public var width: Int?
-    public var height: Int?
+    /** Viewport width in pixels. */
+    public var width: Int64?
+    /** Viewport height in pixels. */
+    public var height: Int64?
 
-    public init(url: String, waitFor: String? = nil, country: String? = nil, proxyTier: ProxyTier? = .simple, fullPage: Bool? = false, width: Int? = nil, height: Int? = nil) {
+    public init(url: String, waitFor: String? = nil, country: String? = nil, proxyTier: ProxyTier? = .simple, fullPage: Bool? = false, width: Int64? = nil, height: Int64? = nil) {
         self.url = url
         self.waitFor = waitFor
         self.country = country
@@ -50,21 +54,6 @@ public struct ScreenshotRequest: Codable, JSONEncodable, Hashable {
         case height
     }
 
-    public var additionalProperties: [String: AnyCodable] = [:]
-
-    public subscript(key: String) -> AnyCodable? {
-        get {
-            if let value = additionalProperties[key] {
-                return value
-            }
-            return nil
-        }
-
-        set {
-            additionalProperties[key] = newValue
-        }
-    }
-
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
@@ -76,32 +65,6 @@ public struct ScreenshotRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(fullPage, forKey: .fullPage)
         try container.encodeIfPresent(width, forKey: .width)
         try container.encodeIfPresent(height, forKey: .height)
-        var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
-        try additionalPropertiesContainer.encodeMap(additionalProperties)
-    }
-
-    // Decodable protocol methods
-
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-
-        url = try container.decode(String.self, forKey: .url)
-        waitFor = try container.decodeIfPresent(String.self, forKey: .waitFor)
-        country = try container.decodeIfPresent(String.self, forKey: .country)
-        proxyTier = try container.decodeIfPresent(ProxyTier.self, forKey: .proxyTier)
-        fullPage = try container.decodeIfPresent(Bool.self, forKey: .fullPage)
-        width = try container.decodeIfPresent(Int.self, forKey: .width)
-        height = try container.decodeIfPresent(Int.self, forKey: .height)
-        var nonAdditionalPropertyKeys = Set<String>()
-        nonAdditionalPropertyKeys.insert("url")
-        nonAdditionalPropertyKeys.insert("wait_for")
-        nonAdditionalPropertyKeys.insert("country")
-        nonAdditionalPropertyKeys.insert("proxy_tier")
-        nonAdditionalPropertyKeys.insert("full_page")
-        nonAdditionalPropertyKeys.insert("width")
-        nonAdditionalPropertyKeys.insert("height")
-        let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
-        additionalProperties = try additionalPropertiesContainer.decodeMap(AnyCodable.self, excludedKeys: nonAdditionalPropertyKeys)
     }
 }
 

@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**productId** | **Int** |  | 
+**productId** | **Int64** |  | 
 **productPrice** | [**Price**](Price.md) |  | [optional] 
 **isInStock** | **Bool** |  | 
 **variants** | [Variant] |  | [optional] 

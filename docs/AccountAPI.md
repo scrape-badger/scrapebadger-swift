@@ -150,7 +150,7 @@ This endpoint does not need any parameter.
 
 # **accountWebhookDeliveries**
 ```swift
-    open class func accountWebhookDeliveries(limit: Int? = nil, completion: @escaping (_ data: WebhookDeliveries?, _ error: Error?) -> Void)
+    open class func accountWebhookDeliveries(limit: Int64? = nil, completion: @escaping (_ data: WebhookDeliveries?, _ error: Error?) -> Void)
 ```
 
 Webhook deliveries
@@ -162,7 +162,7 @@ This account's async-request webhook deliveries of the last 24 h, newest first. 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ScrapeBadger
 
-let limit = 987 // Int | How many deliveries to return (1-200). (optional) (default to 50)
+let limit = 987 // Int64 | How many deliveries to return (1-200). (optional) (default to 50)
 
 // Webhook deliveries
 AccountAPI.accountWebhookDeliveries(limit: limit) { (response, error) in
@@ -181,7 +181,7 @@ AccountAPI.accountWebhookDeliveries(limit: limit) { (response, error) in
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **Int** | How many deliveries to return (1-200). | [optional] [default to 50]
+ **limit** | **Int64** | How many deliveries to return (1-200). | [optional] [default to 50]
 
 ### Return type
 

@@ -12,11 +12,11 @@ import AnyCodable
 
 public struct HTTPValidationErrorDetail: Codable, JSONEncodable, Hashable {
 
-    public var loc: [ValidationErrorLocInner]
+    public var loc: [AnyCodable]
     public var msg: String
     public var type: String
 
-    public init(loc: [ValidationErrorLocInner], msg: String, type: String) {
+    public init(loc: [AnyCodable], msg: String, type: String) {
         self.loc = loc
         self.msg = msg
         self.type = type

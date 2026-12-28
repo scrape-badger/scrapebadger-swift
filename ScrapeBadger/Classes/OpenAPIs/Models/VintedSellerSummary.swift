@@ -13,18 +13,18 @@ import AnyCodable
 /** Richer seller block carried on item detail. */
 public struct VintedSellerSummary: Codable, JSONEncodable, Hashable {
 
-    public var id: Int
+    public var id: Int64
     public var login: String? = ""
     public var photoUrl: String?
     public var business: Bool? = false
-    public var feedbackCount: Int? = 0
+    public var feedbackCount: Int64? = 0
     public var feedbackReputation: Double? = 0.0
-    public var itemCount: Int? = 0
+    public var itemCount: Int64? = 0
     public var location: String?
     public var lastSeen: String?
     public var badges: [String]?
 
-    public init(id: Int, login: String? = "", photoUrl: String? = nil, business: Bool? = false, feedbackCount: Int? = 0, feedbackReputation: Double? = 0.0, itemCount: Int? = 0, location: String? = nil, lastSeen: String? = nil, badges: [String]? = nil) {
+    public init(id: Int64, login: String? = "", photoUrl: String? = nil, business: Bool? = false, feedbackCount: Int64? = 0, feedbackReputation: Double? = 0.0, itemCount: Int64? = 0, location: String? = nil, lastSeen: String? = nil, badges: [String]? = nil) {
         self.id = id
         self.login = login
         self.photoUrl = photoUrl

@@ -12,13 +12,13 @@ import AnyCodable
 
 public struct Variant: Codable, JSONEncodable, Hashable {
 
-    public var variantId: Int?
-    public var id: Int?
+    public var variantId: Int64?
+    public var id: Int64?
     public var size: String?
     public var brandSize: String?
-    public var sizeId: Int?
+    public var sizeId: Int64?
     public var colour: String?
-    public var colourWayId: Int?
+    public var colourWayId: Int64?
     public var sku: String?
     public var isAvailable: Bool?
     public var isInStock: Bool?
@@ -26,7 +26,7 @@ public struct Variant: Codable, JSONEncodable, Hashable {
     public var isRestockingSoon: Bool?
     public var price: Price?
 
-    public init(variantId: Int? = nil, id: Int? = nil, size: String? = nil, brandSize: String? = nil, sizeId: Int? = nil, colour: String? = nil, colourWayId: Int? = nil, sku: String? = nil, isAvailable: Bool? = nil, isInStock: Bool? = nil, isLowInStock: Bool? = nil, isRestockingSoon: Bool? = nil, price: Price? = nil) {
+    public init(variantId: Int64? = nil, id: Int64? = nil, size: String? = nil, brandSize: String? = nil, sizeId: Int64? = nil, colour: String? = nil, colourWayId: Int64? = nil, sku: String? = nil, isAvailable: Bool? = nil, isInStock: Bool? = nil, isLowInStock: Bool? = nil, isRestockingSoon: Bool? = nil, price: Price? = nil) {
         self.variantId = variantId
         self.id = id
         self.size = size
@@ -99,13 +99,13 @@ public struct Variant: Codable, JSONEncodable, Hashable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        variantId = try container.decodeIfPresent(Int.self, forKey: .variantId)
-        id = try container.decodeIfPresent(Int.self, forKey: .id)
+        variantId = try container.decodeIfPresent(Int64.self, forKey: .variantId)
+        id = try container.decodeIfPresent(Int64.self, forKey: .id)
         size = try container.decodeIfPresent(String.self, forKey: .size)
         brandSize = try container.decodeIfPresent(String.self, forKey: .brandSize)
-        sizeId = try container.decodeIfPresent(Int.self, forKey: .sizeId)
+        sizeId = try container.decodeIfPresent(Int64.self, forKey: .sizeId)
         colour = try container.decodeIfPresent(String.self, forKey: .colour)
-        colourWayId = try container.decodeIfPresent(Int.self, forKey: .colourWayId)
+        colourWayId = try container.decodeIfPresent(Int64.self, forKey: .colourWayId)
         sku = try container.decodeIfPresent(String.self, forKey: .sku)
         isAvailable = try container.decodeIfPresent(Bool.self, forKey: .isAvailable)
         isInStock = try container.decodeIfPresent(Bool.self, forKey: .isInStock)

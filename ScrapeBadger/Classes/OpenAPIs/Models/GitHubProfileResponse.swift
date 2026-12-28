@@ -20,10 +20,11 @@ public struct GitHubProfileResponse: Codable, JSONEncodable, Hashable {
     public var organizations: [GitHubAccountPreview]?
     public var sponsors: [GitHubAccountPreview]?
     public var sponsoring: [GitHubAccountPreview]?
-    public var additionalSponsorsCount: Int?
-    public var additionalSponsoringCount: Int?
+    public var additionalSponsorsCount: Int64?
+    public var additionalSponsoringCount: Int64?
     public var achievements: [GitHubAchievement]?
     public var highlights: [GitHubTextLink]?
+    /** Public user overview only; omitted for organizations and other tabs. */
     public var contributions: GitHubContributions?
     public var repositories: [GitHubRepository]?
     public var starredRepositories: [GitHubRepository]?
@@ -34,7 +35,7 @@ public struct GitHubProfileResponse: Codable, JSONEncodable, Hashable {
     public var people: [GitHubAccountPreview]?
     public var verifiedDomains: [String]?
 
-    public init(profile: GitHubProfile, pinnedRepositories: [GitHubRepository]? = nil, popularRepositories: [GitHubRepository]? = nil, readme: GitHubReadme? = nil, organizations: [GitHubAccountPreview]? = nil, sponsors: [GitHubAccountPreview]? = nil, sponsoring: [GitHubAccountPreview]? = nil, additionalSponsorsCount: Int? = nil, additionalSponsoringCount: Int? = nil, achievements: [GitHubAchievement]? = nil, highlights: [GitHubTextLink]? = nil, contributions: GitHubContributions? = nil, repositories: [GitHubRepository]? = nil, starredRepositories: [GitHubRepository]? = nil, starLists: [GitHubNamedLink]? = nil, pagination: GitHubPagination? = nil, topLanguages: [GitHubLanguage]? = nil, topics: [String]? = nil, people: [GitHubAccountPreview]? = nil, verifiedDomains: [String]? = nil) {
+    public init(profile: GitHubProfile, pinnedRepositories: [GitHubRepository]? = nil, popularRepositories: [GitHubRepository]? = nil, readme: GitHubReadme? = nil, organizations: [GitHubAccountPreview]? = nil, sponsors: [GitHubAccountPreview]? = nil, sponsoring: [GitHubAccountPreview]? = nil, additionalSponsorsCount: Int64? = nil, additionalSponsoringCount: Int64? = nil, achievements: [GitHubAchievement]? = nil, highlights: [GitHubTextLink]? = nil, contributions: GitHubContributions? = nil, repositories: [GitHubRepository]? = nil, starredRepositories: [GitHubRepository]? = nil, starLists: [GitHubNamedLink]? = nil, pagination: GitHubPagination? = nil, topLanguages: [GitHubLanguage]? = nil, topics: [String]? = nil, people: [GitHubAccountPreview]? = nil, verifiedDomains: [String]? = nil) {
         self.profile = profile
         self.pinnedRepositories = pinnedRepositories
         self.popularRepositories = popularRepositories
@@ -135,8 +136,8 @@ public struct GitHubProfileResponse: Codable, JSONEncodable, Hashable {
         organizations = try container.decodeIfPresent([GitHubAccountPreview].self, forKey: .organizations)
         sponsors = try container.decodeIfPresent([GitHubAccountPreview].self, forKey: .sponsors)
         sponsoring = try container.decodeIfPresent([GitHubAccountPreview].self, forKey: .sponsoring)
-        additionalSponsorsCount = try container.decodeIfPresent(Int.self, forKey: .additionalSponsorsCount)
-        additionalSponsoringCount = try container.decodeIfPresent(Int.self, forKey: .additionalSponsoringCount)
+        additionalSponsorsCount = try container.decodeIfPresent(Int64.self, forKey: .additionalSponsorsCount)
+        additionalSponsoringCount = try container.decodeIfPresent(Int64.self, forKey: .additionalSponsoringCount)
         achievements = try container.decodeIfPresent([GitHubAchievement].self, forKey: .achievements)
         highlights = try container.decodeIfPresent([GitHubTextLink].self, forKey: .highlights)
         contributions = try container.decodeIfPresent(GitHubContributions.self, forKey: .contributions)

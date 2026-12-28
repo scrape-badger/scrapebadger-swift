@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **Int** |  | 
+**id** | **Int64** |  | 
 **login** | **String** |  | 
 **photoUrl** | **String** |  | [optional] 
 **business** | **Bool** |  | [optional] [default to false]

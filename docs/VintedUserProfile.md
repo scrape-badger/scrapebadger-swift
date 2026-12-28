@@ -3,21 +3,21 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **Int** |  | 
+**id** | **Int64** |  | 
 **login** | **String** |  | 
 **photoUrl** | **String** |  | [optional] 
 **business** | **Bool** |  | [optional] [default to false]
 **countryCode** | **String** |  | [optional] 
 **city** | **String** |  | [optional] 
-**feedbackCount** | **Int** |  | [optional] [default to 0]
+**feedbackCount** | **Int64** |  | [optional] [default to 0]
 **feedbackReputation** | **Double** |  | [optional] [default to 0.0]
-**positiveFeedbackCount** | **Int** |  | [optional] [default to 0]
-**neutralFeedbackCount** | **Int** |  | [optional] [default to 0]
-**negativeFeedbackCount** | **Int** |  | [optional] [default to 0]
-**itemCount** | **Int** |  | [optional] [default to 0]
-**totalItemsCount** | **Int** |  | [optional] [default to 0]
-**followersCount** | **Int** |  | [optional] [default to 0]
-**followingCount** | **Int** |  | [optional] [default to 0]
+**positiveFeedbackCount** | **Int64** |  | [optional] [default to 0]
+**neutralFeedbackCount** | **Int64** |  | [optional] [default to 0]
+**negativeFeedbackCount** | **Int64** |  | [optional] [default to 0]
+**itemCount** | **Int64** |  | [optional] [default to 0]
+**totalItemsCount** | **Int64** |  | [optional] [default to 0]
+**followersCount** | **Int64** |  | [optional] [default to 0]
+**followingCount** | **Int64** |  | [optional] [default to 0]
 **isOnline** | **Bool** |  | [optional] [default to false]
 **isOnHoliday** | **Bool** |  | [optional] [default to false]
 **lastLogedOnTs** | **String** |  | [optional] 

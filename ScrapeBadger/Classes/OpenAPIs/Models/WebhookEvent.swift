@@ -17,24 +17,26 @@ public struct WebhookEvent: Codable, JSONEncodable, Hashable {
         case requestPeriodCompleted = "request.completed"
     }
     public var event: Event
-    public var requestId: String?
+    public var requestId: String
+    /** Set for an item of `POST /v1/batch`. */
     public var batchId: String?
     /** The call's own HTTP status. */
-    public var status: Int
+    public var status: Int64
     /** The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms). */
     public var headers: [String: String]
-    public var resultUrl: String?
+    public var resultUrl: String
     /** Unix time. */
-    public var resultExpiresAt: Int
-    public var bodySize: Int?
+    public var resultExpiresAt: Int64
+    public var bodySize: Int64
+    /** The call's body: parsed JSON for a JSON response, else text; null when omitted. */
     public var body: AnyCodable?
     /** Present (true) when the body was over 1 MB: fetch `result_url`. */
     public var bodyOmitted: Bool?
-    public var attempt: Int?
+    public var attempt: Int64
     /** Unix time of this attempt. */
-    public var sentAt: Int
+    public var sentAt: Int64
 
-    public init(event: Event, requestId: String?, batchId: String?, status: Int, headers: [String: String], resultUrl: String?, resultExpiresAt: Int, bodySize: Int?, body: AnyCodable?, bodyOmitted: Bool? = nil, attempt: Int?, sentAt: Int) {
+    public init(event: Event, requestId: String, batchId: String?, status: Int64, headers: [String: String], resultUrl: String, resultExpiresAt: Int64, bodySize: Int64, body: AnyCodable?, bodyOmitted: Bool? = nil, attempt: Int64, sentAt: Int64) {
         self.event = event
         self.requestId = requestId
         self.batchId = batchId

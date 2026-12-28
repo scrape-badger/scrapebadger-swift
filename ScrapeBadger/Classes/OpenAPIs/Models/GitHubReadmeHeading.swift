@@ -12,11 +12,11 @@ import AnyCodable
 
 public struct GitHubReadmeHeading: Codable, JSONEncodable, Hashable {
 
-    public var level: Int
+    public var level: Int64
     public var text: String
     public var anchor: String
 
-    public init(level: Int, text: String, anchor: String) {
+    public init(level: Int64, text: String, anchor: String) {
         self.level = level
         self.text = text
         self.anchor = anchor
@@ -59,7 +59,7 @@ public struct GitHubReadmeHeading: Codable, JSONEncodable, Hashable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        level = try container.decode(Int.self, forKey: .level)
+        level = try container.decode(Int64.self, forKey: .level)
         text = try container.decode(String.self, forKey: .text)
         anchor = try container.decode(String.self, forKey: .anchor)
         var nonAdditionalPropertyKeys = Set<String>()

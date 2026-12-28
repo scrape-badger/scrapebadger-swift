@@ -14,16 +14,15 @@ public struct ReviewsResponse: Codable, JSONEncodable, Hashable {
 
     public var business: BusinessRef
     public var reviews: [Review]
-    public var page: Int
+    public var page: Int64
     /** Pages reachable, at most 10. */
-    public var totalPages: Int
+    public var totalPages: Int64
     /** Reviews matching the filters. */
-    public var totalReviews: Int
+    public var totalReviews: Int64
     public var hasMore: Bool
-    /** The filters Trustpilot applied. */
     public var filters: AppliedFilters
 
-    public init(business: BusinessRef, reviews: [Review], page: Int, totalPages: Int, totalReviews: Int, hasMore: Bool, filters: AppliedFilters) {
+    public init(business: BusinessRef, reviews: [Review], page: Int64, totalPages: Int64, totalReviews: Int64, hasMore: Bool, filters: AppliedFilters) {
         self.business = business
         self.reviews = reviews
         self.page = page
@@ -80,9 +79,9 @@ public struct ReviewsResponse: Codable, JSONEncodable, Hashable {
 
         business = try container.decode(BusinessRef.self, forKey: .business)
         reviews = try container.decode([Review].self, forKey: .reviews)
-        page = try container.decode(Int.self, forKey: .page)
-        totalPages = try container.decode(Int.self, forKey: .totalPages)
-        totalReviews = try container.decode(Int.self, forKey: .totalReviews)
+        page = try container.decode(Int64.self, forKey: .page)
+        totalPages = try container.decode(Int64.self, forKey: .totalPages)
+        totalReviews = try container.decode(Int64.self, forKey: .totalReviews)
         hasMore = try container.decode(Bool.self, forKey: .hasMore)
         filters = try container.decode(AppliedFilters.self, forKey: .filters)
         var nonAdditionalPropertyKeys = Set<String>()

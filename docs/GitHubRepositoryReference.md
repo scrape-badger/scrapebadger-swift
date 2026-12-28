@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 **name** | **String** |  | 
 **fullName** | **String** |  | 
 **link** | **String** |  | 
-**id** | **Int** |  | [optional] 
+**id** | **Int64** |  | [optional] 
 **owner** | [**GitHubRepositoryAccount**](GitHubRepositoryAccount.md) |  | [optional] 
 **description** | **String** |  | [optional] 
 **defaultBranch** | **String** |  | [optional] 

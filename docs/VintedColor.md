@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **Int** |  | 
+**id** | **Int64** |  | 
 **title** | **String** |  | 
 **hex** | **String** |  | 
 **code** | **String** |  | 

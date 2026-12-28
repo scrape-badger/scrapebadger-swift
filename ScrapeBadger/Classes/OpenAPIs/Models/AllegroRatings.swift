@@ -13,14 +13,14 @@ import AnyCodable
 public struct AllegroRatings: Codable, JSONEncodable, Hashable {
 
     public var market: String
-    public var totalResults: Int
-    public var totalPages: Int
-    public var page: Int
-    public var nextPage: Int?
+    public var totalResults: Int64
+    public var totalPages: Int64
+    public var page: Int64
+    public var nextPage: Int64?
     public var sellerId: String
     public var ratings: [AllegroRating]
 
-    public init(market: String, totalResults: Int, totalPages: Int, page: Int, nextPage: Int?, sellerId: String, ratings: [AllegroRating]) {
+    public init(market: String, totalResults: Int64, totalPages: Int64, page: Int64, nextPage: Int64?, sellerId: String, ratings: [AllegroRating]) {
         self.market = market
         self.totalResults = totalResults
         self.totalPages = totalPages

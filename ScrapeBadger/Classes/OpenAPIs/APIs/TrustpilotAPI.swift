@@ -27,7 +27,7 @@ open class TrustpilotAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func trustpilotGetBusiness(domain: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BusinessResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func trustpilotGetBusiness(domain: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: BusinessResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return trustpilotGetBusinessWithRequestBuilder(domain: domain, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -55,7 +55,7 @@ open class TrustpilotAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<BusinessResponse> 
      */
-    open class func trustpilotGetBusinessWithRequestBuilder(domain: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BusinessResponse> {
+    open class func trustpilotGetBusinessWithRequestBuilder(domain: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<BusinessResponse> {
         var localVariablePath = "/v1/trustpilot/businesses/{domain}"
         let domainPreEscape = "\(APIHelper.mapValueToPathItem(domain))"
         let domainPostEscape = domainPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -126,7 +126,7 @@ open class TrustpilotAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func trustpilotGetBusinessReviews(domain: String, page: Int? = nil, stars: String? = nil, languages: String? = nil, sort: Sort_trustpilotGetBusinessReviews? = nil, date: Date_trustpilotGetBusinessReviews? = nil, verified: Bool? = nil, replies: Bool? = nil, search: String? = nil, topics: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: ReviewsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func trustpilotGetBusinessReviews(domain: String, page: Int64? = nil, stars: String? = nil, languages: String? = nil, sort: Sort_trustpilotGetBusinessReviews? = nil, date: Date_trustpilotGetBusinessReviews? = nil, verified: Bool? = nil, replies: Bool? = nil, search: String? = nil, topics: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: ReviewsResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return trustpilotGetBusinessReviewsWithRequestBuilder(domain: domain, page: page, stars: stars, languages: languages, sort: sort, date: date, verified: verified, replies: replies, search: search, topics: topics, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -163,7 +163,7 @@ open class TrustpilotAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<ReviewsResponse> 
      */
-    open class func trustpilotGetBusinessReviewsWithRequestBuilder(domain: String, page: Int? = nil, stars: String? = nil, languages: String? = nil, sort: Sort_trustpilotGetBusinessReviews? = nil, date: Date_trustpilotGetBusinessReviews? = nil, verified: Bool? = nil, replies: Bool? = nil, search: String? = nil, topics: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<ReviewsResponse> {
+    open class func trustpilotGetBusinessReviewsWithRequestBuilder(domain: String, page: Int64? = nil, stars: String? = nil, languages: String? = nil, sort: Sort_trustpilotGetBusinessReviews? = nil, date: Date_trustpilotGetBusinessReviews? = nil, verified: Bool? = nil, replies: Bool? = nil, search: String? = nil, topics: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<ReviewsResponse> {
         var localVariablePath = "/v1/trustpilot/businesses/{domain}/reviews"
         let domainPreEscape = "\(APIHelper.mapValueToPathItem(domain))"
         let domainPostEscape = domainPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -239,7 +239,7 @@ open class TrustpilotAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func trustpilotGetCategoryBusinesses(categoryId: String, country: String? = nil, page: Int? = nil, sort: Sort_trustpilotGetCategoryBusinesses? = nil, minStars: MinStars_trustpilotGetCategoryBusinesses? = nil, claimed: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: CategoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func trustpilotGetCategoryBusinesses(categoryId: String, country: String? = nil, page: Int64? = nil, sort: Sort_trustpilotGetCategoryBusinesses? = nil, minStars: MinStars_trustpilotGetCategoryBusinesses? = nil, claimed: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: CategoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return trustpilotGetCategoryBusinessesWithRequestBuilder(categoryId: categoryId, country: country, page: page, sort: sort, minStars: minStars, claimed: claimed, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -272,7 +272,7 @@ open class TrustpilotAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<CategoryResponse> 
      */
-    open class func trustpilotGetCategoryBusinessesWithRequestBuilder(categoryId: String, country: String? = nil, page: Int? = nil, sort: Sort_trustpilotGetCategoryBusinesses? = nil, minStars: MinStars_trustpilotGetCategoryBusinesses? = nil, claimed: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<CategoryResponse> {
+    open class func trustpilotGetCategoryBusinessesWithRequestBuilder(categoryId: String, country: String? = nil, page: Int64? = nil, sort: Sort_trustpilotGetCategoryBusinesses? = nil, minStars: MinStars_trustpilotGetCategoryBusinesses? = nil, claimed: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<CategoryResponse> {
         var localVariablePath = "/v1/trustpilot/categories/{category_id}"
         let categoryIdPreEscape = "\(APIHelper.mapValueToPathItem(categoryId))"
         let categoryIdPostEscape = categoryIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -321,7 +321,7 @@ open class TrustpilotAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func trustpilotGetReview(reviewId: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: ReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func trustpilotGetReview(reviewId: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: ReviewResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return trustpilotGetReviewWithRequestBuilder(reviewId: reviewId, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -349,7 +349,7 @@ open class TrustpilotAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<ReviewResponse> 
      */
-    open class func trustpilotGetReviewWithRequestBuilder(reviewId: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<ReviewResponse> {
+    open class func trustpilotGetReviewWithRequestBuilder(reviewId: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<ReviewResponse> {
         var localVariablePath = "/v1/trustpilot/reviews/{review_id}"
         let reviewIdPreEscape = "\(APIHelper.mapValueToPathItem(reviewId))"
         let reviewIdPostEscape = reviewIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -392,7 +392,7 @@ open class TrustpilotAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func trustpilotListCategories(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: CategoriesResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func trustpilotListCategories(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: CategoriesResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return trustpilotListCategoriesWithRequestBuilder(prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -419,7 +419,7 @@ open class TrustpilotAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<CategoriesResponse> 
      */
-    open class func trustpilotListCategoriesWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<CategoriesResponse> {
+    open class func trustpilotListCategoriesWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<CategoriesResponse> {
         let localVariablePath = "/v1/trustpilot/categories"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -463,7 +463,7 @@ open class TrustpilotAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func trustpilotSearchBusinesses(query: String, country: String? = nil, page: Int? = nil, pageSize: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: PortalApiRoutersV1TrustpilotSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func trustpilotSearchBusinesses(query: String, country: String? = nil, page: Int64? = nil, pageSize: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: PortalApiRoutersV1TrustpilotSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return trustpilotSearchBusinessesWithRequestBuilder(query: query, country: country, page: page, pageSize: pageSize, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -494,7 +494,7 @@ open class TrustpilotAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<PortalApiRoutersV1TrustpilotSearchResponse> 
      */
-    open class func trustpilotSearchBusinessesWithRequestBuilder(query: String, country: String? = nil, page: Int? = nil, pageSize: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<PortalApiRoutersV1TrustpilotSearchResponse> {
+    open class func trustpilotSearchBusinessesWithRequestBuilder(query: String, country: String? = nil, page: Int64? = nil, pageSize: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<PortalApiRoutersV1TrustpilotSearchResponse> {
         let localVariablePath = "/v1/trustpilot/search"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

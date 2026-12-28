@@ -28,7 +28,7 @@ open class RealtorAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func realtorGetFullPropertyDetail(propertyId: String, market: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func realtorGetFullPropertyDetail(propertyId: String, market: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return realtorGetFullPropertyDetailWithRequestBuilder(propertyId: propertyId, market: market, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -57,7 +57,7 @@ open class RealtorAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func realtorGetFullPropertyDetailWithRequestBuilder(propertyId: String, market: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func realtorGetFullPropertyDetailWithRequestBuilder(propertyId: String, market: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/v1/realtor/properties/{property_id}"
         let propertyIdPreEscape = "\(APIHelper.mapValueToPathItem(propertyId))"
         let propertyIdPostEscape = propertyIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -101,7 +101,7 @@ open class RealtorAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func realtorListMarkets(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func realtorListMarkets(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return realtorListMarketsWithRequestBuilder(prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -128,7 +128,7 @@ open class RealtorAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func realtorListMarketsWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func realtorListMarketsWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/realtor/markets"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -171,7 +171,7 @@ open class RealtorAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func realtorLocationAutocomplete(query: String, market: String? = nil, limit: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func realtorLocationAutocomplete(query: String, market: String? = nil, limit: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return realtorLocationAutocompleteWithRequestBuilder(query: query, market: market, limit: limit, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -201,7 +201,7 @@ open class RealtorAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func realtorLocationAutocompleteWithRequestBuilder(query: String, market: String? = nil, limit: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func realtorLocationAutocompleteWithRequestBuilder(query: String, market: String? = nil, limit: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/realtor/autocomplete"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -351,7 +351,7 @@ open class RealtorAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func realtorSearchPropertyListings(location: String? = nil, market: String? = nil, status: String? = nil, priceMin: Double? = nil, priceMax: Double? = nil, bedsMin: Int? = nil, bathsMin: Int? = nil, sqftMin: Int? = nil, sqftMax: Int? = nil, propertyType: String? = nil, sort: String? = nil, page: Int? = nil, limit: Int? = nil, latMin: Double? = nil, latMax: Double? = nil, lngMin: Double? = nil, lngMax: Double? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func realtorSearchPropertyListings(location: String? = nil, market: String? = nil, status: String? = nil, priceMin: Double? = nil, priceMax: Double? = nil, bedsMin: Int64? = nil, bathsMin: Int64? = nil, sqftMin: Int64? = nil, sqftMax: Int64? = nil, propertyType: String? = nil, sort: String? = nil, page: Int64? = nil, limit: Int64? = nil, latMin: Double? = nil, latMax: Double? = nil, lngMin: Double? = nil, lngMax: Double? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return realtorSearchPropertyListingsWithRequestBuilder(location: location, market: market, status: status, priceMin: priceMin, priceMax: priceMax, bedsMin: bedsMin, bathsMin: bathsMin, sqftMin: sqftMin, sqftMax: sqftMax, propertyType: propertyType, sort: sort, page: page, limit: limit, latMin: latMin, latMax: latMax, lngMin: lngMin, lngMax: lngMax, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -395,7 +395,7 @@ open class RealtorAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func realtorSearchPropertyListingsWithRequestBuilder(location: String? = nil, market: String? = nil, status: String? = nil, priceMin: Double? = nil, priceMax: Double? = nil, bedsMin: Int? = nil, bathsMin: Int? = nil, sqftMin: Int? = nil, sqftMax: Int? = nil, propertyType: String? = nil, sort: String? = nil, page: Int? = nil, limit: Int? = nil, latMin: Double? = nil, latMax: Double? = nil, lngMin: Double? = nil, lngMax: Double? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func realtorSearchPropertyListingsWithRequestBuilder(location: String? = nil, market: String? = nil, status: String? = nil, priceMin: Double? = nil, priceMax: Double? = nil, bedsMin: Int64? = nil, bathsMin: Int64? = nil, sqftMin: Int64? = nil, sqftMax: Int64? = nil, propertyType: String? = nil, sort: String? = nil, page: Int64? = nil, limit: Int64? = nil, latMin: Double? = nil, latMax: Double? = nil, lngMin: Double? = nil, lngMax: Double? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/realtor/search"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

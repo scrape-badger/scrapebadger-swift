@@ -29,7 +29,7 @@ public struct AutoScout24ListingDetail: Codable, JSONEncodable, Hashable {
     public var isPriceOnRequest: Bool?
     public var isFinalPrice: Bool?
     public var medianPrice: Double?
-    public var priceEvaluation: Int?
+    public var priceEvaluation: Int64?
     public var priceDetails: [String: AnyCodable]?
     public var prices: [String: AnyCodable]?
     public var superDeal: [String: AnyCodable]?
@@ -37,19 +37,20 @@ public struct AutoScout24ListingDetail: Codable, JSONEncodable, Hashable {
     public var model: String?
     public var variant: String?
     public var version: String?
-    public var mileageKm: Int?
+    public var mileageKm: Int64?
+    /** Month precision, YYYY-MM; no invented day or timestamp. */
     public var firstRegistration: String?
-    public var registrationYear: Int?
-    public var registrationMonth: Int?
+    public var registrationYear: Int64?
+    public var registrationMonth: Int64?
     public var powerKw: Double?
     public var powerHp: Double?
-    public var displacementCc: Int?
+    public var displacementCc: Int64?
     public var transmission: String?
     public var bodyType: String?
     public var fuel: String?
     public var fuelType: String?
-    public var seats: Int?
-    public var doors: Int?
+    public var seats: Int64?
+    public var doors: Int64?
     /** Complete useful native specifications, including rawData, energy and history. */
     public var vehicle: [String: AnyCodable]?
     public var equipment: [String: [AnyCodable]]?
@@ -68,7 +69,7 @@ public struct AutoScout24ListingDetail: Codable, JSONEncodable, Hashable {
     public var location: [String: AnyCodable]?
     public var ratings: [String: AnyCodable]?
     public var rating: Double?
-    public var ratingCount: Int?
+    public var ratingCount: Int64?
     public var recommendPercentage: Double?
     public var whatsappNumber: String?
     public var identifier: [String: AnyCodable]?
@@ -85,7 +86,9 @@ public struct AutoScout24ListingDetail: Codable, JSONEncodable, Hashable {
     public var warranty: AnyCodable?
     public var hasWarranty: Bool?
     public var financingFlags: AnyCodable?
+    /** Summary of the financing, insurance and leasing offers shown on the listing (no tracking links). */
     public var financingAndInsurance: AnyCodable?
+    /** Online-purchase (smyle) details; null for ordinary dealer listings. */
     public var onlinePurchase: AnyCodable?
     public var seals: [AnyCodable]?
     public var specialConditions: [AnyCodable]?
@@ -98,7 +101,7 @@ public struct AutoScout24ListingDetail: Codable, JSONEncodable, Hashable {
     public var statistics: [String: AnyCodable]?
     public var interactionStatistics: [String: AnyCodable]?
 
-    public init(id: String, title: String, url: String, description: String? = nil, descriptionHtml: String? = nil, status: String? = nil, currency: String? = "EUR", price: Double? = nil, priceFormatted: String? = nil, netPrice: Double? = nil, vatRate: Double? = nil, isVatDeductible: Bool? = nil, isNegotiable: Bool? = nil, isPriceOnRequest: Bool? = nil, isFinalPrice: Bool? = nil, medianPrice: Double? = nil, priceEvaluation: Int? = nil, priceDetails: [String: AnyCodable]? = nil, prices: [String: AnyCodable]? = nil, superDeal: [String: AnyCodable]? = nil, make: String? = nil, model: String? = nil, variant: String? = nil, version: String? = nil, mileageKm: Int? = nil, firstRegistration: String? = nil, registrationYear: Int? = nil, registrationMonth: Int? = nil, powerKw: Double? = nil, powerHp: Double? = nil, displacementCc: Int? = nil, transmission: String? = nil, bodyType: String? = nil, fuel: String? = nil, fuelType: String? = nil, seats: Int? = nil, doors: Int? = nil, vehicle: [String: AnyCodable]? = nil, equipment: [String: [AnyCodable]]? = nil, images: [String]? = nil, headerImage: String? = nil, imageAltText: String? = nil, isCoverImagePlaceholder: Bool? = nil, coverImageAttractiveness: Double? = nil, youtubeLink: String? = nil, twinnerUrl: String? = nil, has360View: Bool? = nil, threeSixty: AnyCodable? = nil, vehicleReport: AnyCodable? = nil, partnerIntegrations: [[String: AnyCodable]]? = nil, seller: [String: AnyCodable]? = nil, location: [String: AnyCodable]? = nil, ratings: [String: AnyCodable]? = nil, rating: Double? = nil, ratingCount: Int? = nil, recommendPercentage: Double? = nil, whatsappNumber: String? = nil, identifier: [String: AnyCodable]? = nil, articleType: String? = nil, vehicleType: String? = nil, isNew: Bool? = nil, isDeliverable: Bool? = nil, availability: [String: AnyCodable]? = nil, availableAt: String? = nil, availableUtc: Double? = nil, createdAt: String? = nil, createdUtc: Double? = nil, leasingDetails: AnyCodable? = nil, warranty: AnyCodable? = nil, hasWarranty: Bool? = nil, financingFlags: AnyCodable? = nil, financingAndInsurance: AnyCodable? = nil, onlinePurchase: AnyCodable? = nil, seals: [AnyCodable]? = nil, specialConditions: [AnyCodable]? = nil, searchResultType: String? = nil, adTier: String? = nil, appliedAdTier: String? = nil, hasPremiumListingTreatment: Bool? = nil, isTrending: Bool? = nil, isListingBoost: Bool? = nil, statistics: [String: AnyCodable]? = nil, interactionStatistics: [String: AnyCodable]? = nil) {
+    public init(id: String, title: String, url: String, description: String? = nil, descriptionHtml: String? = nil, status: String? = nil, currency: String? = "EUR", price: Double? = nil, priceFormatted: String? = nil, netPrice: Double? = nil, vatRate: Double? = nil, isVatDeductible: Bool? = nil, isNegotiable: Bool? = nil, isPriceOnRequest: Bool? = nil, isFinalPrice: Bool? = nil, medianPrice: Double? = nil, priceEvaluation: Int64? = nil, priceDetails: [String: AnyCodable]? = nil, prices: [String: AnyCodable]? = nil, superDeal: [String: AnyCodable]? = nil, make: String? = nil, model: String? = nil, variant: String? = nil, version: String? = nil, mileageKm: Int64? = nil, firstRegistration: String? = nil, registrationYear: Int64? = nil, registrationMonth: Int64? = nil, powerKw: Double? = nil, powerHp: Double? = nil, displacementCc: Int64? = nil, transmission: String? = nil, bodyType: String? = nil, fuel: String? = nil, fuelType: String? = nil, seats: Int64? = nil, doors: Int64? = nil, vehicle: [String: AnyCodable]? = nil, equipment: [String: [AnyCodable]]? = nil, images: [String]? = nil, headerImage: String? = nil, imageAltText: String? = nil, isCoverImagePlaceholder: Bool? = nil, coverImageAttractiveness: Double? = nil, youtubeLink: String? = nil, twinnerUrl: String? = nil, has360View: Bool? = nil, threeSixty: AnyCodable? = nil, vehicleReport: AnyCodable? = nil, partnerIntegrations: [[String: AnyCodable]]? = nil, seller: [String: AnyCodable]? = nil, location: [String: AnyCodable]? = nil, ratings: [String: AnyCodable]? = nil, rating: Double? = nil, ratingCount: Int64? = nil, recommendPercentage: Double? = nil, whatsappNumber: String? = nil, identifier: [String: AnyCodable]? = nil, articleType: String? = nil, vehicleType: String? = nil, isNew: Bool? = nil, isDeliverable: Bool? = nil, availability: [String: AnyCodable]? = nil, availableAt: String? = nil, availableUtc: Double? = nil, createdAt: String? = nil, createdUtc: Double? = nil, leasingDetails: AnyCodable? = nil, warranty: AnyCodable? = nil, hasWarranty: Bool? = nil, financingFlags: AnyCodable? = nil, financingAndInsurance: AnyCodable? = nil, onlinePurchase: AnyCodable? = nil, seals: [AnyCodable]? = nil, specialConditions: [AnyCodable]? = nil, searchResultType: String? = nil, adTier: String? = nil, appliedAdTier: String? = nil, hasPremiumListingTreatment: Bool? = nil, isTrending: Bool? = nil, isListingBoost: Bool? = nil, statistics: [String: AnyCodable]? = nil, interactionStatistics: [String: AnyCodable]? = nil) {
         self.id = id
         self.title = title
         self.url = url

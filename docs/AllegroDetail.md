@@ -13,13 +13,13 @@ Name | Type | Description | Notes
 **sellerId** | **String** |  | 
 **superSeller** | **Bool** |  | 
 **rating** | **Double** |  | 
-**ratingCount** | **Int** |  | 
+**ratingCount** | **Int64** |  | 
 **parameters** | [String: [String]] |  | 
 **offerStatus** | **String** |  | [optional] [default to ""]
 **originalTitle** | **String** |  | [optional] [default to ""]
 **buyNow** | **Bool** |  | [optional] 
-**buyerCount** | **Int** |  | [optional] 
-**offerCount** | **Int** |  | [optional] 
+**buyerCount** | **Int64** |  | [optional] 
+**offerCount** | **Int64** |  | [optional] 
 **productOffersUrl** | **String** |  | [optional] [default to ""]
 **dispatchCountry** | **String** |  | [optional] [default to ""]
 **dispatchCountryName** | **String** |  | [optional] [default to ""]
@@ -34,8 +34,8 @@ Name | Type | Description | Notes
 **withdrawalPeriodLabel** | **String** |  | [optional] [default to ""]
 **returnCostLabel** | **String** |  | [optional] [default to ""]
 **sellerCompanyVerified** | **Bool** |  | [optional] 
-**sellerPositiveCountLastYear** | **Int** |  | [optional] 
-**sellerNegativeCountLastYear** | **Int** |  | [optional] 
+**sellerPositiveCountLastYear** | **Int64** |  | [optional] 
+**sellerNegativeCountLastYear** | **Int64** |  | [optional] 
 **sellerPositivePercentLastYear** | **Double** |  | [optional] 
 **sellerNegativePercentLastYear** | **Double** |  | [optional] 
 **startedAt** | **String** |  | [optional] 
@@ -61,11 +61,11 @@ Name | Type | Description | Notes
 **stockLabel** | **String** |  | 
 **stockType** | **String** |  | 
 **stockHidden** | **Bool** |  | 
-**purchaseLimit** | **Int** |  | 
+**purchaseLimit** | **Int64** |  | 
 **verifiedInternationalSeller** | **Bool** |  | 
 **ratingLabel** | **String** |  | 
-**reviewCount** | **Int** |  | 
-**deletedRatingCount** | **Int** |  | 
+**reviewCount** | **Int64** |  | 
+**deletedRatingCount** | **Int64** |  | 
 **ratingDistribution** | [String: AllegroRatingBucket] |  | 
 **features** | [AllegroFeature] |  | 
 **breadcrumbs** | [AllegroBreadcrumb] |  | 
@@ -79,8 +79,8 @@ Name | Type | Description | Notes
 **images** | **[String]** |  | 
 **condition** | **String** |  | 
 **availability** | **String** |  | 
-**stock** | **Int** |  | 
-**returnDays** | **Int** |  | 
+**stock** | **Int64** |  | 
+**returnDays** | **Int64** |  | 
 **sellerRating** | **String** |  | 
 **reviews** | [AllegroReview] |  | 
 

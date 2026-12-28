@@ -20,7 +20,7 @@ public struct SearchBusiness: Codable, JSONEncodable, Hashable {
     public var logoUrl: String?
     public var trustScore: Double?
     public var stars: Double?
-    public var reviewCount: Int
+    public var reviewCount: Int64
     public var countryCode: String?
     public var isVerified: Bool
     public var categories: [Category]
@@ -28,7 +28,7 @@ public struct SearchBusiness: Codable, JSONEncodable, Hashable {
     public var phone: String?
     public var email: String?
 
-    public init(id: String, name: String, domain: String, trustpilotUrl: String, websiteUrl: String? = nil, logoUrl: String? = nil, trustScore: Double? = nil, stars: Double? = nil, reviewCount: Int, countryCode: String? = nil, isVerified: Bool, categories: [Category], address: Address, phone: String? = nil, email: String? = nil) {
+    public init(id: String, name: String, domain: String, trustpilotUrl: String, websiteUrl: String? = nil, logoUrl: String? = nil, trustScore: Double? = nil, stars: Double? = nil, reviewCount: Int64, countryCode: String? = nil, isVerified: Bool, categories: [Category], address: Address, phone: String? = nil, email: String? = nil) {
         self.id = id
         self.name = name
         self.domain = domain
@@ -115,7 +115,7 @@ public struct SearchBusiness: Codable, JSONEncodable, Hashable {
         logoUrl = try container.decodeIfPresent(String.self, forKey: .logoUrl)
         trustScore = try container.decodeIfPresent(Double.self, forKey: .trustScore)
         stars = try container.decodeIfPresent(Double.self, forKey: .stars)
-        reviewCount = try container.decode(Int.self, forKey: .reviewCount)
+        reviewCount = try container.decode(Int64.self, forKey: .reviewCount)
         countryCode = try container.decodeIfPresent(String.self, forKey: .countryCode)
         isVerified = try container.decode(Bool.self, forKey: .isVerified)
         categories = try container.decode([Category].self, forKey: .categories)

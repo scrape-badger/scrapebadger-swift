@@ -33,7 +33,7 @@ open class IdealistaAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func idealistaAgencyByPhone(phone: String, market: String? = nil, operation: String? = nil, propertyType: String? = nil, page: Int? = nil, maxItems: Int? = nil, includeListings: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func idealistaAgencyByPhone(phone: String, market: String? = nil, operation: String? = nil, propertyType: String? = nil, page: Int64? = nil, maxItems: Int64? = nil, includeListings: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return idealistaAgencyByPhoneWithRequestBuilder(phone: phone, market: market, operation: operation, propertyType: propertyType, page: page, maxItems: maxItems, includeListings: includeListings, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -67,7 +67,7 @@ open class IdealistaAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func idealistaAgencyByPhoneWithRequestBuilder(phone: String, market: String? = nil, operation: String? = nil, propertyType: String? = nil, page: Int? = nil, maxItems: Int? = nil, includeListings: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func idealistaAgencyByPhoneWithRequestBuilder(phone: String, market: String? = nil, operation: String? = nil, propertyType: String? = nil, page: Int64? = nil, maxItems: Int64? = nil, includeListings: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/v1/idealista/agency/by-phone/{phone}"
         let phonePreEscape = "\(APIHelper.mapValueToPathItem(phone))"
         let phonePostEscape = phonePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -123,7 +123,7 @@ open class IdealistaAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func idealistaAgencyProfileListings(shortName: String, market: String? = nil, operation: String? = nil, propertyType: String? = nil, page: Int? = nil, maxItems: Int? = nil, includeListings: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func idealistaAgencyProfileListings(shortName: String, market: String? = nil, operation: String? = nil, propertyType: String? = nil, page: Int64? = nil, maxItems: Int64? = nil, includeListings: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return idealistaAgencyProfileListingsWithRequestBuilder(shortName: shortName, market: market, operation: operation, propertyType: propertyType, page: page, maxItems: maxItems, includeListings: includeListings, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -157,7 +157,7 @@ open class IdealistaAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func idealistaAgencyProfileListingsWithRequestBuilder(shortName: String, market: String? = nil, operation: String? = nil, propertyType: String? = nil, page: Int? = nil, maxItems: Int? = nil, includeListings: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func idealistaAgencyProfileListingsWithRequestBuilder(shortName: String, market: String? = nil, operation: String? = nil, propertyType: String? = nil, page: Int64? = nil, maxItems: Int64? = nil, includeListings: Bool? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/v1/idealista/agency/{short_name}"
         let shortNamePreEscape = "\(APIHelper.mapValueToPathItem(shortName))"
         let shortNamePostEscape = shortNamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -209,7 +209,7 @@ open class IdealistaAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func idealistaGetListingEngagementStats(propertyCode: String, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func idealistaGetListingEngagementStats(propertyCode: String, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return idealistaGetListingEngagementStatsWithRequestBuilder(propertyCode: propertyCode, market: market, locale: locale, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -239,7 +239,7 @@ open class IdealistaAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func idealistaGetListingEngagementStatsWithRequestBuilder(propertyCode: String, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func idealistaGetListingEngagementStatsWithRequestBuilder(propertyCode: String, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/v1/idealista/properties/{property_code}/stats"
         let propertyCodePreEscape = "\(APIHelper.mapValueToPathItem(propertyCode))"
         let propertyCodePostEscape = propertyCodePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -287,7 +287,7 @@ open class IdealistaAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func idealistaGetPropertyDetail(propertyCode: String, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func idealistaGetPropertyDetail(propertyCode: String, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return idealistaGetPropertyDetailWithRequestBuilder(propertyCode: propertyCode, market: market, locale: locale, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -317,7 +317,7 @@ open class IdealistaAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func idealistaGetPropertyDetailWithRequestBuilder(propertyCode: String, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func idealistaGetPropertyDetailWithRequestBuilder(propertyCode: String, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/v1/idealista/properties/{property_code}"
         let propertyCodePreEscape = "\(APIHelper.mapValueToPathItem(propertyCode))"
         let propertyCodePostEscape = propertyCodePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -452,7 +452,7 @@ open class IdealistaAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func idealistaListMarkets(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func idealistaListMarkets(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return idealistaListMarketsWithRequestBuilder(prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -479,7 +479,7 @@ open class IdealistaAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func idealistaListMarketsWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func idealistaListMarketsWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/idealista/markets"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -524,7 +524,7 @@ open class IdealistaAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func idealistaResolveLocations(query: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func idealistaResolveLocations(query: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return idealistaResolveLocationsWithRequestBuilder(query: query, operation: operation, propertyType: propertyType, market: market, locale: locale, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -556,7 +556,7 @@ open class IdealistaAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func idealistaResolveLocationsWithRequestBuilder(query: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func idealistaResolveLocationsWithRequestBuilder(query: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/idealista/suggest"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -613,7 +613,7 @@ open class IdealistaAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func idealistaSearchAllBeatsResultCap(location: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, maxResults: Int? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, minSize: Double? = nil, maxSize: Double? = nil, minRooms: Int? = nil, maxRooms: Int? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func idealistaSearchAllBeatsResultCap(location: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, maxResults: Int64? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, minSize: Double? = nil, maxSize: Double? = nil, minRooms: Int64? = nil, maxRooms: Int64? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return idealistaSearchAllBeatsResultCapWithRequestBuilder(location: location, operation: operation, propertyType: propertyType, market: market, maxResults: maxResults, minPrice: minPrice, maxPrice: maxPrice, minSize: minSize, maxSize: maxSize, minRooms: minRooms, maxRooms: maxRooms, locale: locale, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -652,7 +652,7 @@ open class IdealistaAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func idealistaSearchAllBeatsResultCapWithRequestBuilder(location: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, maxResults: Int? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, minSize: Double? = nil, maxSize: Double? = nil, minRooms: Int? = nil, maxRooms: Int? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func idealistaSearchAllBeatsResultCapWithRequestBuilder(location: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, maxResults: Int64? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, minSize: Double? = nil, maxSize: Double? = nil, minRooms: Int64? = nil, maxRooms: Int64? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/idealista/search/all"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -719,7 +719,7 @@ open class IdealistaAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func idealistaSearchListings(location: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, page: Int? = nil, maxItems: Int? = nil, sortBy: String? = nil, sortOrder: String? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, minSize: Double? = nil, maxSize: Double? = nil, minRooms: Int? = nil, maxRooms: Int? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func idealistaSearchListings(location: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, page: Int64? = nil, maxItems: Int64? = nil, sortBy: String? = nil, sortOrder: String? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, minSize: Double? = nil, maxSize: Double? = nil, minRooms: Int64? = nil, maxRooms: Int64? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return idealistaSearchListingsWithRequestBuilder(location: location, operation: operation, propertyType: propertyType, market: market, page: page, maxItems: maxItems, sortBy: sortBy, sortOrder: sortOrder, minPrice: minPrice, maxPrice: maxPrice, minSize: minSize, maxSize: maxSize, minRooms: minRooms, maxRooms: maxRooms, locale: locale, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -761,7 +761,7 @@ open class IdealistaAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func idealistaSearchListingsWithRequestBuilder(location: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, page: Int? = nil, maxItems: Int? = nil, sortBy: String? = nil, sortOrder: String? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, minSize: Double? = nil, maxSize: Double? = nil, minRooms: Int? = nil, maxRooms: Int? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func idealistaSearchListingsWithRequestBuilder(location: String, operation: String? = nil, propertyType: String? = nil, market: String? = nil, page: Int64? = nil, maxItems: Int64? = nil, sortBy: String? = nil, sortOrder: String? = nil, minPrice: Double? = nil, maxPrice: Double? = nil, minSize: Double? = nil, maxSize: Double? = nil, minRooms: Int64? = nil, maxRooms: Int64? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/idealista/search"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

@@ -4,12 +4,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **market** | **String** |  | 
-**searchTerm** | [**Searchterm**](Searchterm.md) |  | [optional] 
-**categoryName** | [**Categoryname**](Categoryname.md) |  | [optional] 
-**totalResults** | **Int** |  | 
-**offset** | **Int** |  | 
-**limit** | **Int** |  | 
-**nextOffset** | [**NextOffset**](NextOffset.md) |  | [optional] 
+**searchTerm** | **String** |  | [optional] 
+**categoryName** | **String** |  | [optional] 
+**totalResults** | **Int64** |  | 
+**offset** | **Int64** |  | 
+**limit** | **Int64** |  | 
+**nextOffset** | **Int64** |  | [optional] 
 **products** | [Product] |  | 
 **facets** | [[String: AnyCodable]] |  | [optional] 
 

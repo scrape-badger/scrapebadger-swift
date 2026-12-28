@@ -14,9 +14,9 @@ public struct StockResponse: Codable, JSONEncodable, Hashable {
 
     public var market: String
     public var products: [StockProduct]
-    public var missingProductIds: [Int]?
+    public var missingProductIds: [Int64]?
 
-    public init(market: String, products: [StockProduct], missingProductIds: [Int]? = nil) {
+    public init(market: String, products: [StockProduct], missingProductIds: [Int64]? = nil) {
         self.market = market
         self.products = products
         self.missingProductIds = missingProductIds
@@ -61,7 +61,7 @@ public struct StockResponse: Codable, JSONEncodable, Hashable {
 
         market = try container.decode(String.self, forKey: .market)
         products = try container.decode([StockProduct].self, forKey: .products)
-        missingProductIds = try container.decodeIfPresent([Int].self, forKey: .missingProductIds)
+        missingProductIds = try container.decodeIfPresent([Int64].self, forKey: .missingProductIds)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("market")
         nonAdditionalPropertyKeys.insert("products")

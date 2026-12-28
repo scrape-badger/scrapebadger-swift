@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **sellerId** | **String** |  | 
 **superSeller** | **Bool** |  | 
 **rating** | **Double** |  | 
-**ratingCount** | **Int** |  | 
+**ratingCount** | **Int64** |  | 
 **parameters** | [String: [String]] |  | 
 **largeImage** | **String** |  | [optional] [default to ""]
 **bundleLabel** | **String** |  | [optional] [default to ""]
@@ -33,7 +33,7 @@ Name | Type | Description | Notes
 **unitPrices** | **[String]** |  | 
 **badges** | [String: [String]] |  | 
 **popularityTooltip** | **String** |  | 
-**position** | **Int** |  | 
+**position** | **Int64** |  | 
 **images** | **[String]** |  | 
 **company** | **Bool** |  | 
 **sellerUrl** | **String** |  | 
@@ -50,7 +50,7 @@ Name | Type | Description | Notes
 **priceWithDelivery** | **String** |  | 
 **delivery** | **String** |  | 
 **popularity** | **String** |  | 
-**offerCount** | **Int** |  | 
+**offerCount** | **Int64** |  | 
 **sponsored** | **Bool** |  | 
 **promoted** | **Bool** |  | 
 

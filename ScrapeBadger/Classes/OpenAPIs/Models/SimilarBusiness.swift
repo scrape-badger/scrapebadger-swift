@@ -18,9 +18,9 @@ public struct SimilarBusiness: Codable, JSONEncodable, Hashable {
     public var logoUrl: String?
     public var trustScore: Double?
     public var stars: Double?
-    public var reviewCount: Int
+    public var reviewCount: Int64
 
-    public init(id: String, name: String, domain: String, logoUrl: String? = nil, trustScore: Double? = nil, stars: Double? = nil, reviewCount: Int) {
+    public init(id: String, name: String, domain: String, logoUrl: String? = nil, trustScore: Double? = nil, stars: Double? = nil, reviewCount: Int64) {
         self.id = id
         self.name = name
         self.domain = domain
@@ -81,7 +81,7 @@ public struct SimilarBusiness: Codable, JSONEncodable, Hashable {
         logoUrl = try container.decodeIfPresent(String.self, forKey: .logoUrl)
         trustScore = try container.decodeIfPresent(Double.self, forKey: .trustScore)
         stars = try container.decodeIfPresent(Double.self, forKey: .stars)
-        reviewCount = try container.decode(Int.self, forKey: .reviewCount)
+        reviewCount = try container.decode(Int64.self, forKey: .reviewCount)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("id")
         nonAdditionalPropertyKeys.insert("name")

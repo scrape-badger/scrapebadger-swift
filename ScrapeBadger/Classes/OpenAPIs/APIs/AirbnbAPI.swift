@@ -122,7 +122,7 @@ open class AirbnbAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func airbnbGetAvailabilityCalendar(roomId: String, month: Int? = nil, year: Int? = nil, months: Int? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func airbnbGetAvailabilityCalendar(roomId: String, month: Int64? = nil, year: Int64? = nil, months: Int64? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return airbnbGetAvailabilityCalendarWithRequestBuilder(roomId: roomId, month: month, year: year, months: months, currency: currency, locale: locale, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -155,7 +155,7 @@ open class AirbnbAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func airbnbGetAvailabilityCalendarWithRequestBuilder(roomId: String, month: Int? = nil, year: Int? = nil, months: Int? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func airbnbGetAvailabilityCalendarWithRequestBuilder(roomId: String, month: Int64? = nil, year: Int64? = nil, months: Int64? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/v1/airbnb/listings/{room_id}/calendar"
         let roomIdPreEscape = "\(APIHelper.mapValueToPathItem(roomId))"
         let roomIdPostEscape = roomIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -209,7 +209,7 @@ open class AirbnbAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func airbnbGetExperienceDetail(experienceId: String, adults: Int? = nil, children: Int? = nil, infants: Int? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func airbnbGetExperienceDetail(experienceId: String, adults: Int64? = nil, children: Int64? = nil, infants: Int64? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return airbnbGetExperienceDetailWithRequestBuilder(experienceId: experienceId, adults: adults, children: children, infants: infants, currency: currency, locale: locale, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -242,7 +242,7 @@ open class AirbnbAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func airbnbGetExperienceDetailWithRequestBuilder(experienceId: String, adults: Int? = nil, children: Int? = nil, infants: Int? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func airbnbGetExperienceDetailWithRequestBuilder(experienceId: String, adults: Int64? = nil, children: Int64? = nil, infants: Int64? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/v1/airbnb/experiences/{experience_id}"
         let experienceIdPreEscape = "\(APIHelper.mapValueToPathItem(experienceId))"
         let experienceIdPostEscape = experienceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -294,7 +294,7 @@ open class AirbnbAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func airbnbGetListingDetail(roomId: String, adults: Int? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func airbnbGetListingDetail(roomId: String, adults: Int64? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return airbnbGetListingDetailWithRequestBuilder(roomId: roomId, adults: adults, currency: currency, locale: locale, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -325,7 +325,7 @@ open class AirbnbAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func airbnbGetListingDetailWithRequestBuilder(roomId: String, adults: Int? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func airbnbGetListingDetailWithRequestBuilder(roomId: String, adults: Int64? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/v1/airbnb/listings/{room_id}"
         let roomIdPreEscape = "\(APIHelper.mapValueToPathItem(roomId))"
         let roomIdPostEscape = roomIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -377,7 +377,7 @@ open class AirbnbAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func airbnbGetListingReviews(roomId: String, limit: Int? = nil, offset: Int? = nil, sort: String? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func airbnbGetListingReviews(roomId: String, limit: Int64? = nil, offset: Int64? = nil, sort: String? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return airbnbGetListingReviewsWithRequestBuilder(roomId: roomId, limit: limit, offset: offset, sort: sort, currency: currency, locale: locale, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -410,7 +410,7 @@ open class AirbnbAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func airbnbGetListingReviewsWithRequestBuilder(roomId: String, limit: Int? = nil, offset: Int? = nil, sort: String? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func airbnbGetListingReviewsWithRequestBuilder(roomId: String, limit: Int64? = nil, offset: Int64? = nil, sort: String? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/v1/airbnb/listings/{room_id}/reviews"
         let roomIdPreEscape = "\(APIHelper.mapValueToPathItem(roomId))"
         let roomIdPostEscape = roomIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -462,7 +462,7 @@ open class AirbnbAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func airbnbSearchExperiences(location: String, cursor: String? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func airbnbSearchExperiences(location: String, cursor: String? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return airbnbSearchExperiencesWithRequestBuilder(location: location, cursor: cursor, currency: currency, locale: locale, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -493,7 +493,7 @@ open class AirbnbAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func airbnbSearchExperiencesWithRequestBuilder(location: String, cursor: String? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func airbnbSearchExperiencesWithRequestBuilder(location: String, cursor: String? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/airbnb/experiences"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -558,7 +558,7 @@ open class AirbnbAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func airbnbSearchStays(location: String? = nil, neLat: Double? = nil, neLng: Double? = nil, swLat: Double? = nil, swLng: Double? = nil, checkIn: String? = nil, checkOut: String? = nil, adults: Int? = nil, children: Int? = nil, infants: Int? = nil, pets: Int? = nil, priceMin: Int? = nil, priceMax: Int? = nil, minBedrooms: Int? = nil, minBeds: Int? = nil, minBathrooms: Int? = nil, roomType: String? = nil, cursor: String? = nil, limit: Int? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func airbnbSearchStays(location: String? = nil, neLat: Double? = nil, neLng: Double? = nil, swLat: Double? = nil, swLng: Double? = nil, checkIn: String? = nil, checkOut: String? = nil, adults: Int64? = nil, children: Int64? = nil, infants: Int64? = nil, pets: Int64? = nil, priceMin: Int64? = nil, priceMax: Int64? = nil, minBedrooms: Int64? = nil, minBeds: Int64? = nil, minBathrooms: Int64? = nil, roomType: String? = nil, cursor: String? = nil, limit: Int64? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
         return airbnbSearchStaysWithRequestBuilder(location: location, neLat: neLat, neLng: neLng, swLat: swLat, swLng: swLng, checkIn: checkIn, checkOut: checkOut, adults: adults, children: children, infants: infants, pets: pets, priceMin: priceMin, priceMax: priceMax, minBedrooms: minBedrooms, minBeds: minBeds, minBathrooms: minBathrooms, roomType: roomType, cursor: cursor, limit: limit, currency: currency, locale: locale, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -606,7 +606,7 @@ open class AirbnbAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func airbnbSearchStaysWithRequestBuilder(location: String? = nil, neLat: Double? = nil, neLng: Double? = nil, swLat: Double? = nil, swLng: Double? = nil, checkIn: String? = nil, checkOut: String? = nil, adults: Int? = nil, children: Int? = nil, infants: Int? = nil, pets: Int? = nil, priceMin: Int? = nil, priceMax: Int? = nil, minBedrooms: Int? = nil, minBeds: Int? = nil, minBathrooms: Int? = nil, roomType: String? = nil, cursor: String? = nil, limit: Int? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func airbnbSearchStaysWithRequestBuilder(location: String? = nil, neLat: Double? = nil, neLng: Double? = nil, swLat: Double? = nil, swLng: Double? = nil, checkIn: String? = nil, checkOut: String? = nil, adults: Int64? = nil, children: Int64? = nil, infants: Int64? = nil, pets: Int64? = nil, priceMin: Int64? = nil, priceMax: Int64? = nil, minBedrooms: Int64? = nil, minBeds: Int64? = nil, minBathrooms: Int64? = nil, roomType: String? = nil, cursor: String? = nil, limit: Int64? = nil, currency: String? = nil, locale: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/airbnb/search"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

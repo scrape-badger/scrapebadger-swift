@@ -14,9 +14,9 @@ public struct Language: Codable, JSONEncodable, Hashable {
 
     public var code: String
     public var name: String
-    public var reviewCount: Int
+    public var reviewCount: Int64
 
-    public init(code: String, name: String, reviewCount: Int) {
+    public init(code: String, name: String, reviewCount: Int64) {
         self.code = code
         self.name = name
         self.reviewCount = reviewCount
@@ -61,7 +61,7 @@ public struct Language: Codable, JSONEncodable, Hashable {
 
         code = try container.decode(String.self, forKey: .code)
         name = try container.decode(String.self, forKey: .name)
-        reviewCount = try container.decode(Int.self, forKey: .reviewCount)
+        reviewCount = try container.decode(Int64.self, forKey: .reviewCount)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("code")
         nonAdditionalPropertyKeys.insert("name")

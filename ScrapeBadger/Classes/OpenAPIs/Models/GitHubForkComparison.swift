@@ -12,13 +12,13 @@ import AnyCodable
 
 public struct GitHubForkComparison: Codable, JSONEncodable, Hashable {
 
-    public var ahead: Int
-    public var behind: Int
+    public var ahead: Int64
+    public var behind: Int64
     public var baseBranch: String
     public var currentRef: String
     public var isTrackingBranch: Bool?
 
-    public init(ahead: Int, behind: Int, baseBranch: String, currentRef: String, isTrackingBranch: Bool? = nil) {
+    public init(ahead: Int64, behind: Int64, baseBranch: String, currentRef: String, isTrackingBranch: Bool? = nil) {
         self.ahead = ahead
         self.behind = behind
         self.baseBranch = baseBranch
@@ -67,8 +67,8 @@ public struct GitHubForkComparison: Codable, JSONEncodable, Hashable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        ahead = try container.decode(Int.self, forKey: .ahead)
-        behind = try container.decode(Int.self, forKey: .behind)
+        ahead = try container.decode(Int64.self, forKey: .ahead)
+        behind = try container.decode(Int64.self, forKey: .behind)
         baseBranch = try container.decode(String.self, forKey: .baseBranch)
         currentRef = try container.decode(String.self, forKey: .currentRef)
         isTrackingBranch = try container.decodeIfPresent(Bool.self, forKey: .isTrackingBranch)

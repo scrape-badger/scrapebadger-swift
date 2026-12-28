@@ -22,15 +22,19 @@ public struct AsyncCallbackStatus: Codable, JSONEncodable, Hashable {
     public var requestId: String
     /** `pending`: the call is still running. `delivering`: an attempt is under way or the next retry is due at `next_attempt_at`. `delivered`: the endpoint answered 2xx. `failed`: every attempt failed, a final status (not 408/429/5xx) came back, or a gateway restart interrupted the delivery (`last_error` \"interrupted (gateway restart)\"). */
     public var state: State
-    public var attempts: Int
-    public var lastStatus: Int?
+    public var attempts: Int64
+    /** HTTP status of the last attempt. */
+    public var lastStatus: Int64?
+    /** Short error class of the last attempt, e.g. `HTTP 503`, `timeout`. */
     public var lastError: String?
-    public var nextAttemptAt: Int?
-    public var deliveredAt: Int?
+    /** Unix time of the next retry. */
+    public var nextAttemptAt: Int64?
+    /** Unix time. */
+    public var deliveredAt: Int64?
     /** Host of the callback URL only (never its path or query). */
     public var callbackHost: String
 
-    public init(requestId: String, state: State, attempts: Int, lastStatus: Int? = nil, lastError: String? = nil, nextAttemptAt: Int? = nil, deliveredAt: Int? = nil, callbackHost: String) {
+    public init(requestId: String, state: State, attempts: Int64, lastStatus: Int64? = nil, lastError: String? = nil, nextAttemptAt: Int64? = nil, deliveredAt: Int64? = nil, callbackHost: String) {
         self.requestId = requestId
         self.state = state
         self.attempts = attempts

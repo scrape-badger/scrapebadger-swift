@@ -13,7 +13,7 @@ import AnyCodable
 /** A single listing with the fields only the detail endpoint carries. */
 public struct VintedItemDetail: Codable, JSONEncodable, Hashable {
 
-    public var id: Int
+    public var id: Int64
     public var title: String
     public var price: VintedPrice
     public var brandTitle: String?
@@ -25,21 +25,23 @@ public struct VintedItemDetail: Codable, JSONEncodable, Hashable {
     public var path: String?
     public var isVisible: Bool? = true
     public var promoted: Bool? = false
-    public var favouriteCount: Int? = 0
-    public var viewCount: Int? = 0
+    public var favouriteCount: Int64? = 0
+    public var viewCount: Int64? = 0
     public var serviceFee: String?
     public var totalItemPrice: String?
     public var contentSource: String?
+    /** Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter. */
     public var sellerCountryCode: String?
+    /** Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item. */
     public var similarityScore: Double?
     public var user: VintedUserSummary?
     public var photo: VintedPhoto?
     public var photos: [VintedPhoto]?
     public var description: String?
-    public var catalogId: Int?
+    public var catalogId: Int64?
     public var color1: String?
     public var color2: String?
-    public var packageSizeId: Int?
+    public var packageSizeId: Int64?
     public var isFavourite: Bool? = false
     public var canBuy: Bool? = true
     public var canBundle: Bool? = false
@@ -49,14 +51,16 @@ public struct VintedItemDetail: Codable, JSONEncodable, Hashable {
     public var isReserved: Bool? = false
     public var isClosed: Bool? = false
     public var seller: VintedSellerSummary?
-    public var sizeId: Int?
-    public var statusId: Int?
-    public var brandId: Int?
+    public var sizeId: Int64?
+    public var statusId: Int64?
+    public var brandId: Int64?
     public var category: [String]?
+    /** Vinted's own 'listed' wording, localised and relative ('9 uur geleden', 'Il y a 2 heures'). Some markets render it with no number at all ('godziny'), so it cannot be parsed into a date -- use uploaded_at. */
     public var uploadDate: String?
+    /** Approximate absolute upload time, ISO 8601 UTC (e.g. '2026-09-23T11:28:44Z'), derived from the earliest photo Vinted timestamps, since the listing itself carries no creation time. It is approximate in both directions: replacing a photo after listing moves it later, and a photo uploaded before publishing can predate the listing by about 30 minutes. Null when Vinted stamps no photo. Item detail only -- search and image search responses carry no photo timestamps. */
     public var uploadedAt: String?
 
-    public init(id: Int, title: String, price: VintedPrice, brandTitle: String? = nil, displayTitle: String? = nil, displaySubtitle: String? = nil, sizeTitle: String? = nil, status: String? = nil, url: String, path: String? = nil, isVisible: Bool? = true, promoted: Bool? = false, favouriteCount: Int? = 0, viewCount: Int? = 0, serviceFee: String? = nil, totalItemPrice: String? = nil, contentSource: String? = nil, sellerCountryCode: String? = nil, similarityScore: Double? = nil, user: VintedUserSummary? = nil, photo: VintedPhoto? = nil, photos: [VintedPhoto]? = nil, description: String? = nil, catalogId: Int? = nil, color1: String? = nil, color2: String? = nil, packageSizeId: Int? = nil, isFavourite: Bool? = false, canBuy: Bool? = true, canBundle: Bool? = false, canReserve: Bool? = false, instantBuy: Bool? = false, isHidden: Bool? = false, isReserved: Bool? = false, isClosed: Bool? = false, seller: VintedSellerSummary? = nil, sizeId: Int? = nil, statusId: Int? = nil, brandId: Int? = nil, category: [String]? = nil, uploadDate: String? = nil, uploadedAt: String? = nil) {
+    public init(id: Int64, title: String, price: VintedPrice, brandTitle: String? = nil, displayTitle: String? = nil, displaySubtitle: String? = nil, sizeTitle: String? = nil, status: String? = nil, url: String, path: String? = nil, isVisible: Bool? = true, promoted: Bool? = false, favouriteCount: Int64? = 0, viewCount: Int64? = 0, serviceFee: String? = nil, totalItemPrice: String? = nil, contentSource: String? = nil, sellerCountryCode: String? = nil, similarityScore: Double? = nil, user: VintedUserSummary? = nil, photo: VintedPhoto? = nil, photos: [VintedPhoto]? = nil, description: String? = nil, catalogId: Int64? = nil, color1: String? = nil, color2: String? = nil, packageSizeId: Int64? = nil, isFavourite: Bool? = false, canBuy: Bool? = true, canBundle: Bool? = false, canReserve: Bool? = false, instantBuy: Bool? = false, isHidden: Bool? = false, isReserved: Bool? = false, isClosed: Bool? = false, seller: VintedSellerSummary? = nil, sizeId: Int64? = nil, statusId: Int64? = nil, brandId: Int64? = nil, category: [String]? = nil, uploadDate: String? = nil, uploadedAt: String? = nil) {
         self.id = id
         self.title = title
         self.price = price

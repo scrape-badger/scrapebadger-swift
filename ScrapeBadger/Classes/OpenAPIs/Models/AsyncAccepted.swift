@@ -18,13 +18,13 @@ public struct AsyncAccepted: Codable, JSONEncodable, Hashable {
     }
     public var requestId: String
     public var status: Status
-    public var retryAfterSeconds: Int
+    public var retryAfterSeconds: Int64
     public var nextAction: AsyncAcceptedNextAction
     public var detail: String?
     /** Only on a poll of a call submitted with a callback: the delivery state so far (`status`, `attempts`, `last_error`). */
     public var callback: AnyCodable?
 
-    public init(requestId: String, status: Status, retryAfterSeconds: Int, nextAction: AsyncAcceptedNextAction, detail: String? = nil, callback: AnyCodable? = nil) {
+    public init(requestId: String, status: Status, retryAfterSeconds: Int64, nextAction: AsyncAcceptedNextAction, detail: String? = nil, callback: AnyCodable? = nil) {
         self.requestId = requestId
         self.status = status
         self.retryAfterSeconds = retryAfterSeconds

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 **id** | **String** |  | 
 **name** | **String** |  | 
 **countryCode** | **String** |  | [optional] 
-**reviewCount** | **Int** |  | [optional] 
+**reviewCount** | **Int64** |  | [optional] 
 **imageUrl** | **String** |  | [optional] 
 **isVerified** | **Bool** |  | 
 **profileUrl** | **String** |  | 

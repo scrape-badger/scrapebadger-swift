@@ -40,7 +40,7 @@ open class GitHubAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func githubGetProfile(username: String, tab: Tab_githubGetProfile? = nil, year: Int? = nil, page: Int? = nil, nextPageToken: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: GitHubProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func githubGetProfile(username: String, tab: Tab_githubGetProfile? = nil, year: Int64? = nil, page: Int64? = nil, nextPageToken: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: GitHubProfileResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return githubGetProfileWithRequestBuilder(username: username, tab: tab, year: year, page: page, nextPageToken: nextPageToken, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -72,7 +72,7 @@ open class GitHubAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<GitHubProfileResponse> 
      */
-    open class func githubGetProfileWithRequestBuilder(username: String, tab: Tab_githubGetProfile? = nil, year: Int? = nil, page: Int? = nil, nextPageToken: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<GitHubProfileResponse> {
+    open class func githubGetProfileWithRequestBuilder(username: String, tab: Tab_githubGetProfile? = nil, year: Int64? = nil, page: Int64? = nil, nextPageToken: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<GitHubProfileResponse> {
         var localVariablePath = "/v1/github/profiles/{username}"
         let usernamePreEscape = "\(APIHelper.mapValueToPathItem(username))"
         let usernamePostEscape = usernamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -121,7 +121,7 @@ open class GitHubAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func githubGetRepository(owner: String, repo: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: GitHubRepositoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func githubGetRepository(owner: String, repo: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: GitHubRepositoryResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return githubGetRepositoryWithRequestBuilder(owner: owner, repo: repo, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -150,7 +150,7 @@ open class GitHubAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<GitHubRepositoryResponse> 
      */
-    open class func githubGetRepositoryWithRequestBuilder(owner: String, repo: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<GitHubRepositoryResponse> {
+    open class func githubGetRepositoryWithRequestBuilder(owner: String, repo: String, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<GitHubRepositoryResponse> {
         var localVariablePath = "/v1/github/repositories/{owner}/{repo}"
         let ownerPreEscape = "\(APIHelper.mapValueToPathItem(owner))"
         let ownerPostEscape = ownerPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""

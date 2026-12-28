@@ -20,10 +20,12 @@ public struct Business: Codable, JSONEncodable, Hashable {
     public var trustpilotUrl: String
     public var websiteUrl: String?
     public var logoUrl: String?
+    /** TrustScore, 1.0-5.0. */
     public var trustScore: Double?
+    /** Star rating shown, in half stars. */
     public var stars: Double?
-    public var reviewCount: Int
-    public var reviewCountLast12Months: Int?
+    public var reviewCount: Int64
+    public var reviewCountLast12Months: Int64?
     public var ratingDistribution: RatingDistribution?
     public var categories: [Category]
     /** The primary category's path, top level first. */
@@ -38,7 +40,7 @@ public struct Business: Codable, JSONEncodable, Hashable {
     public var replyBehavior: ReplyBehavior?
     public var contact: Contact
 
-    public init(id: String, name: String, domain: String, trustpilotUrl: String, websiteUrl: String? = nil, logoUrl: String? = nil, trustScore: Double? = nil, stars: Double? = nil, reviewCount: Int, reviewCountLast12Months: Int? = nil, ratingDistribution: RatingDistribution? = nil, categories: [Category], categoryPath: [CategoryLevel], countryCode: String? = nil, isClaimed: Bool, claimedAt: String? = nil, isClosed: Bool, isTemporarilyClosed: Bool, isCollectingReviews: Bool, verification: Verification, replyBehavior: ReplyBehavior? = nil, contact: Contact) {
+    public init(id: String, name: String, domain: String, trustpilotUrl: String, websiteUrl: String? = nil, logoUrl: String? = nil, trustScore: Double? = nil, stars: Double? = nil, reviewCount: Int64, reviewCountLast12Months: Int64? = nil, ratingDistribution: RatingDistribution? = nil, categories: [Category], categoryPath: [CategoryLevel], countryCode: String? = nil, isClaimed: Bool, claimedAt: String? = nil, isClosed: Bool, isTemporarilyClosed: Bool, isCollectingReviews: Bool, verification: Verification, replyBehavior: ReplyBehavior? = nil, contact: Contact) {
         self.id = id
         self.name = name
         self.domain = domain
@@ -146,8 +148,8 @@ public struct Business: Codable, JSONEncodable, Hashable {
         logoUrl = try container.decodeIfPresent(String.self, forKey: .logoUrl)
         trustScore = try container.decodeIfPresent(Double.self, forKey: .trustScore)
         stars = try container.decodeIfPresent(Double.self, forKey: .stars)
-        reviewCount = try container.decode(Int.self, forKey: .reviewCount)
-        reviewCountLast12Months = try container.decodeIfPresent(Int.self, forKey: .reviewCountLast12Months)
+        reviewCount = try container.decode(Int64.self, forKey: .reviewCount)
+        reviewCountLast12Months = try container.decodeIfPresent(Int64.self, forKey: .reviewCountLast12Months)
         ratingDistribution = try container.decodeIfPresent(RatingDistribution.self, forKey: .ratingDistribution)
         categories = try container.decode([Category].self, forKey: .categories)
         categoryPath = try container.decode([CategoryLevel].self, forKey: .categoryPath)

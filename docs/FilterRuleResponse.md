@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **tag** | **String** |  | 
 **query** | **String** |  | 
 **intervalSeconds** | **Double** |  | 
-**maxResultsPerPoll** | **Int** |  | 
+**maxResultsPerPoll** | **Int64** |  | 
 **status** | **String** |  | 
 **statusReason** | **String** |  | 
 **webhookUrl** | **String** |  | 

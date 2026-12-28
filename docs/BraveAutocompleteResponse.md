@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 **query** | **String** |  | 
 **country** | **String** |  | 
 **suggestions** | [BraveSuggestion] |  | 
-**resultCount** | **Int** |  | 
+**resultCount** | **Int64** |  | 
 **sourceUrl** | **String** |  | 
 **fetchedAt** | **String** |  | 
 **fetchedUtc** | **Double** |  | 

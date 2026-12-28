@@ -3,8 +3,8 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ahead** | **Int** |  | 
-**behind** | **Int** |  | 
+**ahead** | **Int64** |  | 
+**behind** | **Int64** |  | 
 **baseBranch** | **String** |  | 
 **currentRef** | **String** |  | 
 **isTrackingBranch** | **Bool** |  | [optional] 

@@ -15,9 +15,9 @@ public struct AutoScout24FiltersResponse: Codable, JSONEncodable, Hashable {
     public var market: String
     public var sourceUrl: String
     public var filters: [String: AnyCodable]
-    public var latencyMs: Int
+    public var latencyMs: Int64
 
-    public init(market: String, sourceUrl: String, filters: [String: AnyCodable], latencyMs: Int) {
+    public init(market: String, sourceUrl: String, filters: [String: AnyCodable], latencyMs: Int64) {
         self.market = market
         self.sourceUrl = sourceUrl
         self.filters = filters

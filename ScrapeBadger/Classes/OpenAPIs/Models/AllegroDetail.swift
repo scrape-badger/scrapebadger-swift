@@ -22,13 +22,13 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
     public var sellerId: String
     public var superSeller: Bool?
     public var rating: Double?
-    public var ratingCount: Int?
+    public var ratingCount: Int64?
     public var parameters: [String: [String]]
     public var offerStatus: String? = ""
     public var originalTitle: String? = ""
     public var buyNow: Bool?
-    public var buyerCount: Int?
-    public var offerCount: Int?
+    public var buyerCount: Int64?
+    public var offerCount: Int64?
     public var productOffersUrl: String? = ""
     public var dispatchCountry: String? = ""
     public var dispatchCountryName: String? = ""
@@ -43,8 +43,8 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
     public var withdrawalPeriodLabel: String? = ""
     public var returnCostLabel: String? = ""
     public var sellerCompanyVerified: Bool?
-    public var sellerPositiveCountLastYear: Int?
-    public var sellerNegativeCountLastYear: Int?
+    public var sellerPositiveCountLastYear: Int64?
+    public var sellerNegativeCountLastYear: Int64?
     public var sellerPositivePercentLastYear: Double?
     public var sellerNegativePercentLastYear: Double?
     public var startedAt: String?
@@ -70,11 +70,11 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
     public var stockLabel: String
     public var stockType: String
     public var stockHidden: Bool?
-    public var purchaseLimit: Int?
+    public var purchaseLimit: Int64?
     public var verifiedInternationalSeller: Bool?
     public var ratingLabel: String
-    public var reviewCount: Int?
-    public var deletedRatingCount: Int?
+    public var reviewCount: Int64?
+    public var deletedRatingCount: Int64?
     public var ratingDistribution: [String: AllegroRatingBucket]
     public var features: [AllegroFeature]
     public var breadcrumbs: [AllegroBreadcrumb]
@@ -88,12 +88,12 @@ public struct AllegroDetail: Codable, JSONEncodable, Hashable {
     public var images: [String]
     public var condition: String
     public var availability: String
-    public var stock: Int?
-    public var returnDays: Int?
+    public var stock: Int64?
+    public var returnDays: Int64?
     public var sellerRating: String
     public var reviews: [AllegroReview]
 
-    public init(offerId: String, productId: String, title: String, url: String, price: String, currency: String, seller: String, sellerId: String, superSeller: Bool?, rating: Double?, ratingCount: Int?, parameters: [String: [String]], offerStatus: String? = "", originalTitle: String? = "", buyNow: Bool? = nil, buyerCount: Int? = nil, offerCount: Int? = nil, productOffersUrl: String? = "", dispatchCountry: String? = "", dispatchCountryName: String? = "", foreignDispatch: Bool? = nil, handlingTimeLabel: String? = "", cheapestDeliveryPrice: String? = nil, priceWithDeliveryLabel: String? = "", warrantyPeriodLabel: String? = "", warrantyTypeLabel: String? = "", impliedWarrantyPeriodLabel: String? = "", businessImpliedWarrantyPeriodLabel: String? = "", withdrawalPeriodLabel: String? = "", returnCostLabel: String? = "", sellerCompanyVerified: Bool? = nil, sellerPositiveCountLastYear: Int? = nil, sellerNegativeCountLastYear: Int? = nil, sellerPositivePercentLastYear: Double? = nil, sellerNegativePercentLastYear: Double? = nil, startedAt: String? = nil, startedUtc: Double? = nil, endingAt: String? = nil, endingUtc: Double? = nil, endedAt: String? = nil, endedUtc: Double? = nil, productName: String? = "", sellerLogo: String? = "", pharmacy: Bool? = nil, auction: Bool? = nil, categoryId: String? = "", categoryName: String? = "", shippingCountry: String? = "", gallery: [AllegroGalleryImage]? = nil, shippingOptions: [AllegroShippingOption], returnPolicyUrl: String, returnPolicyCategory: String, returnMethods: [String], popularity: String, popularityTooltip: String, stockLabel: String, stockType: String, stockHidden: Bool?, purchaseLimit: Int?, verifiedInternationalSeller: Bool?, ratingLabel: String, reviewCount: Int?, deletedRatingCount: Int?, ratingDistribution: [String: AllegroRatingBucket], features: [AllegroFeature], breadcrumbs: [AllegroBreadcrumb], deliveryCostLabel: String, sellerUrl: String, privateSeller: Bool?, market: String, gtin: String, brand: String, description: String, images: [String], condition: String, availability: String, stock: Int?, returnDays: Int?, sellerRating: String, reviews: [AllegroReview]) {
+    public init(offerId: String, productId: String, title: String, url: String, price: String, currency: String, seller: String, sellerId: String, superSeller: Bool?, rating: Double?, ratingCount: Int64?, parameters: [String: [String]], offerStatus: String? = "", originalTitle: String? = "", buyNow: Bool? = nil, buyerCount: Int64? = nil, offerCount: Int64? = nil, productOffersUrl: String? = "", dispatchCountry: String? = "", dispatchCountryName: String? = "", foreignDispatch: Bool? = nil, handlingTimeLabel: String? = "", cheapestDeliveryPrice: String? = nil, priceWithDeliveryLabel: String? = "", warrantyPeriodLabel: String? = "", warrantyTypeLabel: String? = "", impliedWarrantyPeriodLabel: String? = "", businessImpliedWarrantyPeriodLabel: String? = "", withdrawalPeriodLabel: String? = "", returnCostLabel: String? = "", sellerCompanyVerified: Bool? = nil, sellerPositiveCountLastYear: Int64? = nil, sellerNegativeCountLastYear: Int64? = nil, sellerPositivePercentLastYear: Double? = nil, sellerNegativePercentLastYear: Double? = nil, startedAt: String? = nil, startedUtc: Double? = nil, endingAt: String? = nil, endingUtc: Double? = nil, endedAt: String? = nil, endedUtc: Double? = nil, productName: String? = "", sellerLogo: String? = "", pharmacy: Bool? = nil, auction: Bool? = nil, categoryId: String? = "", categoryName: String? = "", shippingCountry: String? = "", gallery: [AllegroGalleryImage]? = nil, shippingOptions: [AllegroShippingOption], returnPolicyUrl: String, returnPolicyCategory: String, returnMethods: [String], popularity: String, popularityTooltip: String, stockLabel: String, stockType: String, stockHidden: Bool?, purchaseLimit: Int64?, verifiedInternationalSeller: Bool?, ratingLabel: String, reviewCount: Int64?, deletedRatingCount: Int64?, ratingDistribution: [String: AllegroRatingBucket], features: [AllegroFeature], breadcrumbs: [AllegroBreadcrumb], deliveryCostLabel: String, sellerUrl: String, privateSeller: Bool?, market: String, gtin: String, brand: String, description: String, images: [String], condition: String, availability: String, stock: Int64?, returnDays: Int64?, sellerRating: String, reviews: [AllegroReview]) {
         self.offerId = offerId
         self.productId = productId
         self.title = title

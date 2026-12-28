@@ -13,12 +13,16 @@ import AnyCodable
 /** One row of the answer: resolved, not ready or failed. Fields sent on the row are returned too. */
 public struct GoogleResolveRow: Codable, JSONEncodable, Hashable {
 
+    /** On a resolved row: the result's own URL. On any other row: the `link` that was sent, if any. */
     public var link: String?
+    /** Absent on a resolved row. On a row that is not ready: the token to send next time. It can differ from the one sent, so keep the latest. On a failed row: the token that was sent. */
     public var linkToken: String?
-    public var retryAfterSeconds: Int?
+    /** Set on a row that is not ready: how many seconds to wait before sending its `link_token` again. At least 1. */
+    public var retryAfterSeconds: Int64?
+    /** Set on a failed row: why the link will not resolve. Do not send this `link_token` again. */
     public var error: String?
 
-    public init(link: String? = nil, linkToken: String? = nil, retryAfterSeconds: Int? = nil, error: String? = nil) {
+    public init(link: String? = nil, linkToken: String? = nil, retryAfterSeconds: Int64? = nil, error: String? = nil) {
         self.link = link
         self.linkToken = linkToken
         self.retryAfterSeconds = retryAfterSeconds
@@ -66,7 +70,7 @@ public struct GoogleResolveRow: Codable, JSONEncodable, Hashable {
 
         link = try container.decodeIfPresent(String.self, forKey: .link)
         linkToken = try container.decodeIfPresent(String.self, forKey: .linkToken)
-        retryAfterSeconds = try container.decodeIfPresent(Int.self, forKey: .retryAfterSeconds)
+        retryAfterSeconds = try container.decodeIfPresent(Int64.self, forKey: .retryAfterSeconds)
         error = try container.decodeIfPresent(String.self, forKey: .error)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("link")

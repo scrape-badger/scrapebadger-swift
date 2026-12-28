@@ -13,15 +13,15 @@ import AnyCodable
 /** One item photo. */
 public struct VintedPhoto: Codable, JSONEncodable, Hashable {
 
-    public var id: Int
+    public var id: Int64
     public var url: String
     public var dominantColor: String?
     public var isMain: Bool? = false
-    public var width: Int?
-    public var height: Int?
+    public var width: Int64?
+    public var height: Int64?
     public var fullSizeUrl: String?
 
-    public init(id: Int, url: String, dominantColor: String? = nil, isMain: Bool? = false, width: Int? = nil, height: Int? = nil, fullSizeUrl: String? = nil) {
+    public init(id: Int64, url: String, dominantColor: String? = nil, isMain: Bool? = false, width: Int64? = nil, height: Int64? = nil, fullSizeUrl: String? = nil) {
         self.id = id
         self.url = url
         self.dominantColor = dominantColor

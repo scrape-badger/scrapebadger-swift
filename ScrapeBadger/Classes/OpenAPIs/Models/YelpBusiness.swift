@@ -14,7 +14,7 @@ import AnyCodable
 public struct YelpBusiness: Codable, JSONEncodable, Hashable {
 
     /** 1-based place in Yelp's organic order across pages (page 2 starts at 11): Yelp's own number where it numbers the results; services searches are unnumbered and keep Yelp's order. For ads, the slot order. */
-    public var position: Int
+    public var position: Int64
     public var isAd: Bool
     /** Yelp encrypted business ID. */
     public var id: String
@@ -23,16 +23,20 @@ public struct YelpBusiness: Codable, JSONEncodable, Hashable {
     public var name: String
     public var url: String
     public var rating: Double?
-    public var reviewCount: Int?
+    public var reviewCount: Int64?
+    /** Price symbols as shown, e.g. $$. */
     public var price: String?
-    public var priceLevel: Int?
+    public var priceLevel: Int64?
     public var categories: [YelpCategory]?
     public var neighborhoods: [String]?
+    /** Street line as shown on the card. */
     public var address: String?
     public var city: String?
+    /** Shown on sponsored cards only. */
     public var phone: String?
     public var timezone: String?
     public var openingHours: [YelpHours]?
+    /** Short excerpt, not a full review. */
     public var snippet: String?
     public var snippetType: String?
     public var highlights: [String]?
@@ -42,9 +46,10 @@ public struct YelpBusiness: Codable, JSONEncodable, Hashable {
     public var isServiceAreaBusiness: Bool?
     public var isYelpGuaranteed: Bool?
     public var hasVerifiedLicense: Bool?
+    /** Ads only: Yelp's ad slot. */
     public var adPlacement: String?
 
-    public init(position: Int, isAd: Bool, id: String, alias: String, name: String, url: String, rating: Double? = nil, reviewCount: Int? = nil, price: String? = nil, priceLevel: Int? = nil, categories: [YelpCategory]? = nil, neighborhoods: [String]? = nil, address: String? = nil, city: String? = nil, phone: String? = nil, timezone: String? = nil, openingHours: [YelpHours]? = nil, snippet: String? = nil, snippetType: String? = nil, highlights: [String]? = nil, tags: [String]? = nil, photos: [String]? = nil, alternateNames: [String]? = nil, isServiceAreaBusiness: Bool? = nil, isYelpGuaranteed: Bool? = nil, hasVerifiedLicense: Bool? = nil, adPlacement: String? = nil) {
+    public init(position: Int64, isAd: Bool, id: String, alias: String, name: String, url: String, rating: Double? = nil, reviewCount: Int64? = nil, price: String? = nil, priceLevel: Int64? = nil, categories: [YelpCategory]? = nil, neighborhoods: [String]? = nil, address: String? = nil, city: String? = nil, phone: String? = nil, timezone: String? = nil, openingHours: [YelpHours]? = nil, snippet: String? = nil, snippetType: String? = nil, highlights: [String]? = nil, tags: [String]? = nil, photos: [String]? = nil, alternateNames: [String]? = nil, isServiceAreaBusiness: Bool? = nil, isYelpGuaranteed: Bool? = nil, hasVerifiedLicense: Bool? = nil, adPlacement: String? = nil) {
         self.position = position
         self.isAd = isAd
         self.id = id
@@ -159,16 +164,16 @@ public struct YelpBusiness: Codable, JSONEncodable, Hashable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        position = try container.decode(Int.self, forKey: .position)
+        position = try container.decode(Int64.self, forKey: .position)
         isAd = try container.decode(Bool.self, forKey: .isAd)
         id = try container.decode(String.self, forKey: .id)
         alias = try container.decode(String.self, forKey: .alias)
         name = try container.decode(String.self, forKey: .name)
         url = try container.decode(String.self, forKey: .url)
         rating = try container.decodeIfPresent(Double.self, forKey: .rating)
-        reviewCount = try container.decodeIfPresent(Int.self, forKey: .reviewCount)
+        reviewCount = try container.decodeIfPresent(Int64.self, forKey: .reviewCount)
         price = try container.decodeIfPresent(String.self, forKey: .price)
-        priceLevel = try container.decodeIfPresent(Int.self, forKey: .priceLevel)
+        priceLevel = try container.decodeIfPresent(Int64.self, forKey: .priceLevel)
         categories = try container.decodeIfPresent([YelpCategory].self, forKey: .categories)
         neighborhoods = try container.decodeIfPresent([String].self, forKey: .neighborhoods)
         address = try container.decodeIfPresent(String.self, forKey: .address)

@@ -15,9 +15,9 @@ public struct AutoScout24ListingResponse: Codable, JSONEncodable, Hashable {
     public var market: String
     public var sourceUrl: String
     public var listing: AutoScout24ListingDetail
-    public var latencyMs: Int
+    public var latencyMs: Int64
 
-    public init(market: String, sourceUrl: String, listing: AutoScout24ListingDetail, latencyMs: Int) {
+    public init(market: String, sourceUrl: String, listing: AutoScout24ListingDetail, latencyMs: Int64) {
         self.market = market
         self.sourceUrl = sourceUrl
         self.listing = listing

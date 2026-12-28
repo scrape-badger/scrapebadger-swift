@@ -14,10 +14,10 @@ public struct GitHubRepositoryFunding: Codable, JSONEncodable, Hashable {
 
     public var githubSponsors: [GitHubRepositoryAccount]?
     public var links: [GitHubFundingLink]?
-    public var sponsorableCount: Int?
+    public var sponsorableCount: Int64?
     public var sponsorsLink: String?
 
-    public init(githubSponsors: [GitHubRepositoryAccount]? = nil, links: [GitHubFundingLink]? = nil, sponsorableCount: Int? = nil, sponsorsLink: String? = nil) {
+    public init(githubSponsors: [GitHubRepositoryAccount]? = nil, links: [GitHubFundingLink]? = nil, sponsorableCount: Int64? = nil, sponsorsLink: String? = nil) {
         self.githubSponsors = githubSponsors
         self.links = links
         self.sponsorableCount = sponsorableCount
@@ -65,7 +65,7 @@ public struct GitHubRepositoryFunding: Codable, JSONEncodable, Hashable {
 
         githubSponsors = try container.decodeIfPresent([GitHubRepositoryAccount].self, forKey: .githubSponsors)
         links = try container.decodeIfPresent([GitHubFundingLink].self, forKey: .links)
-        sponsorableCount = try container.decodeIfPresent(Int.self, forKey: .sponsorableCount)
+        sponsorableCount = try container.decodeIfPresent(Int64.self, forKey: .sponsorableCount)
         sponsorsLink = try container.decodeIfPresent(String.self, forKey: .sponsorsLink)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("github_sponsors")

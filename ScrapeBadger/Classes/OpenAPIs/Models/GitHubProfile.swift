@@ -15,7 +15,7 @@ public struct GitHubProfile: Codable, JSONEncodable, Hashable {
     public var login: String
     public var link: String
     public var isOrganization: Bool
-    public var id: Int?
+    public var id: Int64?
     public var nodeId: String?
     public var type: String?
     public var userViewType: String?
@@ -26,6 +26,7 @@ public struct GitHubProfile: Codable, JSONEncodable, Hashable {
     public var description: String?
     public var pronouns: String?
     public var localTime: String?
+    /** Public profile UTC offset in hours. */
     public var utcOffset: Double?
     public var company: String?
     public var location: String?
@@ -35,38 +36,39 @@ public struct GitHubProfile: Codable, JSONEncodable, Hashable {
     public var hireable: Bool?
     public var socialAccounts: [GitHubSocialAccount]?
     public var status: GitHubStatus?
-    public var followers: Int?
-    public var following: Int?
-    public var repos: Int?
-    public var publicRepos: Int?
-    public var publicGists: Int?
-    public var followersDisplayCount: Int?
-    public var followingDisplayCount: Int?
-    public var reposDisplayCount: Int?
+    /** Exact when public metadata is available. */
+    public var followers: Int64?
+    public var following: Int64?
+    public var repos: Int64?
+    public var publicRepos: Int64?
+    public var publicGists: Int64?
+    public var followersDisplayCount: Int64?
+    public var followingDisplayCount: Int64?
+    public var reposDisplayCount: Int64?
     public var followersApproximate: Bool?
     public var followingApproximate: Bool?
     public var reposApproximate: Bool?
-    public var starredCount: Int?
+    public var starredCount: Int64?
     public var starredCountApproximate: Bool?
-    public var projectsCount: Int?
+    public var projectsCount: Int64?
     public var projectsCountApproximate: Bool?
-    public var packagesCount: Int?
+    public var packagesCount: Int64?
     public var packagesCountApproximate: Bool?
-    public var sponsoringCount: Int?
+    public var sponsoringCount: Int64?
     public var sponsoringCountApproximate: Bool?
     public var isSponsorable: Bool?
     public var sponsorsLink: String?
     public var isVerified: Bool?
     public var hasOrganizationProjects: Bool?
     public var hasRepositoryProjects: Bool?
-    public var createdAt: String?
+    public var createdAt: Date?
     public var createdUtc: Double?
-    public var updatedAt: String?
+    public var updatedAt: Date?
     public var updatedUtc: Double?
-    public var archivedAt: String?
+    public var archivedAt: Date?
     public var archivedUtc: Double?
 
-    public init(login: String, link: String, isOrganization: Bool, id: Int? = nil, nodeId: String? = nil, type: String? = nil, userViewType: String? = nil, siteAdmin: Bool? = nil, name: String? = nil, avatarUrl: String? = nil, bio: String? = nil, description: String? = nil, pronouns: String? = nil, localTime: String? = nil, utcOffset: Double? = nil, company: String? = nil, location: String? = nil, email: String? = nil, website: String? = nil, twitterUsername: String? = nil, hireable: Bool? = nil, socialAccounts: [GitHubSocialAccount]? = nil, status: GitHubStatus? = nil, followers: Int? = nil, following: Int? = nil, repos: Int? = nil, publicRepos: Int? = nil, publicGists: Int? = nil, followersDisplayCount: Int? = nil, followingDisplayCount: Int? = nil, reposDisplayCount: Int? = nil, followersApproximate: Bool? = nil, followingApproximate: Bool? = nil, reposApproximate: Bool? = nil, starredCount: Int? = nil, starredCountApproximate: Bool? = nil, projectsCount: Int? = nil, projectsCountApproximate: Bool? = nil, packagesCount: Int? = nil, packagesCountApproximate: Bool? = nil, sponsoringCount: Int? = nil, sponsoringCountApproximate: Bool? = nil, isSponsorable: Bool? = nil, sponsorsLink: String? = nil, isVerified: Bool? = nil, hasOrganizationProjects: Bool? = nil, hasRepositoryProjects: Bool? = nil, createdAt: String? = nil, createdUtc: Double? = nil, updatedAt: String? = nil, updatedUtc: Double? = nil, archivedAt: String? = nil, archivedUtc: Double? = nil) {
+    public init(login: String, link: String, isOrganization: Bool, id: Int64? = nil, nodeId: String? = nil, type: String? = nil, userViewType: String? = nil, siteAdmin: Bool? = nil, name: String? = nil, avatarUrl: String? = nil, bio: String? = nil, description: String? = nil, pronouns: String? = nil, localTime: String? = nil, utcOffset: Double? = nil, company: String? = nil, location: String? = nil, email: String? = nil, website: String? = nil, twitterUsername: String? = nil, hireable: Bool? = nil, socialAccounts: [GitHubSocialAccount]? = nil, status: GitHubStatus? = nil, followers: Int64? = nil, following: Int64? = nil, repos: Int64? = nil, publicRepos: Int64? = nil, publicGists: Int64? = nil, followersDisplayCount: Int64? = nil, followingDisplayCount: Int64? = nil, reposDisplayCount: Int64? = nil, followersApproximate: Bool? = nil, followingApproximate: Bool? = nil, reposApproximate: Bool? = nil, starredCount: Int64? = nil, starredCountApproximate: Bool? = nil, projectsCount: Int64? = nil, projectsCountApproximate: Bool? = nil, packagesCount: Int64? = nil, packagesCountApproximate: Bool? = nil, sponsoringCount: Int64? = nil, sponsoringCountApproximate: Bool? = nil, isSponsorable: Bool? = nil, sponsorsLink: String? = nil, isVerified: Bool? = nil, hasOrganizationProjects: Bool? = nil, hasRepositoryProjects: Bool? = nil, createdAt: Date? = nil, createdUtc: Double? = nil, updatedAt: Date? = nil, updatedUtc: Double? = nil, archivedAt: Date? = nil, archivedUtc: Double? = nil) {
         self.login = login
         self.link = link
         self.isOrganization = isOrganization
@@ -262,7 +264,7 @@ public struct GitHubProfile: Codable, JSONEncodable, Hashable {
         login = try container.decode(String.self, forKey: .login)
         link = try container.decode(String.self, forKey: .link)
         isOrganization = try container.decode(Bool.self, forKey: .isOrganization)
-        id = try container.decodeIfPresent(Int.self, forKey: .id)
+        id = try container.decodeIfPresent(Int64.self, forKey: .id)
         nodeId = try container.decodeIfPresent(String.self, forKey: .nodeId)
         type = try container.decodeIfPresent(String.self, forKey: .type)
         userViewType = try container.decodeIfPresent(String.self, forKey: .userViewType)
@@ -282,35 +284,35 @@ public struct GitHubProfile: Codable, JSONEncodable, Hashable {
         hireable = try container.decodeIfPresent(Bool.self, forKey: .hireable)
         socialAccounts = try container.decodeIfPresent([GitHubSocialAccount].self, forKey: .socialAccounts)
         status = try container.decodeIfPresent(GitHubStatus.self, forKey: .status)
-        followers = try container.decodeIfPresent(Int.self, forKey: .followers)
-        following = try container.decodeIfPresent(Int.self, forKey: .following)
-        repos = try container.decodeIfPresent(Int.self, forKey: .repos)
-        publicRepos = try container.decodeIfPresent(Int.self, forKey: .publicRepos)
-        publicGists = try container.decodeIfPresent(Int.self, forKey: .publicGists)
-        followersDisplayCount = try container.decodeIfPresent(Int.self, forKey: .followersDisplayCount)
-        followingDisplayCount = try container.decodeIfPresent(Int.self, forKey: .followingDisplayCount)
-        reposDisplayCount = try container.decodeIfPresent(Int.self, forKey: .reposDisplayCount)
+        followers = try container.decodeIfPresent(Int64.self, forKey: .followers)
+        following = try container.decodeIfPresent(Int64.self, forKey: .following)
+        repos = try container.decodeIfPresent(Int64.self, forKey: .repos)
+        publicRepos = try container.decodeIfPresent(Int64.self, forKey: .publicRepos)
+        publicGists = try container.decodeIfPresent(Int64.self, forKey: .publicGists)
+        followersDisplayCount = try container.decodeIfPresent(Int64.self, forKey: .followersDisplayCount)
+        followingDisplayCount = try container.decodeIfPresent(Int64.self, forKey: .followingDisplayCount)
+        reposDisplayCount = try container.decodeIfPresent(Int64.self, forKey: .reposDisplayCount)
         followersApproximate = try container.decodeIfPresent(Bool.self, forKey: .followersApproximate)
         followingApproximate = try container.decodeIfPresent(Bool.self, forKey: .followingApproximate)
         reposApproximate = try container.decodeIfPresent(Bool.self, forKey: .reposApproximate)
-        starredCount = try container.decodeIfPresent(Int.self, forKey: .starredCount)
+        starredCount = try container.decodeIfPresent(Int64.self, forKey: .starredCount)
         starredCountApproximate = try container.decodeIfPresent(Bool.self, forKey: .starredCountApproximate)
-        projectsCount = try container.decodeIfPresent(Int.self, forKey: .projectsCount)
+        projectsCount = try container.decodeIfPresent(Int64.self, forKey: .projectsCount)
         projectsCountApproximate = try container.decodeIfPresent(Bool.self, forKey: .projectsCountApproximate)
-        packagesCount = try container.decodeIfPresent(Int.self, forKey: .packagesCount)
+        packagesCount = try container.decodeIfPresent(Int64.self, forKey: .packagesCount)
         packagesCountApproximate = try container.decodeIfPresent(Bool.self, forKey: .packagesCountApproximate)
-        sponsoringCount = try container.decodeIfPresent(Int.self, forKey: .sponsoringCount)
+        sponsoringCount = try container.decodeIfPresent(Int64.self, forKey: .sponsoringCount)
         sponsoringCountApproximate = try container.decodeIfPresent(Bool.self, forKey: .sponsoringCountApproximate)
         isSponsorable = try container.decodeIfPresent(Bool.self, forKey: .isSponsorable)
         sponsorsLink = try container.decodeIfPresent(String.self, forKey: .sponsorsLink)
         isVerified = try container.decodeIfPresent(Bool.self, forKey: .isVerified)
         hasOrganizationProjects = try container.decodeIfPresent(Bool.self, forKey: .hasOrganizationProjects)
         hasRepositoryProjects = try container.decodeIfPresent(Bool.self, forKey: .hasRepositoryProjects)
-        createdAt = try container.decodeIfPresent(String.self, forKey: .createdAt)
+        createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
         createdUtc = try container.decodeIfPresent(Double.self, forKey: .createdUtc)
-        updatedAt = try container.decodeIfPresent(String.self, forKey: .updatedAt)
+        updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
         updatedUtc = try container.decodeIfPresent(Double.self, forKey: .updatedUtc)
-        archivedAt = try container.decodeIfPresent(String.self, forKey: .archivedAt)
+        archivedAt = try container.decodeIfPresent(Date.self, forKey: .archivedAt)
         archivedUtc = try container.decodeIfPresent(Double.self, forKey: .archivedUtc)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("login")

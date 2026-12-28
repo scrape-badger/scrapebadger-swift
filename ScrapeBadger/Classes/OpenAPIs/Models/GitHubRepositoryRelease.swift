@@ -15,10 +15,10 @@ public struct GitHubRepositoryRelease: Codable, JSONEncodable, Hashable {
     public var name: String
     public var link: String
     public var tag: String?
-    public var publishedAt: String?
+    public var publishedAt: Date?
     public var publishedUtc: Double?
 
-    public init(name: String, link: String, tag: String? = nil, publishedAt: String? = nil, publishedUtc: Double? = nil) {
+    public init(name: String, link: String, tag: String? = nil, publishedAt: Date? = nil, publishedUtc: Double? = nil) {
         self.name = name
         self.link = link
         self.tag = tag
@@ -70,7 +70,7 @@ public struct GitHubRepositoryRelease: Codable, JSONEncodable, Hashable {
         name = try container.decode(String.self, forKey: .name)
         link = try container.decode(String.self, forKey: .link)
         tag = try container.decodeIfPresent(String.self, forKey: .tag)
-        publishedAt = try container.decodeIfPresent(String.self, forKey: .publishedAt)
+        publishedAt = try container.decodeIfPresent(Date.self, forKey: .publishedAt)
         publishedUtc = try container.decodeIfPresent(Double.self, forKey: .publishedUtc)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("name")

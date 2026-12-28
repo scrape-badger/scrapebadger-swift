@@ -15,13 +15,13 @@ public struct GitHubRepositoryReference: Codable, JSONEncodable, Hashable {
     public var name: String
     public var fullName: String
     public var link: String
-    public var id: Int?
+    public var id: Int64?
     public var owner: GitHubRepositoryAccount?
     public var description: String?
     public var defaultBranch: String?
     public var language: String?
 
-    public init(name: String, fullName: String, link: String, id: Int? = nil, owner: GitHubRepositoryAccount? = nil, description: String? = nil, defaultBranch: String? = nil, language: String? = nil) {
+    public init(name: String, fullName: String, link: String, id: Int64? = nil, owner: GitHubRepositoryAccount? = nil, description: String? = nil, defaultBranch: String? = nil, language: String? = nil) {
         self.name = name
         self.fullName = fullName
         self.link = link
@@ -82,7 +82,7 @@ public struct GitHubRepositoryReference: Codable, JSONEncodable, Hashable {
         name = try container.decode(String.self, forKey: .name)
         fullName = try container.decode(String.self, forKey: .fullName)
         link = try container.decode(String.self, forKey: .link)
-        id = try container.decodeIfPresent(Int.self, forKey: .id)
+        id = try container.decodeIfPresent(Int64.self, forKey: .id)
         owner = try container.decodeIfPresent(GitHubRepositoryAccount.self, forKey: .owner)
         description = try container.decodeIfPresent(String.self, forKey: .description)
         defaultBranch = try container.decodeIfPresent(String.self, forKey: .defaultBranch)

@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **pros** | **String** |  | 
 **cons** | **String** |  | 
 **flags** | **[String]** |  | 
-**helpful** | **Int** |  | 
+**helpful** | **Int64** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

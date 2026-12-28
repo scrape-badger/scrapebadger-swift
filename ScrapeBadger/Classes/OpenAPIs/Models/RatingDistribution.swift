@@ -12,13 +12,13 @@ import AnyCodable
 
 public struct RatingDistribution: Codable, JSONEncodable, Hashable {
 
-    public var one: Int
-    public var two: Int
-    public var three: Int
-    public var four: Int
-    public var five: Int
+    public var one: Int64
+    public var two: Int64
+    public var three: Int64
+    public var four: Int64
+    public var five: Int64
 
-    public init(one: Int, two: Int, three: Int, four: Int, five: Int) {
+    public init(one: Int64, two: Int64, three: Int64, four: Int64, five: Int64) {
         self.one = one
         self.two = two
         self.three = three
@@ -67,11 +67,11 @@ public struct RatingDistribution: Codable, JSONEncodable, Hashable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        one = try container.decode(Int.self, forKey: .one)
-        two = try container.decode(Int.self, forKey: .two)
-        three = try container.decode(Int.self, forKey: .three)
-        four = try container.decode(Int.self, forKey: .four)
-        five = try container.decode(Int.self, forKey: .five)
+        one = try container.decode(Int64.self, forKey: .one)
+        two = try container.decode(Int64.self, forKey: .two)
+        three = try container.decode(Int64.self, forKey: .three)
+        four = try container.decode(Int64.self, forKey: .four)
+        five = try container.decode(Int64.self, forKey: .five)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("one")
         nonAdditionalPropertyKeys.insert("two")

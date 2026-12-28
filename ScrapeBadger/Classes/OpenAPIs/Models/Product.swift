@@ -12,28 +12,28 @@ import AnyCodable
 
 public struct Product: Codable, JSONEncodable, Hashable {
 
-    public var id: Int
+    public var id: Int64
     public var name: String
-    public var productCode: Productcode?
-    public var brandName: Brandname?
-    public var brandId: Brandid?
-    public var colour: Colour?
-    public var colourWayId: Colourwayid?
-    public var price: ProductPrice?
-    public var url: Url?
-    public var imageUrl: Imageurl?
+    public var productCode: AnyCodable?
+    public var brandName: String?
+    public var brandId: Int64?
+    public var colour: String?
+    public var colourWayId: Int64?
+    public var price: Price?
+    public var url: String?
+    public var imageUrl: String?
     public var additionalImageUrls: [String]?
     public var images: [[String: AnyCodable]]?
     public var variants: [Variant]?
-    public var isSellingFast: Issellingfast?
-    public var isRestockingSoon: Isrestockingsoon?
-    public var isInStock: Isinstock?
-    public var gender: Gender?
-    public var description: Description1?
-    public var ratings: Ratings?
+    public var isSellingFast: Bool?
+    public var isRestockingSoon: Bool?
+    public var isInStock: Bool?
+    public var gender: String?
+    public var description: [String: AnyCodable]?
+    public var ratings: [String: AnyCodable]?
     public var breadcrumbs: [[String: AnyCodable]]?
 
-    public init(id: Int, name: String, productCode: Productcode? = nil, brandName: Brandname? = nil, brandId: Brandid? = nil, colour: Colour? = nil, colourWayId: Colourwayid? = nil, price: ProductPrice? = nil, url: Url? = nil, imageUrl: Imageurl? = nil, additionalImageUrls: [String]? = nil, images: [[String: AnyCodable]]? = nil, variants: [Variant]? = nil, isSellingFast: Issellingfast? = nil, isRestockingSoon: Isrestockingsoon? = nil, isInStock: Isinstock? = nil, gender: Gender? = nil, description: Description1? = nil, ratings: Ratings? = nil, breadcrumbs: [[String: AnyCodable]]? = nil) {
+    public init(id: Int64, name: String, productCode: AnyCodable? = nil, brandName: String? = nil, brandId: Int64? = nil, colour: String? = nil, colourWayId: Int64? = nil, price: Price? = nil, url: String? = nil, imageUrl: String? = nil, additionalImageUrls: [String]? = nil, images: [[String: AnyCodable]]? = nil, variants: [Variant]? = nil, isSellingFast: Bool? = nil, isRestockingSoon: Bool? = nil, isInStock: Bool? = nil, gender: String? = nil, description: [String: AnyCodable]? = nil, ratings: [String: AnyCodable]? = nil, breadcrumbs: [[String: AnyCodable]]? = nil) {
         self.id = id
         self.name = name
         self.productCode = productCode
@@ -127,25 +127,25 @@ public struct Product: Codable, JSONEncodable, Hashable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        id = try container.decode(Int.self, forKey: .id)
+        id = try container.decode(Int64.self, forKey: .id)
         name = try container.decode(String.self, forKey: .name)
-        productCode = try container.decodeIfPresent(Productcode.self, forKey: .productCode)
-        brandName = try container.decodeIfPresent(Brandname.self, forKey: .brandName)
-        brandId = try container.decodeIfPresent(Brandid.self, forKey: .brandId)
-        colour = try container.decodeIfPresent(Colour.self, forKey: .colour)
-        colourWayId = try container.decodeIfPresent(Colourwayid.self, forKey: .colourWayId)
-        price = try container.decodeIfPresent(ProductPrice.self, forKey: .price)
-        url = try container.decodeIfPresent(Url.self, forKey: .url)
-        imageUrl = try container.decodeIfPresent(Imageurl.self, forKey: .imageUrl)
+        productCode = try container.decodeIfPresent(AnyCodable.self, forKey: .productCode)
+        brandName = try container.decodeIfPresent(String.self, forKey: .brandName)
+        brandId = try container.decodeIfPresent(Int64.self, forKey: .brandId)
+        colour = try container.decodeIfPresent(String.self, forKey: .colour)
+        colourWayId = try container.decodeIfPresent(Int64.self, forKey: .colourWayId)
+        price = try container.decodeIfPresent(Price.self, forKey: .price)
+        url = try container.decodeIfPresent(String.self, forKey: .url)
+        imageUrl = try container.decodeIfPresent(String.self, forKey: .imageUrl)
         additionalImageUrls = try container.decodeIfPresent([String].self, forKey: .additionalImageUrls)
         images = try container.decodeIfPresent([[String: AnyCodable]].self, forKey: .images)
         variants = try container.decodeIfPresent([Variant].self, forKey: .variants)
-        isSellingFast = try container.decodeIfPresent(Issellingfast.self, forKey: .isSellingFast)
-        isRestockingSoon = try container.decodeIfPresent(Isrestockingsoon.self, forKey: .isRestockingSoon)
-        isInStock = try container.decodeIfPresent(Isinstock.self, forKey: .isInStock)
-        gender = try container.decodeIfPresent(Gender.self, forKey: .gender)
-        description = try container.decodeIfPresent(Description1.self, forKey: .description)
-        ratings = try container.decodeIfPresent(Ratings.self, forKey: .ratings)
+        isSellingFast = try container.decodeIfPresent(Bool.self, forKey: .isSellingFast)
+        isRestockingSoon = try container.decodeIfPresent(Bool.self, forKey: .isRestockingSoon)
+        isInStock = try container.decodeIfPresent(Bool.self, forKey: .isInStock)
+        gender = try container.decodeIfPresent(String.self, forKey: .gender)
+        description = try container.decodeIfPresent([String: AnyCodable].self, forKey: .description)
+        ratings = try container.decodeIfPresent([String: AnyCodable].self, forKey: .ratings)
         breadcrumbs = try container.decodeIfPresent([[String: AnyCodable]].self, forKey: .breadcrumbs)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("id")

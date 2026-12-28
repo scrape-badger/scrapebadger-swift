@@ -15,9 +15,9 @@ public struct GitHubRepositoryLanguage: Codable, JSONEncodable, Hashable {
     public var name: String
     public var percentage: Double?
     public var color: String?
-    public var bytes: Int?
+    public var bytes: Int64?
 
-    public init(name: String, percentage: Double? = nil, color: String? = nil, bytes: Int? = nil) {
+    public init(name: String, percentage: Double? = nil, color: String? = nil, bytes: Int64? = nil) {
         self.name = name
         self.percentage = percentage
         self.color = color
@@ -66,7 +66,7 @@ public struct GitHubRepositoryLanguage: Codable, JSONEncodable, Hashable {
         name = try container.decode(String.self, forKey: .name)
         percentage = try container.decodeIfPresent(Double.self, forKey: .percentage)
         color = try container.decodeIfPresent(String.self, forKey: .color)
-        bytes = try container.decodeIfPresent(Int.self, forKey: .bytes)
+        bytes = try container.decodeIfPresent(Int64.self, forKey: .bytes)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("name")
         nonAdditionalPropertyKeys.insert("percentage")

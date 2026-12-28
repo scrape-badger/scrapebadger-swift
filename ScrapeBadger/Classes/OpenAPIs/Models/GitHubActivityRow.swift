@@ -13,16 +13,16 @@ import AnyCodable
 public struct GitHubActivityRow: Codable, JSONEncodable, Hashable {
 
     public var text: String
-    public var count: Int?
+    public var count: Int64?
     public var title: String?
     public var link: String?
     public var repository: String?
     public var repositoryLink: String?
     public var links: [GitHubTextLink]?
-    public var createdAt: String?
+    public var createdAt: Date?
     public var createdUtc: Double?
 
-    public init(text: String, count: Int? = nil, title: String? = nil, link: String? = nil, repository: String? = nil, repositoryLink: String? = nil, links: [GitHubTextLink]? = nil, createdAt: String? = nil, createdUtc: Double? = nil) {
+    public init(text: String, count: Int64? = nil, title: String? = nil, link: String? = nil, repository: String? = nil, repositoryLink: String? = nil, links: [GitHubTextLink]? = nil, createdAt: Date? = nil, createdUtc: Double? = nil) {
         self.text = text
         self.count = count
         self.title = title
@@ -84,13 +84,13 @@ public struct GitHubActivityRow: Codable, JSONEncodable, Hashable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
         text = try container.decode(String.self, forKey: .text)
-        count = try container.decodeIfPresent(Int.self, forKey: .count)
+        count = try container.decodeIfPresent(Int64.self, forKey: .count)
         title = try container.decodeIfPresent(String.self, forKey: .title)
         link = try container.decodeIfPresent(String.self, forKey: .link)
         repository = try container.decodeIfPresent(String.self, forKey: .repository)
         repositoryLink = try container.decodeIfPresent(String.self, forKey: .repositoryLink)
         links = try container.decodeIfPresent([GitHubTextLink].self, forKey: .links)
-        createdAt = try container.decodeIfPresent(String.self, forKey: .createdAt)
+        createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
         createdUtc = try container.decodeIfPresent(Double.self, forKey: .createdUtc)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("text")

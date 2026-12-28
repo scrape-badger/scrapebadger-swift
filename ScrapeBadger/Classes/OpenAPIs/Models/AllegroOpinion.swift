@@ -24,16 +24,16 @@ public struct AllegroOpinion: Codable, JSONEncodable, Hashable {
     public var translatedPros: String
     public var translatedCons: String
     public var id: String
-    public var ratingPercent: Int
+    public var ratingPercent: Int64
     public var pros: String
     public var cons: String
     public var language: String
     public var source: String
     public var seller: String
-    public var helpful: Int
-    public var unhelpful: Int
+    public var helpful: Int64
+    public var unhelpful: Int64
 
-    public init(rating: Double, body: String, publishedAt: String, publishedUtc: Double, featureMentions: [AllegroFeatureMention]? = nil, helpfulPercent: Double? = nil, unhelpfulPercent: Double? = nil, flags: [String], translatedBody: String, translatedPros: String, translatedCons: String, id: String, ratingPercent: Int, pros: String, cons: String, language: String, source: String, seller: String, helpful: Int, unhelpful: Int) {
+    public init(rating: Double, body: String, publishedAt: String, publishedUtc: Double, featureMentions: [AllegroFeatureMention]? = nil, helpfulPercent: Double? = nil, unhelpfulPercent: Double? = nil, flags: [String], translatedBody: String, translatedPros: String, translatedCons: String, id: String, ratingPercent: Int64, pros: String, cons: String, language: String, source: String, seller: String, helpful: Int64, unhelpful: Int64) {
         self.rating = rating
         self.body = body
         self.publishedAt = publishedAt

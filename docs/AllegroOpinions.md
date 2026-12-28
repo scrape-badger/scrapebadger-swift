@@ -4,10 +4,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **market** | **String** |  | 
-**totalResults** | **Int** |  | 
-**totalPages** | **Int** |  | 
-**page** | **Int** |  | 
-**nextPage** | **Int** |  | 
+**totalResults** | **Int64** |  | 
+**totalPages** | **Int64** |  | 
+**page** | **Int64** |  | 
+**nextPage** | **Int64** |  | 
 **productId** | **String** |  | 
 **reviews** | [AllegroOpinion] |  | 
 **features** | [AllegroFeature] |  | 

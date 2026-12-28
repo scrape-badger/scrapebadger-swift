@@ -12,50 +12,50 @@ import AnyCodable
 
 public struct BraveResult: Codable, JSONEncodable, Hashable {
 
-    public var position: Int
+    public var position: Int64
     public var title: String
     public var url: String
-    public var snippet: Snippet?
-    public var description: Description?
-    public var displayUrl: DisplayUrl?
-    public var siteName: SiteName?
-    public var language: Language1?
-    public var type: ModelType?
-    public var subtype: Subtype?
-    public var isLive: IsLive?
-    public var profile: Profile?
-    public var metaUrl: MetaUrl?
-    public var thumbnail: Thumbnail?
-    public var age: Age?
-    public var pageAge: PageAge?
-    public var publishedAt: PublishedAt?
-    public var publishedUtc: PublishedUtc?
-    public var pageFetched: PageFetched?
-    public var pageFetchedAt: PageFetchedAt?
-    public var pageFetchedUtc: PageFetchedUtc?
+    public var snippet: String?
+    public var description: String?
+    public var displayUrl: String?
+    public var siteName: String?
+    public var language: String?
+    public var type: String?
+    public var subtype: String?
+    public var isLive: Bool?
+    public var profile: [String: AnyCodable]?
+    public var metaUrl: [String: AnyCodable]?
+    public var thumbnail: [String: AnyCodable]?
+    public var age: String?
+    public var pageAge: String?
+    public var publishedAt: String?
+    public var publishedUtc: Double?
+    public var pageFetched: String?
+    public var pageFetchedAt: String?
+    public var pageFetchedUtc: Double?
     public var sitelinks: [[String: AnyCodable]]?
-    public var article: Article?
-    public var book: Book?
-    public var organization: Organization?
-    public var location: Location1?
-    public var product: Product1?
-    public var productCluster: ProductCluster?
-    public var rating: Rating?
-    public var recipe: Recipe?
-    public var review: Review1?
-    public var software: Software?
-    public var faq: Faq?
-    public var qa: Qa?
-    public var deepResults: DeepResults?
-    public var cluster: Cluster?
-    public var video: Video?
-    public var properties: Properties?
-    public var data: ModelData?
-    public var familyFriendly: FamilyFriendly?
-    public var confidence: Confidence?
-    public var source: Source?
+    public var article: [String: AnyCodable]?
+    public var book: [String: AnyCodable]?
+    public var organization: [String: AnyCodable]?
+    public var location: [String: AnyCodable]?
+    public var product: [String: AnyCodable]?
+    public var productCluster: [[String: AnyCodable]]?
+    public var rating: [String: AnyCodable]?
+    public var recipe: [String: AnyCodable]?
+    public var review: [String: AnyCodable]?
+    public var software: [String: AnyCodable]?
+    public var faq: AnyCodable?
+    public var qa: [String: AnyCodable]?
+    public var deepResults: [String: AnyCodable]?
+    public var cluster: [[String: AnyCodable]]?
+    public var video: [String: AnyCodable]?
+    public var properties: [String: AnyCodable]?
+    public var data: [String: AnyCodable]?
+    public var familyFriendly: Bool?
+    public var confidence: String?
+    public var source: String?
 
-    public init(position: Int, title: String, url: String, snippet: Snippet? = nil, description: Description? = nil, displayUrl: DisplayUrl? = nil, siteName: SiteName? = nil, language: Language1? = nil, type: ModelType? = nil, subtype: Subtype? = nil, isLive: IsLive? = nil, profile: Profile? = nil, metaUrl: MetaUrl? = nil, thumbnail: Thumbnail? = nil, age: Age? = nil, pageAge: PageAge? = nil, publishedAt: PublishedAt? = nil, publishedUtc: PublishedUtc? = nil, pageFetched: PageFetched? = nil, pageFetchedAt: PageFetchedAt? = nil, pageFetchedUtc: PageFetchedUtc? = nil, sitelinks: [[String: AnyCodable]]? = nil, article: Article? = nil, book: Book? = nil, organization: Organization? = nil, location: Location1? = nil, product: Product1? = nil, productCluster: ProductCluster? = nil, rating: Rating? = nil, recipe: Recipe? = nil, review: Review1? = nil, software: Software? = nil, faq: Faq? = nil, qa: Qa? = nil, deepResults: DeepResults? = nil, cluster: Cluster? = nil, video: Video? = nil, properties: Properties? = nil, data: ModelData? = nil, familyFriendly: FamilyFriendly? = nil, confidence: Confidence? = nil, source: Source? = nil) {
+    public init(position: Int64, title: String, url: String, snippet: String? = nil, description: String? = nil, displayUrl: String? = nil, siteName: String? = nil, language: String? = nil, type: String? = nil, subtype: String? = nil, isLive: Bool? = nil, profile: [String: AnyCodable]? = nil, metaUrl: [String: AnyCodable]? = nil, thumbnail: [String: AnyCodable]? = nil, age: String? = nil, pageAge: String? = nil, publishedAt: String? = nil, publishedUtc: Double? = nil, pageFetched: String? = nil, pageFetchedAt: String? = nil, pageFetchedUtc: Double? = nil, sitelinks: [[String: AnyCodable]]? = nil, article: [String: AnyCodable]? = nil, book: [String: AnyCodable]? = nil, organization: [String: AnyCodable]? = nil, location: [String: AnyCodable]? = nil, product: [String: AnyCodable]? = nil, productCluster: [[String: AnyCodable]]? = nil, rating: [String: AnyCodable]? = nil, recipe: [String: AnyCodable]? = nil, review: [String: AnyCodable]? = nil, software: [String: AnyCodable]? = nil, faq: AnyCodable? = nil, qa: [String: AnyCodable]? = nil, deepResults: [String: AnyCodable]? = nil, cluster: [[String: AnyCodable]]? = nil, video: [String: AnyCodable]? = nil, properties: [String: AnyCodable]? = nil, data: [String: AnyCodable]? = nil, familyFriendly: Bool? = nil, confidence: String? = nil, source: String? = nil) {
         self.position = position
         self.title = title
         self.url = url
@@ -215,48 +215,48 @@ public struct BraveResult: Codable, JSONEncodable, Hashable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        position = try container.decode(Int.self, forKey: .position)
+        position = try container.decode(Int64.self, forKey: .position)
         title = try container.decode(String.self, forKey: .title)
         url = try container.decode(String.self, forKey: .url)
-        snippet = try container.decodeIfPresent(Snippet.self, forKey: .snippet)
-        description = try container.decodeIfPresent(Description.self, forKey: .description)
-        displayUrl = try container.decodeIfPresent(DisplayUrl.self, forKey: .displayUrl)
-        siteName = try container.decodeIfPresent(SiteName.self, forKey: .siteName)
-        language = try container.decodeIfPresent(Language1.self, forKey: .language)
-        type = try container.decodeIfPresent(ModelType.self, forKey: .type)
-        subtype = try container.decodeIfPresent(Subtype.self, forKey: .subtype)
-        isLive = try container.decodeIfPresent(IsLive.self, forKey: .isLive)
-        profile = try container.decodeIfPresent(Profile.self, forKey: .profile)
-        metaUrl = try container.decodeIfPresent(MetaUrl.self, forKey: .metaUrl)
-        thumbnail = try container.decodeIfPresent(Thumbnail.self, forKey: .thumbnail)
-        age = try container.decodeIfPresent(Age.self, forKey: .age)
-        pageAge = try container.decodeIfPresent(PageAge.self, forKey: .pageAge)
-        publishedAt = try container.decodeIfPresent(PublishedAt.self, forKey: .publishedAt)
-        publishedUtc = try container.decodeIfPresent(PublishedUtc.self, forKey: .publishedUtc)
-        pageFetched = try container.decodeIfPresent(PageFetched.self, forKey: .pageFetched)
-        pageFetchedAt = try container.decodeIfPresent(PageFetchedAt.self, forKey: .pageFetchedAt)
-        pageFetchedUtc = try container.decodeIfPresent(PageFetchedUtc.self, forKey: .pageFetchedUtc)
+        snippet = try container.decodeIfPresent(String.self, forKey: .snippet)
+        description = try container.decodeIfPresent(String.self, forKey: .description)
+        displayUrl = try container.decodeIfPresent(String.self, forKey: .displayUrl)
+        siteName = try container.decodeIfPresent(String.self, forKey: .siteName)
+        language = try container.decodeIfPresent(String.self, forKey: .language)
+        type = try container.decodeIfPresent(String.self, forKey: .type)
+        subtype = try container.decodeIfPresent(String.self, forKey: .subtype)
+        isLive = try container.decodeIfPresent(Bool.self, forKey: .isLive)
+        profile = try container.decodeIfPresent([String: AnyCodable].self, forKey: .profile)
+        metaUrl = try container.decodeIfPresent([String: AnyCodable].self, forKey: .metaUrl)
+        thumbnail = try container.decodeIfPresent([String: AnyCodable].self, forKey: .thumbnail)
+        age = try container.decodeIfPresent(String.self, forKey: .age)
+        pageAge = try container.decodeIfPresent(String.self, forKey: .pageAge)
+        publishedAt = try container.decodeIfPresent(String.self, forKey: .publishedAt)
+        publishedUtc = try container.decodeIfPresent(Double.self, forKey: .publishedUtc)
+        pageFetched = try container.decodeIfPresent(String.self, forKey: .pageFetched)
+        pageFetchedAt = try container.decodeIfPresent(String.self, forKey: .pageFetchedAt)
+        pageFetchedUtc = try container.decodeIfPresent(Double.self, forKey: .pageFetchedUtc)
         sitelinks = try container.decodeIfPresent([[String: AnyCodable]].self, forKey: .sitelinks)
-        article = try container.decodeIfPresent(Article.self, forKey: .article)
-        book = try container.decodeIfPresent(Book.self, forKey: .book)
-        organization = try container.decodeIfPresent(Organization.self, forKey: .organization)
-        location = try container.decodeIfPresent(Location1.self, forKey: .location)
-        product = try container.decodeIfPresent(Product1.self, forKey: .product)
-        productCluster = try container.decodeIfPresent(ProductCluster.self, forKey: .productCluster)
-        rating = try container.decodeIfPresent(Rating.self, forKey: .rating)
-        recipe = try container.decodeIfPresent(Recipe.self, forKey: .recipe)
-        review = try container.decodeIfPresent(Review1.self, forKey: .review)
-        software = try container.decodeIfPresent(Software.self, forKey: .software)
-        faq = try container.decodeIfPresent(Faq.self, forKey: .faq)
-        qa = try container.decodeIfPresent(Qa.self, forKey: .qa)
-        deepResults = try container.decodeIfPresent(DeepResults.self, forKey: .deepResults)
-        cluster = try container.decodeIfPresent(Cluster.self, forKey: .cluster)
-        video = try container.decodeIfPresent(Video.self, forKey: .video)
-        properties = try container.decodeIfPresent(Properties.self, forKey: .properties)
-        data = try container.decodeIfPresent(ModelData.self, forKey: .data)
-        familyFriendly = try container.decodeIfPresent(FamilyFriendly.self, forKey: .familyFriendly)
-        confidence = try container.decodeIfPresent(Confidence.self, forKey: .confidence)
-        source = try container.decodeIfPresent(Source.self, forKey: .source)
+        article = try container.decodeIfPresent([String: AnyCodable].self, forKey: .article)
+        book = try container.decodeIfPresent([String: AnyCodable].self, forKey: .book)
+        organization = try container.decodeIfPresent([String: AnyCodable].self, forKey: .organization)
+        location = try container.decodeIfPresent([String: AnyCodable].self, forKey: .location)
+        product = try container.decodeIfPresent([String: AnyCodable].self, forKey: .product)
+        productCluster = try container.decodeIfPresent([[String: AnyCodable]].self, forKey: .productCluster)
+        rating = try container.decodeIfPresent([String: AnyCodable].self, forKey: .rating)
+        recipe = try container.decodeIfPresent([String: AnyCodable].self, forKey: .recipe)
+        review = try container.decodeIfPresent([String: AnyCodable].self, forKey: .review)
+        software = try container.decodeIfPresent([String: AnyCodable].self, forKey: .software)
+        faq = try container.decodeIfPresent(AnyCodable.self, forKey: .faq)
+        qa = try container.decodeIfPresent([String: AnyCodable].self, forKey: .qa)
+        deepResults = try container.decodeIfPresent([String: AnyCodable].self, forKey: .deepResults)
+        cluster = try container.decodeIfPresent([[String: AnyCodable]].self, forKey: .cluster)
+        video = try container.decodeIfPresent([String: AnyCodable].self, forKey: .video)
+        properties = try container.decodeIfPresent([String: AnyCodable].self, forKey: .properties)
+        data = try container.decodeIfPresent([String: AnyCodable].self, forKey: .data)
+        familyFriendly = try container.decodeIfPresent(Bool.self, forKey: .familyFriendly)
+        confidence = try container.decodeIfPresent(String.self, forKey: .confidence)
+        source = try container.decodeIfPresent(String.self, forKey: .source)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("position")
         nonAdditionalPropertyKeys.insert("title")

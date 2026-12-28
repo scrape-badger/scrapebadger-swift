@@ -19,17 +19,22 @@ public struct ExtractRequest: Codable, JSONEncodable, Hashable {
     }
     /** The page to fetch. */
     public var url: String
+    /** CSS selector to wait for before capturing (browser render). */
     public var waitFor: String?
+    /** Proxy exit country (ISO code). */
     public var country: String?
     /** Proxy pool: simple, premium or ultra. */
     public var proxyTier: ProxyTier? = .simple
-    public var extractRules: [String: ExtractRequestExtractRulesValue]?
+    /** Field -> CSS/XPath selector, e.g. {\"title\": \"h1\", \"links\": {\"selector\": \"a::attr(href)\", \"all\": true}}. A selector starting with \"/\" or \"(\" is XPath. */
+    public var extractRules: [String: AnyCodable]?
+    /** Field -> description for the AI, e.g. {\"price\": \"product price\"}. */
     public var aiExtractRules: [String: String]?
+    /** Freeform question about the page. */
     public var aiQuery: String?
     /** Render the page in a browser first. */
     public var renderJs: Bool? = false
 
-    public init(url: String, waitFor: String? = nil, country: String? = nil, proxyTier: ProxyTier? = .simple, extractRules: [String: ExtractRequestExtractRulesValue]? = nil, aiExtractRules: [String: String]? = nil, aiQuery: String? = nil, renderJs: Bool? = false) {
+    public init(url: String, waitFor: String? = nil, country: String? = nil, proxyTier: ProxyTier? = .simple, extractRules: [String: AnyCodable]? = nil, aiExtractRules: [String: String]? = nil, aiQuery: String? = nil, renderJs: Bool? = false) {
         self.url = url
         self.waitFor = waitFor
         self.country = country
@@ -51,21 +56,6 @@ public struct ExtractRequest: Codable, JSONEncodable, Hashable {
         case renderJs = "render_js"
     }
 
-    public var additionalProperties: [String: AnyCodable] = [:]
-
-    public subscript(key: String) -> AnyCodable? {
-        get {
-            if let value = additionalProperties[key] {
-                return value
-            }
-            return nil
-        }
-
-        set {
-            additionalProperties[key] = newValue
-        }
-    }
-
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
@@ -78,34 +68,6 @@ public struct ExtractRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(aiExtractRules, forKey: .aiExtractRules)
         try container.encodeIfPresent(aiQuery, forKey: .aiQuery)
         try container.encodeIfPresent(renderJs, forKey: .renderJs)
-        var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
-        try additionalPropertiesContainer.encodeMap(additionalProperties)
-    }
-
-    // Decodable protocol methods
-
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-
-        url = try container.decode(String.self, forKey: .url)
-        waitFor = try container.decodeIfPresent(String.self, forKey: .waitFor)
-        country = try container.decodeIfPresent(String.self, forKey: .country)
-        proxyTier = try container.decodeIfPresent(ProxyTier.self, forKey: .proxyTier)
-        extractRules = try container.decodeIfPresent([String: ExtractRequestExtractRulesValue].self, forKey: .extractRules)
-        aiExtractRules = try container.decodeIfPresent([String: String].self, forKey: .aiExtractRules)
-        aiQuery = try container.decodeIfPresent(String.self, forKey: .aiQuery)
-        renderJs = try container.decodeIfPresent(Bool.self, forKey: .renderJs)
-        var nonAdditionalPropertyKeys = Set<String>()
-        nonAdditionalPropertyKeys.insert("url")
-        nonAdditionalPropertyKeys.insert("wait_for")
-        nonAdditionalPropertyKeys.insert("country")
-        nonAdditionalPropertyKeys.insert("proxy_tier")
-        nonAdditionalPropertyKeys.insert("extract_rules")
-        nonAdditionalPropertyKeys.insert("ai_extract_rules")
-        nonAdditionalPropertyKeys.insert("ai_query")
-        nonAdditionalPropertyKeys.insert("render_js")
-        let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
-        additionalProperties = try additionalPropertiesContainer.decodeMap(AnyCodable.self, excludedKeys: nonAdditionalPropertyKeys)
     }
 }
 

@@ -15,11 +15,11 @@ public struct ReplyBehavior: Codable, JSONEncodable, Hashable {
     /** Share of negative reviews replied to, 0-100. */
     public var replyPercentage: Double
     public var averageDaysToReply: Double
-    public var negativeReviewsCount: Int
-    public var negativeReviewsWithRepliesCount: Int
+    public var negativeReviewsCount: Int64
+    public var negativeReviewsWithRepliesCount: Int64
     public var lastReplyToNegativeReviewAt: String?
 
-    public init(replyPercentage: Double, averageDaysToReply: Double, negativeReviewsCount: Int, negativeReviewsWithRepliesCount: Int, lastReplyToNegativeReviewAt: String? = nil) {
+    public init(replyPercentage: Double, averageDaysToReply: Double, negativeReviewsCount: Int64, negativeReviewsWithRepliesCount: Int64, lastReplyToNegativeReviewAt: String? = nil) {
         self.replyPercentage = replyPercentage
         self.averageDaysToReply = averageDaysToReply
         self.negativeReviewsCount = negativeReviewsCount
@@ -70,8 +70,8 @@ public struct ReplyBehavior: Codable, JSONEncodable, Hashable {
 
         replyPercentage = try container.decode(Double.self, forKey: .replyPercentage)
         averageDaysToReply = try container.decode(Double.self, forKey: .averageDaysToReply)
-        negativeReviewsCount = try container.decode(Int.self, forKey: .negativeReviewsCount)
-        negativeReviewsWithRepliesCount = try container.decode(Int.self, forKey: .negativeReviewsWithRepliesCount)
+        negativeReviewsCount = try container.decode(Int64.self, forKey: .negativeReviewsCount)
+        negativeReviewsWithRepliesCount = try container.decode(Int64.self, forKey: .negativeReviewsWithRepliesCount)
         lastReplyToNegativeReviewAt = try container.decodeIfPresent(String.self, forKey: .lastReplyToNegativeReviewAt)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("reply_percentage")

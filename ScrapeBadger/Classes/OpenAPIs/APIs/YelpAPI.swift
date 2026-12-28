@@ -26,7 +26,7 @@ open class YelpAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func yelpListMarkets(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: YelpMarketsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func yelpListMarkets(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: YelpMarketsResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return yelpListMarketsWithRequestBuilder(prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -53,7 +53,7 @@ open class YelpAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<YelpMarketsResponse> 
      */
-    open class func yelpListMarketsWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<YelpMarketsResponse> {
+    open class func yelpListMarketsWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<YelpMarketsResponse> {
         let localVariablePath = "/v1/yelp/markets"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -118,7 +118,7 @@ open class YelpAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func yelpSearchBusinesses(location: String, query: String? = nil, market: Market_yelpSearchBusinesses? = nil, category: String? = nil, sortBy: SortBy_yelpSearchBusinesses? = nil, price: String? = nil, features: String? = nil, page: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: YelpSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func yelpSearchBusinesses(location: String, query: String? = nil, market: Market_yelpSearchBusinesses? = nil, category: String? = nil, sortBy: SortBy_yelpSearchBusinesses? = nil, price: String? = nil, features: String? = nil, page: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: YelpSearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return yelpSearchBusinessesWithRequestBuilder(location: location, query: query, market: market, category: category, sortBy: sortBy, price: price, features: features, page: page, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -153,7 +153,7 @@ open class YelpAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<YelpSearchResponse> 
      */
-    open class func yelpSearchBusinessesWithRequestBuilder(location: String, query: String? = nil, market: Market_yelpSearchBusinesses? = nil, category: String? = nil, sortBy: SortBy_yelpSearchBusinesses? = nil, price: String? = nil, features: String? = nil, page: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<YelpSearchResponse> {
+    open class func yelpSearchBusinessesWithRequestBuilder(location: String, query: String? = nil, market: Market_yelpSearchBusinesses? = nil, category: String? = nil, sortBy: SortBy_yelpSearchBusinesses? = nil, price: String? = nil, features: String? = nil, page: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<YelpSearchResponse> {
         let localVariablePath = "/v1/yelp/search"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

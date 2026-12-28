@@ -155,7 +155,7 @@ open class AccountAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func accountWebhookDeliveries(limit: Int? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: WebhookDeliveries?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func accountWebhookDeliveries(limit: Int64? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: WebhookDeliveries?, _ error: Error?) -> Void)) -> RequestTask {
         return accountWebhookDeliveriesWithRequestBuilder(limit: limit).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -176,7 +176,7 @@ open class AccountAPI {
      - parameter limit: (query) How many deliveries to return (1-200). (optional, default to 50)
      - returns: RequestBuilder<WebhookDeliveries> 
      */
-    open class func accountWebhookDeliveriesWithRequestBuilder(limit: Int? = nil) -> RequestBuilder<WebhookDeliveries> {
+    open class func accountWebhookDeliveriesWithRequestBuilder(limit: Int64? = nil) -> RequestBuilder<WebhookDeliveries> {
         let localVariablePath = "/v1/account/webhook-deliveries"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

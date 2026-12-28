@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 **trustpilotUrl** | **String** |  | 
 **websiteUrl** | **String** |  | [optional] 
 **logoUrl** | **String** |  | [optional] 
-**trustScore** | **Double** |  | [optional] 
-**stars** | **Double** |  | [optional] 
-**reviewCount** | **Int** |  | 
-**reviewCountLast12Months** | **Int** |  | [optional] 
+**trustScore** | **Double** | TrustScore, 1.0-5.0. | [optional] 
+**stars** | **Double** | Star rating shown, in half stars. | [optional] 
+**reviewCount** | **Int64** |  | 
+**reviewCountLast12Months** | **Int64** |  | [optional] 
 **ratingDistribution** | [**RatingDistribution**](RatingDistribution.md) |  | [optional] 
 **categories** | [Category] |  | 
 **categoryPath** | [CategoryLevel] | The primary category&#39;s path, top level first. | 

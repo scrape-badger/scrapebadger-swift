@@ -13,10 +13,10 @@ import AnyCodable
 /** A condition filter value. */
 public struct VintedStatus: Codable, JSONEncodable, Hashable {
 
-    public var id: Int
+    public var id: Int64
     public var title: String
 
-    public init(id: Int, title: String) {
+    public init(id: Int64, title: String) {
         self.id = id
         self.title = title
     }

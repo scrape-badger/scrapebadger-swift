@@ -12,10 +12,10 @@ import AnyCodable
 
 public struct AllegroRatingBucket: Codable, JSONEncodable, Hashable {
 
-    public var count: Int
-    public var percent: Int
+    public var count: Int64
+    public var percent: Int64
 
-    public init(count: Int, percent: Int) {
+    public init(count: Int64, percent: Int64) {
         self.count = count
         self.percent = percent
     }

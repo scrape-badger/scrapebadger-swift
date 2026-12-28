@@ -12,12 +12,12 @@ import AnyCodable
 
 public struct StockProduct: Codable, JSONEncodable, Hashable {
 
-    public var productId: Int
+    public var productId: Int64
     public var productPrice: Price?
     public var isInStock: Bool
     public var variants: [Variant]?
 
-    public init(productId: Int, productPrice: Price? = nil, isInStock: Bool, variants: [Variant]? = nil) {
+    public init(productId: Int64, productPrice: Price? = nil, isInStock: Bool, variants: [Variant]? = nil) {
         self.productId = productId
         self.productPrice = productPrice
         self.isInStock = isInStock
@@ -63,7 +63,7 @@ public struct StockProduct: Codable, JSONEncodable, Hashable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        productId = try container.decode(Int.self, forKey: .productId)
+        productId = try container.decode(Int64.self, forKey: .productId)
         productPrice = try container.decodeIfPresent(Price.self, forKey: .productPrice)
         isInStock = try container.decode(Bool.self, forKey: .isInStock)
         variants = try container.decodeIfPresent([Variant].self, forKey: .variants)

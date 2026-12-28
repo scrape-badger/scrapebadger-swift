@@ -15,12 +15,12 @@ public struct GitHubActivityOverview: Codable, JSONEncodable, Hashable {
     public var summary: String?
     public var description: String?
     public var repositories: [GitHubNamedLink]?
-    public var commitsPercentage: Int?
-    public var codeReviewPercentage: Int?
-    public var pullRequestsPercentage: Int?
-    public var issuesPercentage: Int?
+    public var commitsPercentage: Int64?
+    public var codeReviewPercentage: Int64?
+    public var pullRequestsPercentage: Int64?
+    public var issuesPercentage: Int64?
 
-    public init(summary: String? = nil, description: String? = nil, repositories: [GitHubNamedLink]? = nil, commitsPercentage: Int? = nil, codeReviewPercentage: Int? = nil, pullRequestsPercentage: Int? = nil, issuesPercentage: Int? = nil) {
+    public init(summary: String? = nil, description: String? = nil, repositories: [GitHubNamedLink]? = nil, commitsPercentage: Int64? = nil, codeReviewPercentage: Int64? = nil, pullRequestsPercentage: Int64? = nil, issuesPercentage: Int64? = nil) {
         self.summary = summary
         self.description = description
         self.repositories = repositories
@@ -78,10 +78,10 @@ public struct GitHubActivityOverview: Codable, JSONEncodable, Hashable {
         summary = try container.decodeIfPresent(String.self, forKey: .summary)
         description = try container.decodeIfPresent(String.self, forKey: .description)
         repositories = try container.decodeIfPresent([GitHubNamedLink].self, forKey: .repositories)
-        commitsPercentage = try container.decodeIfPresent(Int.self, forKey: .commitsPercentage)
-        codeReviewPercentage = try container.decodeIfPresent(Int.self, forKey: .codeReviewPercentage)
-        pullRequestsPercentage = try container.decodeIfPresent(Int.self, forKey: .pullRequestsPercentage)
-        issuesPercentage = try container.decodeIfPresent(Int.self, forKey: .issuesPercentage)
+        commitsPercentage = try container.decodeIfPresent(Int64.self, forKey: .commitsPercentage)
+        codeReviewPercentage = try container.decodeIfPresent(Int64.self, forKey: .codeReviewPercentage)
+        pullRequestsPercentage = try container.decodeIfPresent(Int64.self, forKey: .pullRequestsPercentage)
+        issuesPercentage = try container.decodeIfPresent(Int64.self, forKey: .issuesPercentage)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("summary")
         nonAdditionalPropertyKeys.insert("description")

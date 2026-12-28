@@ -3,13 +3,13 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**variantId** | **Int** |  | [optional] 
-**id** | **Int** |  | [optional] 
+**variantId** | **Int64** |  | [optional] 
+**id** | **Int64** |  | [optional] 
 **size** | **String** |  | [optional] 
 **brandSize** | **String** |  | [optional] 
-**sizeId** | **Int** |  | [optional] 
+**sizeId** | **Int64** |  | [optional] 
 **colour** | **String** |  | [optional] 
-**colourWayId** | **Int** |  | [optional] 
+**colourWayId** | **Int64** |  | [optional] 
 **sku** | **String** |  | [optional] 
 **isAvailable** | **Bool** |  | [optional] 
 **isInStock** | **Bool** |  | [optional] 

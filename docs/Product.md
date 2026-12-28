@@ -3,25 +3,25 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **Int** |  | 
+**id** | **Int64** |  | 
 **name** | **String** |  | 
-**productCode** | [**Productcode**](Productcode.md) |  | [optional] 
-**brandName** | [**Brandname**](Brandname.md) |  | [optional] 
-**brandId** | [**Brandid**](Brandid.md) |  | [optional] 
-**colour** | [**Colour**](Colour.md) |  | [optional] 
-**colourWayId** | [**Colourwayid**](Colourwayid.md) |  | [optional] 
-**price** | [**ProductPrice**](ProductPrice.md) |  | [optional] 
-**url** | [**Url**](Url.md) |  | [optional] 
-**imageUrl** | [**Imageurl**](Imageurl.md) |  | [optional] 
+**productCode** | **AnyCodable** |  | [optional] 
+**brandName** | **String** |  | [optional] 
+**brandId** | **Int64** |  | [optional] 
+**colour** | **String** |  | [optional] 
+**colourWayId** | **Int64** |  | [optional] 
+**price** | [**Price**](Price.md) |  | [optional] 
+**url** | **String** |  | [optional] 
+**imageUrl** | **String** |  | [optional] 
 **additionalImageUrls** | **[String]** |  | [optional] 
 **images** | [[String: AnyCodable]] |  | [optional] 
 **variants** | [Variant] |  | [optional] 
-**isSellingFast** | [**Issellingfast**](Issellingfast.md) |  | [optional] 
-**isRestockingSoon** | [**Isrestockingsoon**](Isrestockingsoon.md) |  | [optional] 
-**isInStock** | [**Isinstock**](Isinstock.md) |  | [optional] 
-**gender** | [**Gender**](Gender.md) |  | [optional] 
-**description** | [**Description1**](Description1.md) |  | [optional] 
-**ratings** | [**Ratings**](Ratings.md) |  | [optional] 
+**isSellingFast** | **Bool** |  | [optional] 
+**isRestockingSoon** | **Bool** |  | [optional] 
+**isInStock** | **Bool** |  | [optional] 
+**gender** | **String** |  | [optional] 
+**description** | **[String: AnyCodable]** |  | [optional] 
+**ratings** | **[String: AnyCodable]** |  | [optional] 
 **breadcrumbs** | [[String: AnyCodable]] |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

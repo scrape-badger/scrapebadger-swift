@@ -13,15 +13,15 @@ import AnyCodable
 /** A brand, as the brand search returns it. */
 public struct VintedBrand: Codable, JSONEncodable, Hashable {
 
-    public var id: Int
+    public var id: Int64
     public var title: String
     public var slug: String
-    public var itemCount: Int? = 0
-    public var favouriteCount: Int? = 0
+    public var itemCount: Int64? = 0
+    public var favouriteCount: Int64? = 0
     public var isLuxury: Bool? = false
     public var url: String?
 
-    public init(id: Int, title: String, slug: String, itemCount: Int? = 0, favouriteCount: Int? = 0, isLuxury: Bool? = false, url: String? = nil) {
+    public init(id: Int64, title: String, slug: String, itemCount: Int64? = 0, favouriteCount: Int64? = 0, isLuxury: Bool? = false, url: String? = nil) {
         self.id = id
         self.title = title
         self.slug = slug

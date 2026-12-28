@@ -87,7 +87,7 @@ open class AutoScout24API {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func autoscout24GetListing(url: String? = nil, listingId: String? = nil, market: Market_autoscout24GetListing? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AutoScout24ListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func autoscout24GetListing(url: String? = nil, listingId: String? = nil, market: Market_autoscout24GetListing? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AutoScout24ListingResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return autoscout24GetListingWithRequestBuilder(url: url, listingId: listingId, market: market, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -117,7 +117,7 @@ open class AutoScout24API {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AutoScout24ListingResponse> 
      */
-    open class func autoscout24GetListingWithRequestBuilder(url: String? = nil, listingId: String? = nil, market: Market_autoscout24GetListing? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AutoScout24ListingResponse> {
+    open class func autoscout24GetListingWithRequestBuilder(url: String? = nil, listingId: String? = nil, market: Market_autoscout24GetListing? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AutoScout24ListingResponse> {
         let localVariablePath = "/v1/autoscout24/listing"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -160,7 +160,7 @@ open class AutoScout24API {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func autoscout24ListMarkets(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AutoScout24MarketsResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func autoscout24ListMarkets(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AutoScout24MarketsResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return autoscout24ListMarketsWithRequestBuilder(prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -187,7 +187,7 @@ open class AutoScout24API {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AutoScout24MarketsResponse> 
      */
-    open class func autoscout24ListMarketsWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AutoScout24MarketsResponse> {
+    open class func autoscout24ListMarketsWithRequestBuilder(prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AutoScout24MarketsResponse> {
         let localVariablePath = "/v1/autoscout24/markets"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -243,7 +243,7 @@ open class AutoScout24API {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func autoscout24ListSearchFilters(market: Market_autoscout24ListSearchFilters? = nil, make: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AutoScout24FiltersResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func autoscout24ListSearchFilters(market: Market_autoscout24ListSearchFilters? = nil, make: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AutoScout24FiltersResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return autoscout24ListSearchFiltersWithRequestBuilder(market: market, make: make, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -272,7 +272,7 @@ open class AutoScout24API {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AutoScout24FiltersResponse> 
      */
-    open class func autoscout24ListSearchFiltersWithRequestBuilder(market: Market_autoscout24ListSearchFilters? = nil, make: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AutoScout24FiltersResponse> {
+    open class func autoscout24ListSearchFiltersWithRequestBuilder(market: Market_autoscout24ListSearchFilters? = nil, make: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AutoScout24FiltersResponse> {
         let localVariablePath = "/v1/autoscout24/filters"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -424,7 +424,7 @@ open class AutoScout24API {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func autoscout24SearchVehicles(market: Market_autoscout24SearchVehicles? = nil, make: String? = nil, model: String? = nil, priceMin: Int? = nil, priceMax: Int? = nil, mileageMin: Int? = nil, mileageMax: Int? = nil, yearMin: Int? = nil, yearMax: Int? = nil, powerMin: Int? = nil, powerMax: Int? = nil, fuelType: FuelType_autoscout24SearchVehicles? = nil, transmission: Transmission_autoscout24SearchVehicles? = nil, bodyType: BodyType_autoscout24SearchVehicles? = nil, sellerType: SellerType_autoscout24SearchVehicles? = nil, condition: Condition_autoscout24SearchVehicles? = nil, zip: String? = nil, radius: Int? = nil, sortBy: SortBy_autoscout24SearchVehicles? = nil, page: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AutoScout24SearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func autoscout24SearchVehicles(market: Market_autoscout24SearchVehicles? = nil, make: String? = nil, model: String? = nil, priceMin: Int64? = nil, priceMax: Int64? = nil, mileageMin: Int64? = nil, mileageMax: Int64? = nil, yearMin: Int64? = nil, yearMax: Int64? = nil, powerMin: Int64? = nil, powerMax: Int64? = nil, fuelType: FuelType_autoscout24SearchVehicles? = nil, transmission: Transmission_autoscout24SearchVehicles? = nil, bodyType: BodyType_autoscout24SearchVehicles? = nil, sellerType: SellerType_autoscout24SearchVehicles? = nil, condition: Condition_autoscout24SearchVehicles? = nil, zip: String? = nil, radius: Int64? = nil, sortBy: SortBy_autoscout24SearchVehicles? = nil, page: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AutoScout24SearchResponse?, _ error: Error?) -> Void)) -> RequestTask {
         return autoscout24SearchVehiclesWithRequestBuilder(market: market, make: make, model: model, priceMin: priceMin, priceMax: priceMax, mileageMin: mileageMin, mileageMax: mileageMax, yearMin: yearMin, yearMax: yearMax, powerMin: powerMin, powerMax: powerMax, fuelType: fuelType, transmission: transmission, bodyType: bodyType, sellerType: sellerType, condition: condition, zip: zip, radius: radius, sortBy: sortBy, page: page, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -471,7 +471,7 @@ open class AutoScout24API {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AutoScout24SearchResponse> 
      */
-    open class func autoscout24SearchVehiclesWithRequestBuilder(market: Market_autoscout24SearchVehicles? = nil, make: String? = nil, model: String? = nil, priceMin: Int? = nil, priceMax: Int? = nil, mileageMin: Int? = nil, mileageMax: Int? = nil, yearMin: Int? = nil, yearMax: Int? = nil, powerMin: Int? = nil, powerMax: Int? = nil, fuelType: FuelType_autoscout24SearchVehicles? = nil, transmission: Transmission_autoscout24SearchVehicles? = nil, bodyType: BodyType_autoscout24SearchVehicles? = nil, sellerType: SellerType_autoscout24SearchVehicles? = nil, condition: Condition_autoscout24SearchVehicles? = nil, zip: String? = nil, radius: Int? = nil, sortBy: SortBy_autoscout24SearchVehicles? = nil, page: Int? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AutoScout24SearchResponse> {
+    open class func autoscout24SearchVehiclesWithRequestBuilder(market: Market_autoscout24SearchVehicles? = nil, make: String? = nil, model: String? = nil, priceMin: Int64? = nil, priceMax: Int64? = nil, mileageMin: Int64? = nil, mileageMax: Int64? = nil, yearMin: Int64? = nil, yearMax: Int64? = nil, powerMin: Int64? = nil, powerMax: Int64? = nil, fuelType: FuelType_autoscout24SearchVehicles? = nil, transmission: Transmission_autoscout24SearchVehicles? = nil, bodyType: BodyType_autoscout24SearchVehicles? = nil, sellerType: SellerType_autoscout24SearchVehicles? = nil, condition: Condition_autoscout24SearchVehicles? = nil, zip: String? = nil, radius: Int64? = nil, sortBy: SortBy_autoscout24SearchVehicles? = nil, page: Int64? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AutoScout24SearchResponse> {
         let localVariablePath = "/v1/autoscout24/search"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

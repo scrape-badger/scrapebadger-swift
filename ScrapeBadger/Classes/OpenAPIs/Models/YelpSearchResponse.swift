@@ -20,12 +20,12 @@ public struct YelpSearchResponse: Codable, JSONEncodable, Hashable {
     /** False when Yelp could not place the query; results are then Yelp's broader ranking for the location, as Yelp shows them. */
     public var queryMatched: Bool
     /** Yelp's reported total; at most 110 are browsable. */
-    public var totalResults: Int
-    public var page: Int
-    public var pageSize: Int
-    public var totalPages: Int
+    public var totalResults: Int64
+    public var page: Int64
+    public var pageSize: Int64
+    public var totalPages: Int64
     public var hasNextPage: Bool
-    public var nextPage: Int?
+    public var nextPage: Int64?
     public var results: [YelpBusiness]
     public var ads: [YelpBusiness]
     public var filters: [String: YelpFilterGroup]
@@ -34,7 +34,7 @@ public struct YelpSearchResponse: Codable, JSONEncodable, Hashable {
     public var fetchedAt: String
     public var fetchedUtc: Double
 
-    public init(market: String, query: String?, location: String, locationResolved: YelpResolvedLocation, didYouMean: String? = nil, queryMatched: Bool, totalResults: Int, page: Int, pageSize: Int, totalPages: Int, hasNextPage: Bool, nextPage: Int? = nil, results: [YelpBusiness], ads: [YelpBusiness], filters: [String: YelpFilterGroup], relatedSearches: [YelpLink], sourceUrl: String, fetchedAt: String, fetchedUtc: Double) {
+    public init(market: String, query: String?, location: String, locationResolved: YelpResolvedLocation, didYouMean: String? = nil, queryMatched: Bool, totalResults: Int64, page: Int64, pageSize: Int64, totalPages: Int64, hasNextPage: Bool, nextPage: Int64? = nil, results: [YelpBusiness], ads: [YelpBusiness], filters: [String: YelpFilterGroup], relatedSearches: [YelpLink], sourceUrl: String, fetchedAt: String, fetchedUtc: Double) {
         self.market = market
         self.query = query
         self.location = location
@@ -131,12 +131,12 @@ public struct YelpSearchResponse: Codable, JSONEncodable, Hashable {
         locationResolved = try container.decode(YelpResolvedLocation.self, forKey: .locationResolved)
         didYouMean = try container.decodeIfPresent(String.self, forKey: .didYouMean)
         queryMatched = try container.decode(Bool.self, forKey: .queryMatched)
-        totalResults = try container.decode(Int.self, forKey: .totalResults)
-        page = try container.decode(Int.self, forKey: .page)
-        pageSize = try container.decode(Int.self, forKey: .pageSize)
-        totalPages = try container.decode(Int.self, forKey: .totalPages)
+        totalResults = try container.decode(Int64.self, forKey: .totalResults)
+        page = try container.decode(Int64.self, forKey: .page)
+        pageSize = try container.decode(Int64.self, forKey: .pageSize)
+        totalPages = try container.decode(Int64.self, forKey: .totalPages)
         hasNextPage = try container.decode(Bool.self, forKey: .hasNextPage)
-        nextPage = try container.decodeIfPresent(Int.self, forKey: .nextPage)
+        nextPage = try container.decodeIfPresent(Int64.self, forKey: .nextPage)
         results = try container.decode([YelpBusiness].self, forKey: .results)
         ads = try container.decode([YelpBusiness].self, forKey: .ads)
         filters = try container.decode([String: YelpFilterGroup].self, forKey: .filters)

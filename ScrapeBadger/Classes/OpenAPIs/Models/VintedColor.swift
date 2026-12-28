@@ -13,12 +13,12 @@ import AnyCodable
 /** A colour filter value. */
 public struct VintedColor: Codable, JSONEncodable, Hashable {
 
-    public var id: Int
+    public var id: Int64
     public var title: String
     public var hex: String
     public var code: String
 
-    public init(id: Int, title: String, hex: String, code: String) {
+    public init(id: Int64, title: String, hex: String, code: String) {
         self.id = id
         self.title = title
         self.hex = hex

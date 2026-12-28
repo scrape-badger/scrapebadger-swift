@@ -15,12 +15,12 @@ public struct AllegroFeature: Codable, JSONEncodable, Hashable {
     public var id: String
     public var label: String
     public var sentiment: String
-    public var mentions: Int
-    public var positive: Int
-    public var negative: Int
-    public var neutral: Int
+    public var mentions: Int64
+    public var positive: Int64
+    public var negative: Int64
+    public var neutral: Int64
 
-    public init(id: String, label: String, sentiment: String, mentions: Int, positive: Int, negative: Int, neutral: Int) {
+    public init(id: String, label: String, sentiment: String, mentions: Int64, positive: Int64, negative: Int64, neutral: Int64) {
         self.id = id
         self.label = label
         self.sentiment = sentiment

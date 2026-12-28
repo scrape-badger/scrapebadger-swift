@@ -13,9 +13,9 @@ import AnyCodable
 public struct WebhookDeliveries: Codable, JSONEncodable, Hashable {
 
     public var deliveries: [WebhookDelivery]
-    public var windowHours: Int
+    public var windowHours: Int64
 
-    public init(deliveries: [WebhookDelivery], windowHours: Int) {
+    public init(deliveries: [WebhookDelivery], windowHours: Int64) {
         self.deliveries = deliveries
         self.windowHours = windowHours
     }

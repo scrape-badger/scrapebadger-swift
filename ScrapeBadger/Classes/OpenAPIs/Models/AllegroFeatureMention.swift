@@ -13,10 +13,10 @@ import AnyCodable
 public struct AllegroFeatureMention: Codable, JSONEncodable, Hashable {
 
     public var source: String
-    public var start: Int
-    public var end: Int
+    public var start: Int64
+    public var end: Int64
 
-    public init(source: String, start: Int, end: Int) {
+    public init(source: String, start: Int64, end: Int64) {
         self.source = source
         self.start = start
         self.end = end

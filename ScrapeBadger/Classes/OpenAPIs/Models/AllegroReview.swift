@@ -23,9 +23,9 @@ public struct AllegroReview: Codable, JSONEncodable, Hashable {
     public var pros: String
     public var cons: String
     public var flags: [String]
-    public var helpful: Int?
+    public var helpful: Int64?
 
-    public init(rating: Double, body: String, publishedAt: String, publishedUtc: Double, id: String, source: String, seller: String, language: String, pros: String, cons: String, flags: [String], helpful: Int?) {
+    public init(rating: Double, body: String, publishedAt: String, publishedUtc: Double, id: String, source: String, seller: String, language: String, pros: String, cons: String, flags: [String], helpful: Int64?) {
         self.rating = rating
         self.body = body
         self.publishedAt = publishedAt

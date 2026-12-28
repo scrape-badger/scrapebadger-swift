@@ -14,13 +14,13 @@ public struct CategoryResponse: Codable, JSONEncodable, Hashable {
 
     public var category: CategoryInfo
     public var country: String
-    public var page: Int
-    public var totalPages: Int
-    public var totalResults: Int
+    public var page: Int64
+    public var totalPages: Int64
+    public var totalResults: Int64
     public var hasMore: Bool
     public var businesses: [CategoryBusiness]
 
-    public init(category: CategoryInfo, country: String, page: Int, totalPages: Int, totalResults: Int, hasMore: Bool, businesses: [CategoryBusiness]) {
+    public init(category: CategoryInfo, country: String, page: Int64, totalPages: Int64, totalResults: Int64, hasMore: Bool, businesses: [CategoryBusiness]) {
         self.category = category
         self.country = country
         self.page = page
@@ -77,9 +77,9 @@ public struct CategoryResponse: Codable, JSONEncodable, Hashable {
 
         category = try container.decode(CategoryInfo.self, forKey: .category)
         country = try container.decode(String.self, forKey: .country)
-        page = try container.decode(Int.self, forKey: .page)
-        totalPages = try container.decode(Int.self, forKey: .totalPages)
-        totalResults = try container.decode(Int.self, forKey: .totalResults)
+        page = try container.decode(Int64.self, forKey: .page)
+        totalPages = try container.decode(Int64.self, forKey: .totalPages)
+        totalResults = try container.decode(Int64.self, forKey: .totalResults)
         hasMore = try container.decode(Bool.self, forKey: .hasMore)
         businesses = try container.decode([CategoryBusiness].self, forKey: .businesses)
         var nonAdditionalPropertyKeys = Set<String>()

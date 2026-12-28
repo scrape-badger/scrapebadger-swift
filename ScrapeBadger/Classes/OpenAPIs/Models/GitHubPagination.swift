@@ -13,13 +13,14 @@ import AnyCodable
 public struct GitHubPagination: Codable, JSONEncodable, Hashable {
 
     public var hasNext: Bool
-    public var page: Int?
-    public var nextPage: Int?
+    public var page: Int64?
+    public var nextPage: Int64?
+    /** Opaque cursor for the stars tab only. */
     public var nextPageToken: String?
-    public var total: Int?
-    public var pageCount: Int?
+    public var total: Int64?
+    public var pageCount: Int64?
 
-    public init(hasNext: Bool, page: Int? = nil, nextPage: Int? = nil, nextPageToken: String? = nil, total: Int? = nil, pageCount: Int? = nil) {
+    public init(hasNext: Bool, page: Int64? = nil, nextPage: Int64? = nil, nextPageToken: String? = nil, total: Int64? = nil, pageCount: Int64? = nil) {
         self.hasNext = hasNext
         self.page = page
         self.nextPage = nextPage
@@ -72,11 +73,11 @@ public struct GitHubPagination: Codable, JSONEncodable, Hashable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
         hasNext = try container.decode(Bool.self, forKey: .hasNext)
-        page = try container.decodeIfPresent(Int.self, forKey: .page)
-        nextPage = try container.decodeIfPresent(Int.self, forKey: .nextPage)
+        page = try container.decodeIfPresent(Int64.self, forKey: .page)
+        nextPage = try container.decodeIfPresent(Int64.self, forKey: .nextPage)
         nextPageToken = try container.decodeIfPresent(String.self, forKey: .nextPageToken)
-        total = try container.decodeIfPresent(Int.self, forKey: .total)
-        pageCount = try container.decodeIfPresent(Int.self, forKey: .pageCount)
+        total = try container.decodeIfPresent(Int64.self, forKey: .total)
+        pageCount = try container.decodeIfPresent(Int64.self, forKey: .pageCount)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("has_next")
         nonAdditionalPropertyKeys.insert("page")

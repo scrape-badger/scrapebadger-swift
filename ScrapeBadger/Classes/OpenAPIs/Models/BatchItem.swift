@@ -18,9 +18,9 @@ public struct BatchItem: Codable, JSONEncodable, Hashable {
     static let pathRule = StringRule(minLength: nil, maxLength: 500, pattern: nil)
     public var method: Method? = ._get
     public var path: String
-    public var query: [String: BatchItemQueryValue]?
+    public var query: [String: AnyCodable]?
 
-    public init(method: Method? = ._get, path: String, query: [String: BatchItemQueryValue]? = nil) {
+    public init(method: Method? = ._get, path: String, query: [String: AnyCodable]? = nil) {
         self.method = method
         self.path = path
         self.query = query

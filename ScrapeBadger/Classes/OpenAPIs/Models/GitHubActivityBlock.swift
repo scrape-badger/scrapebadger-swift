@@ -14,10 +14,10 @@ public struct GitHubActivityBlock: Codable, JSONEncodable, Hashable {
 
     public var type: String
     public var summary: String
-    public var count: Int?
+    public var count: Int64?
     public var rows: [GitHubActivityRow]
 
-    public init(type: String, summary: String, count: Int? = nil, rows: [GitHubActivityRow]) {
+    public init(type: String, summary: String, count: Int64? = nil, rows: [GitHubActivityRow]) {
         self.type = type
         self.summary = summary
         self.count = count
@@ -65,7 +65,7 @@ public struct GitHubActivityBlock: Codable, JSONEncodable, Hashable {
 
         type = try container.decode(String.self, forKey: .type)
         summary = try container.decode(String.self, forKey: .summary)
-        count = try container.decodeIfPresent(Int.self, forKey: .count)
+        count = try container.decodeIfPresent(Int64.self, forKey: .count)
         rows = try container.decode([GitHubActivityRow].self, forKey: .rows)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("type")

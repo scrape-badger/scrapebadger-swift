@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **currentPeriodEnd** | **Date** |  | [optional] 
 **cancelAtPeriodEnd** | **Bool** |  | [optional] [default to false]
 **cancelEffectiveAt** | **Date** |  | [optional] 
-**monthlyCredits** | **Int** |  | [optional] [default to 0]
+**monthlyCredits** | **Int64** |  | [optional] [default to 0]
 **pendingPlanCode** | **String** |  | [optional] 
 **pendingPlanTitle** | **String** |  | [optional] 
 **pendingChangeEffectiveAt** | **Date** |  | [optional] 

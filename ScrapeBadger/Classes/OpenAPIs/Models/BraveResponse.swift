@@ -16,7 +16,7 @@ public struct BraveResponse: Codable, JSONEncodable, Hashable {
     public var country: String
     public var uiLanguage: String
     public var safeSearch: String
-    public var resultCount: Int
+    public var resultCount: Int64
     public var results: [BraveResult]
     /** How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`. */
     public var queryInfo: [String: AnyCodable]
@@ -25,7 +25,7 @@ public struct BraveResponse: Codable, JSONEncodable, Hashable {
     public var fetchedAt: String
     public var fetchedUtc: Double
 
-    public init(query: String, country: String, uiLanguage: String, safeSearch: String, resultCount: Int, results: [BraveResult], queryInfo: [String: AnyCodable], sourceUrl: String, fetchedAt: String, fetchedUtc: Double) {
+    public init(query: String, country: String, uiLanguage: String, safeSearch: String, resultCount: Int64, results: [BraveResult], queryInfo: [String: AnyCodable], sourceUrl: String, fetchedAt: String, fetchedUtc: Double) {
         self.query = query
         self.country = country
         self.uiLanguage = uiLanguage
@@ -93,7 +93,7 @@ public struct BraveResponse: Codable, JSONEncodable, Hashable {
         country = try container.decode(String.self, forKey: .country)
         uiLanguage = try container.decode(String.self, forKey: .uiLanguage)
         safeSearch = try container.decode(String.self, forKey: .safeSearch)
-        resultCount = try container.decode(Int.self, forKey: .resultCount)
+        resultCount = try container.decode(Int64.self, forKey: .resultCount)
         results = try container.decode([BraveResult].self, forKey: .results)
         queryInfo = try container.decode([String: AnyCodable].self, forKey: .queryInfo)
         sourceUrl = try container.decode(String.self, forKey: .sourceUrl)

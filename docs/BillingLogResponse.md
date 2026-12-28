@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **monitorId** | **String** |  | 
 **monitorName** | **String** |  | 
 **billedAt** | **Date** |  | 
-**numAccounts** | **Int** |  | 
+**numAccounts** | **Int64** |  | 
 **creditsDeducted** | **Double** |  | 
 **tierLabel** | **String** |  | 
 **rateApplied** | **Double** |  | 

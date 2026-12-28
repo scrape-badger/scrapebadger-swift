@@ -14,9 +14,9 @@ import AnyCodable
 public struct WebhookListResponse: Codable, JSONEncodable, Hashable {
 
     public var webhooks: [WebhookListItem]
-    public var total: Int
+    public var total: Int64
 
-    public init(webhooks: [WebhookListItem], total: Int) {
+    public init(webhooks: [WebhookListItem], total: Int64) {
         self.webhooks = webhooks
         self.total = total
     }

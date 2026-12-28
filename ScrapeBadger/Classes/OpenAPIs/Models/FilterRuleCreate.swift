@@ -16,17 +16,17 @@ public struct FilterRuleCreate: Codable, JSONEncodable, Hashable {
     static let tagRule = StringRule(minLength: 1, maxLength: 100, pattern: nil)
     static let queryRule = StringRule(minLength: 1, maxLength: 1024, pattern: nil)
     static let intervalSecondsRule = NumericRule<Double>(minimum: 0.1, exclusiveMinimum: false, maximum: 86400.0, exclusiveMaximum: false, multipleOf: nil)
-    static let maxResultsPerPollRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 100, exclusiveMaximum: false, multipleOf: nil)
+    static let maxResultsPerPollRule = NumericRule<Int64>(minimum: 1, exclusiveMinimum: false, maximum: 100, exclusiveMaximum: false, multipleOf: nil)
     static let webhookUrlRule = StringRule(minLength: nil, maxLength: 2048, pattern: nil)
     static let webhookSecretRule = StringRule(minLength: nil, maxLength: 128, pattern: nil)
     public var tag: String
     public var query: String
     public var intervalSeconds: Double
-    public var maxResultsPerPoll: Int? = 20
+    public var maxResultsPerPoll: Int64? = 20
     public var webhookUrl: String?
     public var webhookSecret: String?
 
-    public init(tag: String, query: String, intervalSeconds: Double, maxResultsPerPoll: Int? = 20, webhookUrl: String? = nil, webhookSecret: String? = nil) {
+    public init(tag: String, query: String, intervalSeconds: Double, maxResultsPerPoll: Int64? = 20, webhookUrl: String? = nil, webhookSecret: String? = nil) {
         self.tag = tag
         self.query = query
         self.intervalSeconds = intervalSeconds

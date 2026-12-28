@@ -12,12 +12,13 @@ import AnyCodable
 
 public struct GitHubNamedLink: Codable, JSONEncodable, Hashable {
 
-    static let repositoryCountRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
+    static let repositoryCountRule = NumericRule<Int64>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public var name: String
     public var link: String
-    public var repositoryCount: Int?
+    /** Star lists only: how many repositories the list holds. */
+    public var repositoryCount: Int64?
 
-    public init(name: String, link: String, repositoryCount: Int? = nil) {
+    public init(name: String, link: String, repositoryCount: Int64? = nil) {
         self.name = name
         self.link = link
         self.repositoryCount = repositoryCount
@@ -62,7 +63,7 @@ public struct GitHubNamedLink: Codable, JSONEncodable, Hashable {
 
         name = try container.decode(String.self, forKey: .name)
         link = try container.decode(String.self, forKey: .link)
-        repositoryCount = try container.decodeIfPresent(Int.self, forKey: .repositoryCount)
+        repositoryCount = try container.decodeIfPresent(Int64.self, forKey: .repositoryCount)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("name")
         nonAdditionalPropertyKeys.insert("link")

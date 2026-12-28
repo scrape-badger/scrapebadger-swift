@@ -16,7 +16,7 @@ public struct BravePagedResponse: Codable, JSONEncodable, Hashable {
     public var country: String
     public var uiLanguage: String
     public var safeSearch: String
-    public var resultCount: Int
+    public var resultCount: Int64
     public var results: [BraveResult]
     /** How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`. */
     public var queryInfo: [String: AnyCodable]
@@ -24,11 +24,11 @@ public struct BravePagedResponse: Codable, JSONEncodable, Hashable {
     public var sourceUrl: String
     public var fetchedAt: String
     public var fetchedUtc: Double
-    public var page: Int
+    public var page: Int64
     public var hasNext: Bool
-    public var nextPage: NextPage?
+    public var nextPage: Int64?
 
-    public init(query: String, country: String, uiLanguage: String, safeSearch: String, resultCount: Int, results: [BraveResult], queryInfo: [String: AnyCodable], sourceUrl: String, fetchedAt: String, fetchedUtc: Double, page: Int, hasNext: Bool, nextPage: NextPage? = nil) {
+    public init(query: String, country: String, uiLanguage: String, safeSearch: String, resultCount: Int64, results: [BraveResult], queryInfo: [String: AnyCodable], sourceUrl: String, fetchedAt: String, fetchedUtc: Double, page: Int64, hasNext: Bool, nextPage: Int64? = nil) {
         self.query = query
         self.country = country
         self.uiLanguage = uiLanguage
@@ -105,15 +105,15 @@ public struct BravePagedResponse: Codable, JSONEncodable, Hashable {
         country = try container.decode(String.self, forKey: .country)
         uiLanguage = try container.decode(String.self, forKey: .uiLanguage)
         safeSearch = try container.decode(String.self, forKey: .safeSearch)
-        resultCount = try container.decode(Int.self, forKey: .resultCount)
+        resultCount = try container.decode(Int64.self, forKey: .resultCount)
         results = try container.decode([BraveResult].self, forKey: .results)
         queryInfo = try container.decode([String: AnyCodable].self, forKey: .queryInfo)
         sourceUrl = try container.decode(String.self, forKey: .sourceUrl)
         fetchedAt = try container.decode(String.self, forKey: .fetchedAt)
         fetchedUtc = try container.decode(Double.self, forKey: .fetchedUtc)
-        page = try container.decode(Int.self, forKey: .page)
+        page = try container.decode(Int64.self, forKey: .page)
         hasNext = try container.decode(Bool.self, forKey: .hasNext)
-        nextPage = try container.decodeIfPresent(NextPage.self, forKey: .nextPage)
+        nextPage = try container.decodeIfPresent(Int64.self, forKey: .nextPage)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("query")
         nonAdditionalPropertyKeys.insert("country")

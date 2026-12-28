@@ -17,7 +17,7 @@ public struct GitHubRepositoryIdentity: Codable, JSONEncodable, Hashable {
     public var link: String
     public var owner: GitHubRepositoryAccount
     public var isEmpty: Bool
-    public var id: Int?
+    public var id: Int64?
     public var nodeId: String?
     public var description: String?
     public var website: String?
@@ -38,32 +38,36 @@ public struct GitHubRepositoryIdentity: Codable, JSONEncodable, Hashable {
     public var languageColor: String?
     public var license: GitHubRepositoryLicense?
     public var topics: [String]?
-    public var stars: Int?
-    public var watchers: Int?
-    public var forks: Int?
-    public var networkCount: Int?
-    public var openIssuesCount: Int?
-    public var openPullRequestsCount: Int?
+    public var stars: Int64?
+    /** Actual subscribers, not REST watchers_count's star alias. */
+    public var watchers: Int64?
+    public var forks: Int64?
+    public var networkCount: Int64?
+    /** Website issue badge, excluding pull requests. */
+    public var openIssuesCount: Int64?
+    public var openPullRequestsCount: Int64?
     public var openIssuesCountApproximate: Bool?
     public var openPullRequestsCountApproximate: Bool?
     public var openIssuesDisplay: String?
     public var openPullRequestsDisplay: String?
     public var isOpenIssuesCountCapped: Bool?
     public var isOpenPullRequestsCountCapped: Bool?
-    public var openIssuesAndPullRequestsCount: Int?
-    public var commitsCount: Int?
+    /** Combined public REST count, when available. */
+    public var openIssuesAndPullRequestsCount: Int64?
+    public var commitsCount: Int64?
     public var commitsDisplay: String?
     public var commitsCountApproximate: Bool?
-    public var branchesCount: Int?
+    public var branchesCount: Int64?
     public var branchesCountApproximate: Bool?
-    public var tagsCount: Int?
-    public var releasesCount: Int?
-    public var contributorsCount: Int?
+    public var tagsCount: Int64?
+    public var releasesCount: Int64?
+    public var contributorsCount: Int64?
     public var contributorsCountApproximate: Bool?
-    public var usedByCount: Int?
+    public var usedByCount: Int64?
     public var usedByCountApproximate: Bool?
-    public var securityAdvisoriesCount: Int?
-    public var filesCount: Int?
+    public var securityAdvisoriesCount: Int64?
+    /** Root entries, including directories; not a recursive file count. */
+    public var filesCount: Int64?
     public var filesTruncated: Bool?
     public var hasIssues: Bool?
     public var hasPullRequests: Bool?
@@ -79,21 +83,21 @@ public struct GitHubRepositoryIdentity: Codable, JSONEncodable, Hashable {
     public var allowForking: Bool?
     public var webCommitSignoffRequired: Bool?
     public var pullRequestCreationPolicy: String?
-    public var sizeKb: Int?
+    public var sizeKb: Int64?
     public var cloneUrl: String?
     public var sshUrl: String?
     public var gitUrl: String?
     public var svnUrl: String?
     public var archiveUrl: String?
     public var mirrorUrl: String?
-    public var createdAt: String?
+    public var createdAt: Date?
     public var createdUtc: Double?
-    public var updatedAt: String?
+    public var updatedAt: Date?
     public var updatedUtc: Double?
-    public var pushedAt: String?
+    public var pushedAt: Date?
     public var pushedUtc: Double?
 
-    public init(name: String, fullName: String, link: String, owner: GitHubRepositoryAccount, isEmpty: Bool, id: Int? = nil, nodeId: String? = nil, description: String? = nil, website: String? = nil, socialImage: String? = nil, defaultBranch: String? = nil, currentCommit: String? = nil, visibility: String? = nil, isFork: Bool? = nil, forkedFrom: String? = nil, parent: GitHubRepositoryReference? = nil, source: GitHubRepositoryReference? = nil, forkComparison: GitHubForkComparison? = nil, isArchived: Bool? = nil, isTemplate: Bool? = nil, isMirror: Bool? = nil, isDisabled: Bool? = nil, language: String? = nil, languageColor: String? = nil, license: GitHubRepositoryLicense? = nil, topics: [String]? = nil, stars: Int? = nil, watchers: Int? = nil, forks: Int? = nil, networkCount: Int? = nil, openIssuesCount: Int? = nil, openPullRequestsCount: Int? = nil, openIssuesCountApproximate: Bool? = nil, openPullRequestsCountApproximate: Bool? = nil, openIssuesDisplay: String? = nil, openPullRequestsDisplay: String? = nil, isOpenIssuesCountCapped: Bool? = nil, isOpenPullRequestsCountCapped: Bool? = nil, openIssuesAndPullRequestsCount: Int? = nil, commitsCount: Int? = nil, commitsDisplay: String? = nil, commitsCountApproximate: Bool? = nil, branchesCount: Int? = nil, branchesCountApproximate: Bool? = nil, tagsCount: Int? = nil, releasesCount: Int? = nil, contributorsCount: Int? = nil, contributorsCountApproximate: Bool? = nil, usedByCount: Int? = nil, usedByCountApproximate: Bool? = nil, securityAdvisoriesCount: Int? = nil, filesCount: Int? = nil, filesTruncated: Bool? = nil, hasIssues: Bool? = nil, hasPullRequests: Bool? = nil, hasDiscussions: Bool? = nil, hasProjects: Bool? = nil, hasWiki: Bool? = nil, hasPages: Bool? = nil, hasDownloads: Bool? = nil, hasCitation: Bool? = nil, hasCodeOfConduct: Bool? = nil, hasContributingGuide: Bool? = nil, hasSecurityPolicy: Bool? = nil, allowForking: Bool? = nil, webCommitSignoffRequired: Bool? = nil, pullRequestCreationPolicy: String? = nil, sizeKb: Int? = nil, cloneUrl: String? = nil, sshUrl: String? = nil, gitUrl: String? = nil, svnUrl: String? = nil, archiveUrl: String? = nil, mirrorUrl: String? = nil, createdAt: String? = nil, createdUtc: Double? = nil, updatedAt: String? = nil, updatedUtc: Double? = nil, pushedAt: String? = nil, pushedUtc: Double? = nil) {
+    public init(name: String, fullName: String, link: String, owner: GitHubRepositoryAccount, isEmpty: Bool, id: Int64? = nil, nodeId: String? = nil, description: String? = nil, website: String? = nil, socialImage: String? = nil, defaultBranch: String? = nil, currentCommit: String? = nil, visibility: String? = nil, isFork: Bool? = nil, forkedFrom: String? = nil, parent: GitHubRepositoryReference? = nil, source: GitHubRepositoryReference? = nil, forkComparison: GitHubForkComparison? = nil, isArchived: Bool? = nil, isTemplate: Bool? = nil, isMirror: Bool? = nil, isDisabled: Bool? = nil, language: String? = nil, languageColor: String? = nil, license: GitHubRepositoryLicense? = nil, topics: [String]? = nil, stars: Int64? = nil, watchers: Int64? = nil, forks: Int64? = nil, networkCount: Int64? = nil, openIssuesCount: Int64? = nil, openPullRequestsCount: Int64? = nil, openIssuesCountApproximate: Bool? = nil, openPullRequestsCountApproximate: Bool? = nil, openIssuesDisplay: String? = nil, openPullRequestsDisplay: String? = nil, isOpenIssuesCountCapped: Bool? = nil, isOpenPullRequestsCountCapped: Bool? = nil, openIssuesAndPullRequestsCount: Int64? = nil, commitsCount: Int64? = nil, commitsDisplay: String? = nil, commitsCountApproximate: Bool? = nil, branchesCount: Int64? = nil, branchesCountApproximate: Bool? = nil, tagsCount: Int64? = nil, releasesCount: Int64? = nil, contributorsCount: Int64? = nil, contributorsCountApproximate: Bool? = nil, usedByCount: Int64? = nil, usedByCountApproximate: Bool? = nil, securityAdvisoriesCount: Int64? = nil, filesCount: Int64? = nil, filesTruncated: Bool? = nil, hasIssues: Bool? = nil, hasPullRequests: Bool? = nil, hasDiscussions: Bool? = nil, hasProjects: Bool? = nil, hasWiki: Bool? = nil, hasPages: Bool? = nil, hasDownloads: Bool? = nil, hasCitation: Bool? = nil, hasCodeOfConduct: Bool? = nil, hasContributingGuide: Bool? = nil, hasSecurityPolicy: Bool? = nil, allowForking: Bool? = nil, webCommitSignoffRequired: Bool? = nil, pullRequestCreationPolicy: String? = nil, sizeKb: Int64? = nil, cloneUrl: String? = nil, sshUrl: String? = nil, gitUrl: String? = nil, svnUrl: String? = nil, archiveUrl: String? = nil, mirrorUrl: String? = nil, createdAt: Date? = nil, createdUtc: Double? = nil, updatedAt: Date? = nil, updatedUtc: Double? = nil, pushedAt: Date? = nil, pushedUtc: Double? = nil) {
         self.name = name
         self.fullName = fullName
         self.link = link
@@ -372,7 +376,7 @@ public struct GitHubRepositoryIdentity: Codable, JSONEncodable, Hashable {
         link = try container.decode(String.self, forKey: .link)
         owner = try container.decode(GitHubRepositoryAccount.self, forKey: .owner)
         isEmpty = try container.decode(Bool.self, forKey: .isEmpty)
-        id = try container.decodeIfPresent(Int.self, forKey: .id)
+        id = try container.decodeIfPresent(Int64.self, forKey: .id)
         nodeId = try container.decodeIfPresent(String.self, forKey: .nodeId)
         description = try container.decodeIfPresent(String.self, forKey: .description)
         website = try container.decodeIfPresent(String.self, forKey: .website)
@@ -393,32 +397,32 @@ public struct GitHubRepositoryIdentity: Codable, JSONEncodable, Hashable {
         languageColor = try container.decodeIfPresent(String.self, forKey: .languageColor)
         license = try container.decodeIfPresent(GitHubRepositoryLicense.self, forKey: .license)
         topics = try container.decodeIfPresent([String].self, forKey: .topics)
-        stars = try container.decodeIfPresent(Int.self, forKey: .stars)
-        watchers = try container.decodeIfPresent(Int.self, forKey: .watchers)
-        forks = try container.decodeIfPresent(Int.self, forKey: .forks)
-        networkCount = try container.decodeIfPresent(Int.self, forKey: .networkCount)
-        openIssuesCount = try container.decodeIfPresent(Int.self, forKey: .openIssuesCount)
-        openPullRequestsCount = try container.decodeIfPresent(Int.self, forKey: .openPullRequestsCount)
+        stars = try container.decodeIfPresent(Int64.self, forKey: .stars)
+        watchers = try container.decodeIfPresent(Int64.self, forKey: .watchers)
+        forks = try container.decodeIfPresent(Int64.self, forKey: .forks)
+        networkCount = try container.decodeIfPresent(Int64.self, forKey: .networkCount)
+        openIssuesCount = try container.decodeIfPresent(Int64.self, forKey: .openIssuesCount)
+        openPullRequestsCount = try container.decodeIfPresent(Int64.self, forKey: .openPullRequestsCount)
         openIssuesCountApproximate = try container.decodeIfPresent(Bool.self, forKey: .openIssuesCountApproximate)
         openPullRequestsCountApproximate = try container.decodeIfPresent(Bool.self, forKey: .openPullRequestsCountApproximate)
         openIssuesDisplay = try container.decodeIfPresent(String.self, forKey: .openIssuesDisplay)
         openPullRequestsDisplay = try container.decodeIfPresent(String.self, forKey: .openPullRequestsDisplay)
         isOpenIssuesCountCapped = try container.decodeIfPresent(Bool.self, forKey: .isOpenIssuesCountCapped)
         isOpenPullRequestsCountCapped = try container.decodeIfPresent(Bool.self, forKey: .isOpenPullRequestsCountCapped)
-        openIssuesAndPullRequestsCount = try container.decodeIfPresent(Int.self, forKey: .openIssuesAndPullRequestsCount)
-        commitsCount = try container.decodeIfPresent(Int.self, forKey: .commitsCount)
+        openIssuesAndPullRequestsCount = try container.decodeIfPresent(Int64.self, forKey: .openIssuesAndPullRequestsCount)
+        commitsCount = try container.decodeIfPresent(Int64.self, forKey: .commitsCount)
         commitsDisplay = try container.decodeIfPresent(String.self, forKey: .commitsDisplay)
         commitsCountApproximate = try container.decodeIfPresent(Bool.self, forKey: .commitsCountApproximate)
-        branchesCount = try container.decodeIfPresent(Int.self, forKey: .branchesCount)
+        branchesCount = try container.decodeIfPresent(Int64.self, forKey: .branchesCount)
         branchesCountApproximate = try container.decodeIfPresent(Bool.self, forKey: .branchesCountApproximate)
-        tagsCount = try container.decodeIfPresent(Int.self, forKey: .tagsCount)
-        releasesCount = try container.decodeIfPresent(Int.self, forKey: .releasesCount)
-        contributorsCount = try container.decodeIfPresent(Int.self, forKey: .contributorsCount)
+        tagsCount = try container.decodeIfPresent(Int64.self, forKey: .tagsCount)
+        releasesCount = try container.decodeIfPresent(Int64.self, forKey: .releasesCount)
+        contributorsCount = try container.decodeIfPresent(Int64.self, forKey: .contributorsCount)
         contributorsCountApproximate = try container.decodeIfPresent(Bool.self, forKey: .contributorsCountApproximate)
-        usedByCount = try container.decodeIfPresent(Int.self, forKey: .usedByCount)
+        usedByCount = try container.decodeIfPresent(Int64.self, forKey: .usedByCount)
         usedByCountApproximate = try container.decodeIfPresent(Bool.self, forKey: .usedByCountApproximate)
-        securityAdvisoriesCount = try container.decodeIfPresent(Int.self, forKey: .securityAdvisoriesCount)
-        filesCount = try container.decodeIfPresent(Int.self, forKey: .filesCount)
+        securityAdvisoriesCount = try container.decodeIfPresent(Int64.self, forKey: .securityAdvisoriesCount)
+        filesCount = try container.decodeIfPresent(Int64.self, forKey: .filesCount)
         filesTruncated = try container.decodeIfPresent(Bool.self, forKey: .filesTruncated)
         hasIssues = try container.decodeIfPresent(Bool.self, forKey: .hasIssues)
         hasPullRequests = try container.decodeIfPresent(Bool.self, forKey: .hasPullRequests)
@@ -434,18 +438,18 @@ public struct GitHubRepositoryIdentity: Codable, JSONEncodable, Hashable {
         allowForking = try container.decodeIfPresent(Bool.self, forKey: .allowForking)
         webCommitSignoffRequired = try container.decodeIfPresent(Bool.self, forKey: .webCommitSignoffRequired)
         pullRequestCreationPolicy = try container.decodeIfPresent(String.self, forKey: .pullRequestCreationPolicy)
-        sizeKb = try container.decodeIfPresent(Int.self, forKey: .sizeKb)
+        sizeKb = try container.decodeIfPresent(Int64.self, forKey: .sizeKb)
         cloneUrl = try container.decodeIfPresent(String.self, forKey: .cloneUrl)
         sshUrl = try container.decodeIfPresent(String.self, forKey: .sshUrl)
         gitUrl = try container.decodeIfPresent(String.self, forKey: .gitUrl)
         svnUrl = try container.decodeIfPresent(String.self, forKey: .svnUrl)
         archiveUrl = try container.decodeIfPresent(String.self, forKey: .archiveUrl)
         mirrorUrl = try container.decodeIfPresent(String.self, forKey: .mirrorUrl)
-        createdAt = try container.decodeIfPresent(String.self, forKey: .createdAt)
+        createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
         createdUtc = try container.decodeIfPresent(Double.self, forKey: .createdUtc)
-        updatedAt = try container.decodeIfPresent(String.self, forKey: .updatedAt)
+        updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
         updatedUtc = try container.decodeIfPresent(Double.self, forKey: .updatedUtc)
-        pushedAt = try container.decodeIfPresent(String.self, forKey: .pushedAt)
+        pushedAt = try container.decodeIfPresent(Date.self, forKey: .pushedAt)
         pushedUtc = try container.decodeIfPresent(Double.self, forKey: .pushedUtc)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("name")

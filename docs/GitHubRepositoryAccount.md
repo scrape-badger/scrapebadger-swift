@@ -5,7 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **login** | **String** |  | 
 **link** | **String** |  | [optional] 
-**id** | **Int** |  | [optional] 
+**id** | **Int64** |  | [optional] 
 **avatarUrl** | **String** |  | [optional] 
 **nodeId** | **String** |  | [optional] 
 **name** | **String** |  | [optional] 

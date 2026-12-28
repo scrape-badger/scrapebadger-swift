@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**level** | **Int** |  | 
+**level** | **Int64** |  | 
 **text** | **String** |  | 
 **anchor** | **String** |  | 
 

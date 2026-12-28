@@ -15,6 +15,7 @@ public struct BatchRequest: Codable, JSONEncodable, Hashable {
     static let requestsRule = ArrayRule(minItems: 1, maxItems: nil, uniqueItems: false)
     static let callbackUrlRule = StringRule(minLength: nil, maxLength: 2048, pattern: nil)
     public var requests: [BatchItem]
+    /** Webhook for every item. */
     public var callbackUrl: String?
 
     public init(requests: [BatchItem], callbackUrl: String? = nil) {

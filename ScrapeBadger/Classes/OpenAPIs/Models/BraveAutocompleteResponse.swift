@@ -15,12 +15,12 @@ public struct BraveAutocompleteResponse: Codable, JSONEncodable, Hashable {
     public var query: String
     public var country: String
     public var suggestions: [BraveSuggestion]
-    public var resultCount: Int
+    public var resultCount: Int64
     public var sourceUrl: String
     public var fetchedAt: String
     public var fetchedUtc: Double
 
-    public init(query: String, country: String, suggestions: [BraveSuggestion], resultCount: Int, sourceUrl: String, fetchedAt: String, fetchedUtc: Double) {
+    public init(query: String, country: String, suggestions: [BraveSuggestion], resultCount: Int64, sourceUrl: String, fetchedAt: String, fetchedUtc: Double) {
         self.query = query
         self.country = country
         self.suggestions = suggestions

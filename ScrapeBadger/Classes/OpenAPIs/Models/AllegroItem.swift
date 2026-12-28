@@ -22,7 +22,7 @@ public struct AllegroItem: Codable, JSONEncodable, Hashable {
     public var sellerId: String
     public var superSeller: Bool?
     public var rating: Double?
-    public var ratingCount: Int?
+    public var ratingCount: Int64?
     public var parameters: [String: [String]]
     public var largeImage: String? = ""
     public var bundleLabel: String? = ""
@@ -42,7 +42,7 @@ public struct AllegroItem: Codable, JSONEncodable, Hashable {
     public var unitPrices: [String]
     public var badges: [String: [String]]
     public var popularityTooltip: String
-    public var position: Int
+    public var position: Int64
     public var images: [String]
     public var company: Bool?
     public var sellerUrl: String
@@ -59,11 +59,11 @@ public struct AllegroItem: Codable, JSONEncodable, Hashable {
     public var priceWithDelivery: String?
     public var delivery: String
     public var popularity: String
-    public var offerCount: Int?
+    public var offerCount: Int64?
     public var sponsored: Bool
     public var promoted: Bool
 
-    public init(offerId: String, productId: String, title: String, url: String, price: String, currency: String, seller: String, sellerId: String, superSeller: Bool?, rating: Double?, ratingCount: Int?, parameters: [String: [String]], largeImage: String? = "", bundleLabel: String? = "", variantsLabel: String? = "", dispatchLabels: [String]? = nil, smartLabels: [String]? = nil, energyLabelIcon: String? = "", promotionEmphasized: Bool? = nil, productName: String, representativeOfferId: String, productUrl: String, productSlug: String, sellerTitle: String, sellerBrand: String, sellerLogo: String, navigationTree: String, unitPrices: [String], badges: [String: [String]], popularityTooltip: String, position: Int, images: [String], company: Bool?, sellerUrl: String, positiveFeedbackPercent: Double?, categoryId: String, categoryPath: [String], navigationCategoryId: String, freeDelivery: Bool?, freeReturn: Bool?, bestPriceGuarantee: Bool?, featured: Bool?, image: String, shipping: String?, priceWithDelivery: String?, delivery: String, popularity: String, offerCount: Int?, sponsored: Bool, promoted: Bool) {
+    public init(offerId: String, productId: String, title: String, url: String, price: String, currency: String, seller: String, sellerId: String, superSeller: Bool?, rating: Double?, ratingCount: Int64?, parameters: [String: [String]], largeImage: String? = "", bundleLabel: String? = "", variantsLabel: String? = "", dispatchLabels: [String]? = nil, smartLabels: [String]? = nil, energyLabelIcon: String? = "", promotionEmphasized: Bool? = nil, productName: String, representativeOfferId: String, productUrl: String, productSlug: String, sellerTitle: String, sellerBrand: String, sellerLogo: String, navigationTree: String, unitPrices: [String], badges: [String: [String]], popularityTooltip: String, position: Int64, images: [String], company: Bool?, sellerUrl: String, positiveFeedbackPercent: Double?, categoryId: String, categoryPath: [String], navigationCategoryId: String, freeDelivery: Bool?, freeReturn: Bool?, bestPriceGuarantee: Bool?, featured: Bool?, image: String, shipping: String?, priceWithDelivery: String?, delivery: String, popularity: String, offerCount: Int64?, sponsored: Bool, promoted: Bool) {
         self.offerId = offerId
         self.productId = productId
         self.title = title

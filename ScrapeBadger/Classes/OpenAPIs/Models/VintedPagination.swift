@@ -13,13 +13,13 @@ import AnyCodable
 /** Page metadata. Resend &#x60;time&#x60; to page a search deterministically. */
 public struct VintedPagination: Codable, JSONEncodable, Hashable {
 
-    public var currentPage: Int
-    public var totalPages: Int
-    public var totalEntries: Int
-    public var perPage: Int
-    public var time: Int?
+    public var currentPage: Int64
+    public var totalPages: Int64
+    public var totalEntries: Int64
+    public var perPage: Int64
+    public var time: Int64?
 
-    public init(currentPage: Int, totalPages: Int, totalEntries: Int, perPage: Int, time: Int? = nil) {
+    public init(currentPage: Int64, totalPages: Int64, totalEntries: Int64, perPage: Int64, time: Int64? = nil) {
         self.currentPage = currentPage
         self.totalPages = totalPages
         self.totalEntries = totalEntries

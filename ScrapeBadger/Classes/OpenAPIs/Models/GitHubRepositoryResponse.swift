@@ -21,10 +21,12 @@ public struct GitHubRepositoryResponse: Codable, JSONEncodable, Hashable {
     public var latestRelease: GitHubRepositoryRelease?
     public var contributors: [GitHubRepositoryAccount]?
     public var contributorsTruncated: Bool?
+    /** Dependent owner account preview; not a repository or dependency tree. */
     public var dependents: [GitHubRepositoryAccount]?
     public var dependentsTruncated: Bool?
     public var funding: GitHubRepositoryFunding?
     public var communityFiles: [GitHubCommunityFile]?
+    /** Whether supplemental public REST metadata was available. */
     public var metadataAvailable: Bool?
 
     public init(repository: GitHubRepositoryIdentity, latestCommit: GitHubLatestCommit? = nil, readme: GitHubRepositoryReadme? = nil, files: [GitHubRepositoryFile]? = nil, languages: [GitHubRepositoryLanguage]? = nil, latestRelease: GitHubRepositoryRelease? = nil, contributors: [GitHubRepositoryAccount]? = nil, contributorsTruncated: Bool? = nil, dependents: [GitHubRepositoryAccount]? = nil, dependentsTruncated: Bool? = nil, funding: GitHubRepositoryFunding? = nil, communityFiles: [GitHubCommunityFile]? = nil, metadataAvailable: Bool? = nil) {

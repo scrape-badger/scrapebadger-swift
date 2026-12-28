@@ -12,10 +12,10 @@ import AnyCodable
 
 public struct AccountWebhookDeliveries403Response: Codable, JSONEncodable, Hashable {
 
-    public var error: String?
-    public var detail: String?
+    public var error: String
+    public var detail: String
 
-    public init(error: String?, detail: String?) {
+    public init(error: String, detail: String) {
         self.error = error
         self.detail = detail
     }

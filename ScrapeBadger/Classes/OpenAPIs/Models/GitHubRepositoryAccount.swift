@@ -14,13 +14,13 @@ public struct GitHubRepositoryAccount: Codable, JSONEncodable, Hashable {
 
     public var login: String
     public var link: String?
-    public var id: Int?
+    public var id: Int64?
     public var avatarUrl: String?
     public var nodeId: String?
     public var name: String?
     public var type: String?
 
-    public init(login: String, link: String? = nil, id: Int? = nil, avatarUrl: String? = nil, nodeId: String? = nil, name: String? = nil, type: String? = nil) {
+    public init(login: String, link: String? = nil, id: Int64? = nil, avatarUrl: String? = nil, nodeId: String? = nil, name: String? = nil, type: String? = nil) {
         self.login = login
         self.link = link
         self.id = id
@@ -77,7 +77,7 @@ public struct GitHubRepositoryAccount: Codable, JSONEncodable, Hashable {
 
         login = try container.decode(String.self, forKey: .login)
         link = try container.decodeIfPresent(String.self, forKey: .link)
-        id = try container.decodeIfPresent(Int.self, forKey: .id)
+        id = try container.decodeIfPresent(Int64.self, forKey: .id)
         avatarUrl = try container.decodeIfPresent(String.self, forKey: .avatarUrl)
         nodeId = try container.decodeIfPresent(String.self, forKey: .nodeId)
         name = try container.decodeIfPresent(String.self, forKey: .name)

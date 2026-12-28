@@ -5,7 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **requestId** | **String** |  | 
 **status** | **String** |  | 
-**retryAfterSeconds** | **Int** |  | 
+**retryAfterSeconds** | **Int64** |  | 
 **nextAction** | [**AsyncAcceptedNextAction**](AsyncAcceptedNextAction.md) |  | 
 **detail** | **String** |  | [optional] 
 **callback** | **AnyCodable** | Only on a poll of a call submitted with a callback: the delivery state so far (&#x60;status&#x60;, &#x60;attempts&#x60;, &#x60;last_error&#x60;). | [optional] 

@@ -4,7 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
-**rating** | **Int** |  | 
+**rating** | **Int64** |  | 
 **text** | **String** |  | 
 **publishedAt** | **String** |  | [optional] 
 **consumerName** | **String** |  | 

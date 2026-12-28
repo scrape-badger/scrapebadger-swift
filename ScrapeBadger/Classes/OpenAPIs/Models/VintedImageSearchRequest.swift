@@ -15,8 +15,8 @@ public struct VintedImageSearchRequest: Codable, JSONEncodable, Hashable {
 
     static let imageUrlRule = StringRule(minLength: nil, maxLength: 4096, pattern: nil)
     static let imageBase64Rule = StringRule(minLength: nil, maxLength: 7100000, pattern: nil)
-    static let pageRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
-    static let perPageRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 96, exclusiveMaximum: false, multipleOf: nil)
+    static let pageRule = NumericRule<Int64>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
+    static let perPageRule = NumericRule<Int64>(minimum: 1, exclusiveMinimum: false, maximum: 96, exclusiveMaximum: false, multipleOf: nil)
     static let priceFromRule = NumericRule<Double>(minimum: 0.0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     static let priceToRule = NumericRule<Double>(minimum: 0.0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     static let brandIdsRule = StringRule(minLength: nil, maxLength: 1000, pattern: "/^[1-9][0-9]*(,[1-9][0-9]*)*$/")
@@ -25,26 +25,36 @@ public struct VintedImageSearchRequest: Codable, JSONEncodable, Hashable {
     static let sizeIdsRule = StringRule(minLength: nil, maxLength: 1000, pattern: "/^[1-9][0-9]*(,[1-9][0-9]*)*$/")
     static let materialIdsRule = StringRule(minLength: nil, maxLength: 1000, pattern: "/^[1-9][0-9]*(,[1-9][0-9]*)*$/")
     static let statusIdsRule = StringRule(minLength: nil, maxLength: 1000, pattern: "/^[1-9][0-9]*(,[1-9][0-9]*)*$/")
-    static let timeRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
+    static let timeRule = NumericRule<Int64>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     static let searchSessionIdRule = StringRule(minLength: nil, maxLength: 100, pattern: nil)
+    /** Public HTTP(S) image URL. Supply exactly one of image_url or image_base64. */
     public var imageUrl: String?
+    /** JPEG, PNG or WebP, at most 5 MiB decoded. Bare base64 or a data:image/...;base64 URL. */
     public var imageBase64: String?
     /** Vinted market code; uk aliases gb */
     public var market: String? = "fr"
-    public var page: Int? = 1
-    public var perPage: Int? = 20
+    public var page: Int64? = 1
+    public var perPage: Int64? = 20
     public var priceFrom: Double?
     public var priceTo: Double?
+    /** Comma-separated brand IDs */
     public var brandIds: String?
+    /** Comma-separated category IDs */
     public var catalogIds: String?
+    /** Comma-separated color IDs */
     public var colorIds: String?
+    /** Comma-separated size IDs */
     public var sizeIds: String?
+    /** Comma-separated material IDs */
     public var materialIds: String?
+    /** Comma-separated condition IDs */
     public var statusIds: String?
-    public var time: Int?
+    /** Pagination time from the preceding page */
+    public var time: Int64?
+    /** Reuse across pages of one search */
     public var searchSessionId: String?
 
-    public init(imageUrl: String? = nil, imageBase64: String? = nil, market: String? = "fr", page: Int? = 1, perPage: Int? = 20, priceFrom: Double? = nil, priceTo: Double? = nil, brandIds: String? = nil, catalogIds: String? = nil, colorIds: String? = nil, sizeIds: String? = nil, materialIds: String? = nil, statusIds: String? = nil, time: Int? = nil, searchSessionId: String? = nil) {
+    public init(imageUrl: String? = nil, imageBase64: String? = nil, market: String? = "fr", page: Int64? = 1, perPage: Int64? = 20, priceFrom: Double? = nil, priceTo: Double? = nil, brandIds: String? = nil, catalogIds: String? = nil, colorIds: String? = nil, sizeIds: String? = nil, materialIds: String? = nil, statusIds: String? = nil, time: Int64? = nil, searchSessionId: String? = nil) {
         self.imageUrl = imageUrl
         self.imageBase64 = imageBase64
         self.market = market
@@ -80,21 +90,6 @@ public struct VintedImageSearchRequest: Codable, JSONEncodable, Hashable {
         case searchSessionId = "search_session_id"
     }
 
-    public var additionalProperties: [String: AnyCodable] = [:]
-
-    public subscript(key: String) -> AnyCodable? {
-        get {
-            if let value = additionalProperties[key] {
-                return value
-            }
-            return nil
-        }
-
-        set {
-            additionalProperties[key] = newValue
-        }
-    }
-
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
@@ -114,48 +109,6 @@ public struct VintedImageSearchRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(statusIds, forKey: .statusIds)
         try container.encodeIfPresent(time, forKey: .time)
         try container.encodeIfPresent(searchSessionId, forKey: .searchSessionId)
-        var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
-        try additionalPropertiesContainer.encodeMap(additionalProperties)
-    }
-
-    // Decodable protocol methods
-
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-
-        imageUrl = try container.decodeIfPresent(String.self, forKey: .imageUrl)
-        imageBase64 = try container.decodeIfPresent(String.self, forKey: .imageBase64)
-        market = try container.decodeIfPresent(String.self, forKey: .market)
-        page = try container.decodeIfPresent(Int.self, forKey: .page)
-        perPage = try container.decodeIfPresent(Int.self, forKey: .perPage)
-        priceFrom = try container.decodeIfPresent(Double.self, forKey: .priceFrom)
-        priceTo = try container.decodeIfPresent(Double.self, forKey: .priceTo)
-        brandIds = try container.decodeIfPresent(String.self, forKey: .brandIds)
-        catalogIds = try container.decodeIfPresent(String.self, forKey: .catalogIds)
-        colorIds = try container.decodeIfPresent(String.self, forKey: .colorIds)
-        sizeIds = try container.decodeIfPresent(String.self, forKey: .sizeIds)
-        materialIds = try container.decodeIfPresent(String.self, forKey: .materialIds)
-        statusIds = try container.decodeIfPresent(String.self, forKey: .statusIds)
-        time = try container.decodeIfPresent(Int.self, forKey: .time)
-        searchSessionId = try container.decodeIfPresent(String.self, forKey: .searchSessionId)
-        var nonAdditionalPropertyKeys = Set<String>()
-        nonAdditionalPropertyKeys.insert("image_url")
-        nonAdditionalPropertyKeys.insert("image_base64")
-        nonAdditionalPropertyKeys.insert("market")
-        nonAdditionalPropertyKeys.insert("page")
-        nonAdditionalPropertyKeys.insert("per_page")
-        nonAdditionalPropertyKeys.insert("price_from")
-        nonAdditionalPropertyKeys.insert("price_to")
-        nonAdditionalPropertyKeys.insert("brand_ids")
-        nonAdditionalPropertyKeys.insert("catalog_ids")
-        nonAdditionalPropertyKeys.insert("color_ids")
-        nonAdditionalPropertyKeys.insert("size_ids")
-        nonAdditionalPropertyKeys.insert("material_ids")
-        nonAdditionalPropertyKeys.insert("status_ids")
-        nonAdditionalPropertyKeys.insert("time")
-        nonAdditionalPropertyKeys.insert("search_session_id")
-        let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
-        additionalProperties = try additionalPropertiesContainer.decodeMap(AnyCodable.self, excludedKeys: nonAdditionalPropertyKeys)
     }
 }
 

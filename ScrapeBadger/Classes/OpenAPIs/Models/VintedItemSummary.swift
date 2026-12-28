@@ -13,7 +13,7 @@ import AnyCodable
 /** An item as search, image search and wardrobe listings return it. */
 public struct VintedItemSummary: Codable, JSONEncodable, Hashable {
 
-    public var id: Int
+    public var id: Int64
     public var title: String
     public var price: VintedPrice
     public var brandTitle: String?
@@ -25,18 +25,20 @@ public struct VintedItemSummary: Codable, JSONEncodable, Hashable {
     public var path: String?
     public var isVisible: Bool? = true
     public var promoted: Bool? = false
-    public var favouriteCount: Int? = 0
-    public var viewCount: Int? = 0
+    public var favouriteCount: Int64? = 0
+    public var viewCount: Int64? = 0
     public var serviceFee: String?
     public var totalItemPrice: String?
     public var contentSource: String?
+    /** Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter. */
     public var sellerCountryCode: String?
+    /** Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item. */
     public var similarityScore: Double?
     public var user: VintedUserSummary?
     public var photo: VintedPhoto?
     public var photos: [VintedPhoto]?
 
-    public init(id: Int, title: String, price: VintedPrice, brandTitle: String? = nil, displayTitle: String? = nil, displaySubtitle: String? = nil, sizeTitle: String? = nil, status: String? = nil, url: String, path: String? = nil, isVisible: Bool? = true, promoted: Bool? = false, favouriteCount: Int? = 0, viewCount: Int? = 0, serviceFee: String? = nil, totalItemPrice: String? = nil, contentSource: String? = nil, sellerCountryCode: String? = nil, similarityScore: Double? = nil, user: VintedUserSummary? = nil, photo: VintedPhoto? = nil, photos: [VintedPhoto]? = nil) {
+    public init(id: Int64, title: String, price: VintedPrice, brandTitle: String? = nil, displayTitle: String? = nil, displaySubtitle: String? = nil, sizeTitle: String? = nil, status: String? = nil, url: String, path: String? = nil, isVisible: Bool? = true, promoted: Bool? = false, favouriteCount: Int64? = 0, viewCount: Int64? = 0, serviceFee: String? = nil, totalItemPrice: String? = nil, contentSource: String? = nil, sellerCountryCode: String? = nil, similarityScore: Double? = nil, user: VintedUserSummary? = nil, photo: VintedPhoto? = nil, photos: [VintedPhoto]? = nil) {
         self.id = id
         self.title = title
         self.price = price

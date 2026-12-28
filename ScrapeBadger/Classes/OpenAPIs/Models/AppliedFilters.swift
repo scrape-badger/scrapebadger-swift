@@ -13,7 +13,7 @@ import AnyCodable
 public struct AppliedFilters: Codable, JSONEncodable, Hashable {
 
     public var languages: String
-    public var stars: [Int]
+    public var stars: [Int64]
     public var date: String?
     public var sort: String
     public var verified: Bool
@@ -21,7 +21,7 @@ public struct AppliedFilters: Codable, JSONEncodable, Hashable {
     public var search: String?
     public var topics: [String]
 
-    public init(languages: String, stars: [Int], date: String? = nil, sort: String, verified: Bool, replies: Bool, search: String? = nil, topics: [String]) {
+    public init(languages: String, stars: [Int64], date: String? = nil, sort: String, verified: Bool, replies: Bool, search: String? = nil, topics: [String]) {
         self.languages = languages
         self.stars = stars
         self.date = date
@@ -80,7 +80,7 @@ public struct AppliedFilters: Codable, JSONEncodable, Hashable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
         languages = try container.decode(String.self, forKey: .languages)
-        stars = try container.decode([Int].self, forKey: .stars)
+        stars = try container.decode([Int64].self, forKey: .stars)
         date = try container.decodeIfPresent(String.self, forKey: .date)
         sort = try container.decode(String.self, forKey: .sort)
         verified = try container.decode(Bool.self, forKey: .verified)

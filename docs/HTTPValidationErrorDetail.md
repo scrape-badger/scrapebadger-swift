@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**loc** | [ValidationErrorLocInner] |  | 
+**loc** | **[AnyCodable]** |  | 
 **msg** | **String** |  | 
 **type** | **String** |  | 
 

@@ -53,7 +53,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroBrowseCategory(category: String, market: Market_allegroBrowseCategory? = nil, page: Int? = nil, sort: Sort_allegroBrowseCategory? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroPage?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroBrowseCategory(category: String, market: Market_allegroBrowseCategory? = nil, page: Int64? = nil, sort: Sort_allegroBrowseCategory? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroPage?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroBrowseCategoryWithRequestBuilder(category: category, market: market, page: page, sort: sort, minPrice: minPrice, maxPrice: maxPrice, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -86,7 +86,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroPage> 
      */
-    open class func allegroBrowseCategoryWithRequestBuilder(category: String, market: Market_allegroBrowseCategory? = nil, page: Int? = nil, sort: Sort_allegroBrowseCategory? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroPage> {
+    open class func allegroBrowseCategoryWithRequestBuilder(category: String, market: Market_allegroBrowseCategory? = nil, page: Int64? = nil, sort: Sort_allegroBrowseCategory? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroPage> {
         var localVariablePath = "/v1/allegro/categories/{category}"
         let categoryPreEscape = "\(APIHelper.mapValueToPathItem(category))"
         let categoryPostEscape = categoryPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -146,7 +146,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroGetOffer(offerId: String, market: Market_allegroGetOffer? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroDetail?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroGetOffer(offerId: String, market: Market_allegroGetOffer? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroDetail?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroGetOfferWithRequestBuilder(offerId: offerId, market: market, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -175,7 +175,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroDetail> 
      */
-    open class func allegroGetOfferWithRequestBuilder(offerId: String, market: Market_allegroGetOffer? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroDetail> {
+    open class func allegroGetOfferWithRequestBuilder(offerId: String, market: Market_allegroGetOffer? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroDetail> {
         var localVariablePath = "/v1/allegro/offers/{offer_id}"
         let offerIdPreEscape = "\(APIHelper.mapValueToPathItem(offerId))"
         let offerIdPostEscape = offerIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -246,7 +246,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroGetProductOffers(product: String, market: Market_allegroGetProductOffers? = nil, page: Int? = nil, sort: Sort_allegroGetProductOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroPage?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroGetProductOffers(product: String, market: Market_allegroGetProductOffers? = nil, page: Int64? = nil, sort: Sort_allegroGetProductOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroPage?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroGetProductOffersWithRequestBuilder(product: product, market: market, page: page, sort: sort, minPrice: minPrice, maxPrice: maxPrice, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -279,7 +279,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroPage> 
      */
-    open class func allegroGetProductOffersWithRequestBuilder(product: String, market: Market_allegroGetProductOffers? = nil, page: Int? = nil, sort: Sort_allegroGetProductOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroPage> {
+    open class func allegroGetProductOffersWithRequestBuilder(product: String, market: Market_allegroGetProductOffers? = nil, page: Int64? = nil, sort: Sort_allegroGetProductOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroPage> {
         var localVariablePath = "/v1/allegro/products/{product}/offers"
         let productPreEscape = "\(APIHelper.mapValueToPathItem(product))"
         let productPostEscape = productPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -339,7 +339,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroGetProductReviews(offerId: String, market: Market_allegroGetProductReviews? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroReviews?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroGetProductReviews(offerId: String, market: Market_allegroGetProductReviews? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroReviews?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroGetProductReviewsWithRequestBuilder(offerId: offerId, market: market, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -368,7 +368,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroReviews> 
      */
-    open class func allegroGetProductReviewsWithRequestBuilder(offerId: String, market: Market_allegroGetProductReviews? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroReviews> {
+    open class func allegroGetProductReviewsWithRequestBuilder(offerId: String, market: Market_allegroGetProductReviews? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroReviews> {
         var localVariablePath = "/v1/allegro/offers/{offer_id}/reviews"
         let offerIdPreEscape = "\(APIHelper.mapValueToPathItem(offerId))"
         let offerIdPostEscape = offerIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -424,7 +424,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroGetRepresentativeOffer(productId: String, market: Market_allegroGetRepresentativeOffer? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroRepresentativeOffer?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroGetRepresentativeOffer(productId: String, market: Market_allegroGetRepresentativeOffer? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroRepresentativeOffer?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroGetRepresentativeOfferWithRequestBuilder(productId: productId, market: market, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -453,7 +453,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroRepresentativeOffer> 
      */
-    open class func allegroGetRepresentativeOfferWithRequestBuilder(productId: String, market: Market_allegroGetRepresentativeOffer? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroRepresentativeOffer> {
+    open class func allegroGetRepresentativeOfferWithRequestBuilder(productId: String, market: Market_allegroGetRepresentativeOffer? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroRepresentativeOffer> {
         var localVariablePath = "/v1/allegro/products/{product_id}/representative-offer"
         let productIdPreEscape = "\(APIHelper.mapValueToPathItem(productId))"
         let productIdPostEscape = productIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -524,7 +524,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroGetSellerOffers(login: String, market: Market_allegroGetSellerOffers? = nil, page: Int? = nil, sort: Sort_allegroGetSellerOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroPage?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroGetSellerOffers(login: String, market: Market_allegroGetSellerOffers? = nil, page: Int64? = nil, sort: Sort_allegroGetSellerOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroPage?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroGetSellerOffersWithRequestBuilder(login: login, market: market, page: page, sort: sort, minPrice: minPrice, maxPrice: maxPrice, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -557,7 +557,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroPage> 
      */
-    open class func allegroGetSellerOffersWithRequestBuilder(login: String, market: Market_allegroGetSellerOffers? = nil, page: Int? = nil, sort: Sort_allegroGetSellerOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroPage> {
+    open class func allegroGetSellerOffersWithRequestBuilder(login: String, market: Market_allegroGetSellerOffers? = nil, page: Int64? = nil, sort: Sort_allegroGetSellerOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroPage> {
         var localVariablePath = "/v1/allegro/sellers/{login}/offers"
         let loginPreEscape = "\(APIHelper.mapValueToPathItem(login))"
         let loginPostEscape = loginPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -617,7 +617,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroGetSellerShop(login: String, market: Market_allegroGetSellerShop? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroShop?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroGetSellerShop(login: String, market: Market_allegroGetSellerShop? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroShop?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroGetSellerShopWithRequestBuilder(login: login, market: market, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -646,7 +646,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroShop> 
      */
-    open class func allegroGetSellerShopWithRequestBuilder(login: String, market: Market_allegroGetSellerShop? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroShop> {
+    open class func allegroGetSellerShopWithRequestBuilder(login: String, market: Market_allegroGetSellerShop? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroShop> {
         var localVariablePath = "/v1/allegro/sellers/{login}/shop"
         let loginPreEscape = "\(APIHelper.mapValueToPathItem(login))"
         let loginPostEscape = loginPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -702,7 +702,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroGetSellerSummary(login: String, market: Market_allegroGetSellerSummary? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroSellerSummary?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroGetSellerSummary(login: String, market: Market_allegroGetSellerSummary? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroSellerSummary?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroGetSellerSummaryWithRequestBuilder(login: login, market: market, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -731,7 +731,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroSellerSummary> 
      */
-    open class func allegroGetSellerSummaryWithRequestBuilder(login: String, market: Market_allegroGetSellerSummary? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroSellerSummary> {
+    open class func allegroGetSellerSummaryWithRequestBuilder(login: String, market: Market_allegroGetSellerSummary? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroSellerSummary> {
         var localVariablePath = "/v1/allegro/sellers/{login}/summary"
         let loginPreEscape = "\(APIHelper.mapValueToPathItem(login))"
         let loginPostEscape = loginPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -787,7 +787,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroGetSuggestions(query: String, market: Market_allegroGetSuggestions? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroSuggestions?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroGetSuggestions(query: String, market: Market_allegroGetSuggestions? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroSuggestions?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroGetSuggestionsWithRequestBuilder(query: query, market: market, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -816,7 +816,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroSuggestions> 
      */
-    open class func allegroGetSuggestionsWithRequestBuilder(query: String, market: Market_allegroGetSuggestions? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroSuggestions> {
+    open class func allegroGetSuggestionsWithRequestBuilder(query: String, market: Market_allegroGetSuggestions? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroSuggestions> {
         let localVariablePath = "/v1/allegro/suggestions"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -892,7 +892,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroListProductReviews(productId: String, market: Market_allegroListProductReviews? = nil, page: Int? = nil, rating: Int? = nil, sort: Sort_allegroListProductReviews? = nil, featureId: String? = nil, sentiment: Sentiment_allegroListProductReviews? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroOpinions?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroListProductReviews(productId: String, market: Market_allegroListProductReviews? = nil, page: Int64? = nil, rating: Int64? = nil, sort: Sort_allegroListProductReviews? = nil, featureId: String? = nil, sentiment: Sentiment_allegroListProductReviews? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroOpinions?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroListProductReviewsWithRequestBuilder(productId: productId, market: market, page: page, rating: rating, sort: sort, featureId: featureId, sentiment: sentiment, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -926,7 +926,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroOpinions> 
      */
-    open class func allegroListProductReviewsWithRequestBuilder(productId: String, market: Market_allegroListProductReviews? = nil, page: Int? = nil, rating: Int? = nil, sort: Sort_allegroListProductReviews? = nil, featureId: String? = nil, sentiment: Sentiment_allegroListProductReviews? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroOpinions> {
+    open class func allegroListProductReviewsWithRequestBuilder(productId: String, market: Market_allegroListProductReviews? = nil, page: Int64? = nil, rating: Int64? = nil, sort: Sort_allegroListProductReviews? = nil, featureId: String? = nil, sentiment: Sentiment_allegroListProductReviews? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroOpinions> {
         var localVariablePath = "/v1/allegro/products/{product_id}/reviews"
         let productIdPreEscape = "\(APIHelper.mapValueToPathItem(productId))"
         let productIdPostEscape = productIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -997,7 +997,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroListSellerRatings(sellerId: String, market: Market_allegroListSellerRatings? = nil, page: Int? = nil, recommend: Recommend_allegroListSellerRatings? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroRatings?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroListSellerRatings(sellerId: String, market: Market_allegroListSellerRatings? = nil, page: Int64? = nil, recommend: Recommend_allegroListSellerRatings? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroRatings?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroListSellerRatingsWithRequestBuilder(sellerId: sellerId, market: market, page: page, recommend: recommend, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -1028,7 +1028,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroRatings> 
      */
-    open class func allegroListSellerRatingsWithRequestBuilder(sellerId: String, market: Market_allegroListSellerRatings? = nil, page: Int? = nil, recommend: Recommend_allegroListSellerRatings? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroRatings> {
+    open class func allegroListSellerRatingsWithRequestBuilder(sellerId: String, market: Market_allegroListSellerRatings? = nil, page: Int64? = nil, recommend: Recommend_allegroListSellerRatings? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroRatings> {
         var localVariablePath = "/v1/allegro/sellers/{seller_id}/ratings"
         let sellerIdPreEscape = "\(APIHelper.mapValueToPathItem(sellerId))"
         let sellerIdPostEscape = sellerIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1101,7 +1101,7 @@ open class AllegroAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func allegroSearchOffers(query: String, market: Market_allegroSearchOffers? = nil, page: Int? = nil, sort: Sort_allegroSearchOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroPage?, _ error: Error?) -> Void)) -> RequestTask {
+    open class func allegroSearchOffers(query: String, market: Market_allegroSearchOffers? = nil, page: Int64? = nil, sort: Sort_allegroSearchOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AllegroPage?, _ error: Error?) -> Void)) -> RequestTask {
         return allegroSearchOffersWithRequestBuilder(query: query, market: market, page: page, sort: sort, minPrice: minPrice, maxPrice: maxPrice, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
@@ -1134,7 +1134,7 @@ open class AllegroAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AllegroPage> 
      */
-    open class func allegroSearchOffersWithRequestBuilder(query: String, market: Market_allegroSearchOffers? = nil, page: Int? = nil, sort: Sort_allegroSearchOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroPage> {
+    open class func allegroSearchOffersWithRequestBuilder(query: String, market: Market_allegroSearchOffers? = nil, page: Int64? = nil, sort: Sort_allegroSearchOffers? = nil, minPrice: String? = nil, maxPrice: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AllegroPage> {
         let localVariablePath = "/v1/allegro/search"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

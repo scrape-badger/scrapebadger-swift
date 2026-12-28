@@ -14,13 +14,13 @@ public struct PortalApiRoutersV1TrustpilotSearchResponse: Codable, JSONEncodable
 
     public var query: String
     public var country: String
-    public var page: Int
-    public var totalPages: Int
-    public var totalResults: Int
+    public var page: Int64
+    public var totalPages: Int64
+    public var totalResults: Int64
     public var hasMore: Bool
     public var businesses: [SearchBusiness]
 
-    public init(query: String, country: String, page: Int, totalPages: Int, totalResults: Int, hasMore: Bool, businesses: [SearchBusiness]) {
+    public init(query: String, country: String, page: Int64, totalPages: Int64, totalResults: Int64, hasMore: Bool, businesses: [SearchBusiness]) {
         self.query = query
         self.country = country
         self.page = page
@@ -77,9 +77,9 @@ public struct PortalApiRoutersV1TrustpilotSearchResponse: Codable, JSONEncodable
 
         query = try container.decode(String.self, forKey: .query)
         country = try container.decode(String.self, forKey: .country)
-        page = try container.decode(Int.self, forKey: .page)
-        totalPages = try container.decode(Int.self, forKey: .totalPages)
-        totalResults = try container.decode(Int.self, forKey: .totalResults)
+        page = try container.decode(Int64.self, forKey: .page)
+        totalPages = try container.decode(Int64.self, forKey: .totalPages)
+        totalResults = try container.decode(Int64.self, forKey: .totalResults)
         hasMore = try container.decode(Bool.self, forKey: .hasMore)
         businesses = try container.decode([SearchBusiness].self, forKey: .businesses)
         var nonAdditionalPropertyKeys = Set<String>()

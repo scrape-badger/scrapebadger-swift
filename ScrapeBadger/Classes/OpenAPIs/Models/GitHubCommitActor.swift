@@ -17,10 +17,10 @@ public struct GitHubCommitActor: Codable, JSONEncodable, Hashable {
     public var profileName: String?
     public var link: String?
     public var avatarUrl: String?
-    public var id: Int?
+    public var id: Int64?
     public var isGithub: Bool?
 
-    public init(login: String? = nil, name: String? = nil, profileName: String? = nil, link: String? = nil, avatarUrl: String? = nil, id: Int? = nil, isGithub: Bool? = nil) {
+    public init(login: String? = nil, name: String? = nil, profileName: String? = nil, link: String? = nil, avatarUrl: String? = nil, id: Int64? = nil, isGithub: Bool? = nil) {
         self.login = login
         self.name = name
         self.profileName = profileName
@@ -80,7 +80,7 @@ public struct GitHubCommitActor: Codable, JSONEncodable, Hashable {
         profileName = try container.decodeIfPresent(String.self, forKey: .profileName)
         link = try container.decodeIfPresent(String.self, forKey: .link)
         avatarUrl = try container.decodeIfPresent(String.self, forKey: .avatarUrl)
-        id = try container.decodeIfPresent(Int.self, forKey: .id)
+        id = try container.decodeIfPresent(Int64.self, forKey: .id)
         isGithub = try container.decodeIfPresent(Bool.self, forKey: .isGithub)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("login")

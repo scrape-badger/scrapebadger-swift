@@ -15,9 +15,9 @@ public struct GitHubAchievement: Codable, JSONEncodable, Hashable {
     public var name: String
     public var image: String?
     public var link: String?
-    public var count: Int?
+    public var count: Int64?
 
-    public init(name: String, image: String? = nil, link: String? = nil, count: Int? = nil) {
+    public init(name: String, image: String? = nil, link: String? = nil, count: Int64? = nil) {
         self.name = name
         self.image = image
         self.link = link
@@ -66,7 +66,7 @@ public struct GitHubAchievement: Codable, JSONEncodable, Hashable {
         name = try container.decode(String.self, forKey: .name)
         image = try container.decodeIfPresent(String.self, forKey: .image)
         link = try container.decodeIfPresent(String.self, forKey: .link)
-        count = try container.decodeIfPresent(Int.self, forKey: .count)
+        count = try container.decodeIfPresent(Int64.self, forKey: .count)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("name")
         nonAdditionalPropertyKeys.insert("image")

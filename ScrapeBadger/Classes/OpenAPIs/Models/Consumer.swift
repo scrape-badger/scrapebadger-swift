@@ -15,12 +15,12 @@ public struct Consumer: Codable, JSONEncodable, Hashable {
     public var id: String
     public var name: String
     public var countryCode: String?
-    public var reviewCount: Int?
+    public var reviewCount: Int64?
     public var imageUrl: String?
     public var isVerified: Bool
     public var profileUrl: String
 
-    public init(id: String, name: String, countryCode: String? = nil, reviewCount: Int? = nil, imageUrl: String? = nil, isVerified: Bool, profileUrl: String) {
+    public init(id: String, name: String, countryCode: String? = nil, reviewCount: Int64? = nil, imageUrl: String? = nil, isVerified: Bool, profileUrl: String) {
         self.id = id
         self.name = name
         self.countryCode = countryCode
@@ -78,7 +78,7 @@ public struct Consumer: Codable, JSONEncodable, Hashable {
         id = try container.decode(String.self, forKey: .id)
         name = try container.decode(String.self, forKey: .name)
         countryCode = try container.decodeIfPresent(String.self, forKey: .countryCode)
-        reviewCount = try container.decodeIfPresent(Int.self, forKey: .reviewCount)
+        reviewCount = try container.decodeIfPresent(Int64.self, forKey: .reviewCount)
         imageUrl = try container.decodeIfPresent(String.self, forKey: .imageUrl)
         isVerified = try container.decode(Bool.self, forKey: .isVerified)
         profileUrl = try container.decode(String.self, forKey: .profileUrl)

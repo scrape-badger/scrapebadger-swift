@@ -14,10 +14,10 @@ public struct GitHubAccountPreview: Codable, JSONEncodable, Hashable {
 
     public var login: String
     public var link: String?
-    public var id: Int?
+    public var id: Int64?
     public var avatarUrl: String?
 
-    public init(login: String, link: String? = nil, id: Int? = nil, avatarUrl: String? = nil) {
+    public init(login: String, link: String? = nil, id: Int64? = nil, avatarUrl: String? = nil) {
         self.login = login
         self.link = link
         self.id = id
@@ -65,7 +65,7 @@ public struct GitHubAccountPreview: Codable, JSONEncodable, Hashable {
 
         login = try container.decode(String.self, forKey: .login)
         link = try container.decodeIfPresent(String.self, forKey: .link)
-        id = try container.decodeIfPresent(Int.self, forKey: .id)
+        id = try container.decodeIfPresent(Int64.self, forKey: .id)
         avatarUrl = try container.decodeIfPresent(String.self, forKey: .avatarUrl)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("login")

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **logoUrl** | **String** |  | [optional] 
 **trustScore** | **Double** |  | [optional] 
 **stars** | **Double** |  | [optional] 
-**reviewCount** | **Int** |  | 
+**reviewCount** | **Int64** |  | 
 **countryCode** | **String** |  | [optional] 
 **isVerified** | **Bool** |  | 
 **categories** | [Category] |  | 

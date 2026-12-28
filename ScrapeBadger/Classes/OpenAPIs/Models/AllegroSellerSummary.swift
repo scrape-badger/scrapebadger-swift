@@ -17,21 +17,21 @@ public struct AllegroSellerSummary: Codable, JSONEncodable, Hashable {
     public var login: String
     public var company: Bool?
     public var superSeller: Bool?
-    public var recommended: Int
-    public var notRecommended: Int
-    public var uniqueRecommended: Int
-    public var uniqueNotRecommended: Int
+    public var recommended: Int64
+    public var notRecommended: Int64
+    public var uniqueRecommended: Int64
+    public var uniqueNotRecommended: Int64
     public var recommendedPercent: Double?
-    public var received: Int
-    public var removed: Int
-    public var removedByAdmin: Int?
-    public var removedByBuyer: Int?
-    public var removedAfterCompensation: Int?
-    public var excluded: Int
+    public var received: Int64
+    public var removed: Int64
+    public var removedByAdmin: Int64?
+    public var removedByBuyer: Int64?
+    public var removedAfterCompensation: Int64?
+    public var excluded: Int64
     public var createdAt: String?
     public var createdUtc: Double?
 
-    public init(market: String, sellerId: String, login: String, company: Bool?, superSeller: Bool?, recommended: Int, notRecommended: Int, uniqueRecommended: Int, uniqueNotRecommended: Int, recommendedPercent: Double?, received: Int, removed: Int, removedByAdmin: Int?, removedByBuyer: Int?, removedAfterCompensation: Int?, excluded: Int, createdAt: String?, createdUtc: Double?) {
+    public init(market: String, sellerId: String, login: String, company: Bool?, superSeller: Bool?, recommended: Int64, notRecommended: Int64, uniqueRecommended: Int64, uniqueNotRecommended: Int64, recommendedPercent: Double?, received: Int64, removed: Int64, removedByAdmin: Int64?, removedByBuyer: Int64?, removedAfterCompensation: Int64?, excluded: Int64, createdAt: String?, createdUtc: Double?) {
         self.market = market
         self.sellerId = sellerId
         self.login = login

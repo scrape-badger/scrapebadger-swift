@@ -5,9 +5,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **category** | [**CategoryInfo**](CategoryInfo.md) |  | 
 **country** | **String** |  | 
-**page** | **Int** |  | 
-**totalPages** | **Int** |  | 
-**totalResults** | **Int** |  | 
+**page** | **Int64** |  | 
+**totalPages** | **Int64** |  | 
+**totalResults** | **Int64** |  | 
 **hasMore** | **Bool** |  | 
 **businesses** | [CategoryBusiness] |  | 
 

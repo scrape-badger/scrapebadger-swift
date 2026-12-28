@@ -18,9 +18,9 @@ public struct GitHubLatestCommit: Codable, JSONEncodable, Hashable {
     public var messageHtml: String?
     public var body: String?
     public var bodyHtml: String?
-    public var committedAt: String?
+    public var committedAt: Date?
     public var committedUtc: Double?
-    public var pushedAt: String?
+    public var pushedAt: Date?
     public var pushedUtc: Double?
     public var authors: [GitHubCommitActor]?
     public var committer: GitHubCommitActor?
@@ -28,7 +28,7 @@ public struct GitHubLatestCommit: Codable, JSONEncodable, Hashable {
     public var checks: GitHubCommitChecks?
     public var isSpoofed: Bool?
 
-    public init(sha: String, link: String, message: String, messageHtml: String? = nil, body: String? = nil, bodyHtml: String? = nil, committedAt: String? = nil, committedUtc: Double? = nil, pushedAt: String? = nil, pushedUtc: Double? = nil, authors: [GitHubCommitActor]? = nil, committer: GitHubCommitActor? = nil, pusher: GitHubCommitActor? = nil, checks: GitHubCommitChecks? = nil, isSpoofed: Bool? = nil) {
+    public init(sha: String, link: String, message: String, messageHtml: String? = nil, body: String? = nil, bodyHtml: String? = nil, committedAt: Date? = nil, committedUtc: Double? = nil, pushedAt: Date? = nil, pushedUtc: Double? = nil, authors: [GitHubCommitActor]? = nil, committer: GitHubCommitActor? = nil, pusher: GitHubCommitActor? = nil, checks: GitHubCommitChecks? = nil, isSpoofed: Bool? = nil) {
         self.sha = sha
         self.link = link
         self.message = message
@@ -113,9 +113,9 @@ public struct GitHubLatestCommit: Codable, JSONEncodable, Hashable {
         messageHtml = try container.decodeIfPresent(String.self, forKey: .messageHtml)
         body = try container.decodeIfPresent(String.self, forKey: .body)
         bodyHtml = try container.decodeIfPresent(String.self, forKey: .bodyHtml)
-        committedAt = try container.decodeIfPresent(String.self, forKey: .committedAt)
+        committedAt = try container.decodeIfPresent(Date.self, forKey: .committedAt)
         committedUtc = try container.decodeIfPresent(Double.self, forKey: .committedUtc)
-        pushedAt = try container.decodeIfPresent(String.self, forKey: .pushedAt)
+        pushedAt = try container.decodeIfPresent(Date.self, forKey: .pushedAt)
         pushedUtc = try container.decodeIfPresent(Double.self, forKey: .pushedUtc)
         authors = try container.decodeIfPresent([GitHubCommitActor].self, forKey: .authors)
         committer = try container.decodeIfPresent(GitHubCommitActor.self, forKey: .committer)

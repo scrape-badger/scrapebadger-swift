@@ -13,11 +13,11 @@ import AnyCodable
 /** Present only for an unclaimed agent trial key (services/agent_trial.py). */
 public struct AgentTrialInfo: Codable, JSONEncodable, Hashable {
 
-    public var creditsRemaining: Int
+    public var creditsRemaining: Int64
     public var expiresAt: Date?
     public var claimUrl: String
 
-    public init(creditsRemaining: Int, expiresAt: Date? = nil, claimUrl: String) {
+    public init(creditsRemaining: Int64, expiresAt: Date? = nil, claimUrl: String) {
         self.creditsRemaining = creditsRemaining
         self.expiresAt = expiresAt
         self.claimUrl = claimUrl

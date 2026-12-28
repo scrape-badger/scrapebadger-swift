@@ -12,19 +12,19 @@ import AnyCodable
 
 public struct GitHubRepository: Codable, JSONEncodable, Hashable {
 
-    public var position: Int
+    public var position: Int64
     public var name: String
     public var fullName: String
     public var owner: GitHubAccountPreview
     public var link: String
-    public var id: Int?
+    public var id: Int64?
     public var description: String?
     public var language: String?
     public var languageColor: String?
-    public var stars: Int?
-    public var forks: Int?
-    public var issues: Int?
-    public var pullRequests: Int?
+    public var stars: Int64?
+    public var forks: Int64?
+    public var issues: Int64?
+    public var pullRequests: Int64?
     public var starsApproximate: Bool?
     public var forksApproximate: Bool?
     public var issuesApproximate: Bool?
@@ -33,11 +33,11 @@ public struct GitHubRepository: Codable, JSONEncodable, Hashable {
     public var isFork: Bool?
     public var license: String?
     public var topics: [String]?
-    public var participation: [Int]?
-    public var updatedAt: String?
+    public var participation: [Int64]?
+    public var updatedAt: Date?
     public var updatedUtc: Double?
 
-    public init(position: Int, name: String, fullName: String, owner: GitHubAccountPreview, link: String, id: Int? = nil, description: String? = nil, language: String? = nil, languageColor: String? = nil, stars: Int? = nil, forks: Int? = nil, issues: Int? = nil, pullRequests: Int? = nil, starsApproximate: Bool? = nil, forksApproximate: Bool? = nil, issuesApproximate: Bool? = nil, pullRequestsApproximate: Bool? = nil, visibility: String? = nil, isFork: Bool? = nil, license: String? = nil, topics: [String]? = nil, participation: [Int]? = nil, updatedAt: String? = nil, updatedUtc: Double? = nil) {
+    public init(position: Int64, name: String, fullName: String, owner: GitHubAccountPreview, link: String, id: Int64? = nil, description: String? = nil, language: String? = nil, languageColor: String? = nil, stars: Int64? = nil, forks: Int64? = nil, issues: Int64? = nil, pullRequests: Int64? = nil, starsApproximate: Bool? = nil, forksApproximate: Bool? = nil, issuesApproximate: Bool? = nil, pullRequestsApproximate: Bool? = nil, visibility: String? = nil, isFork: Bool? = nil, license: String? = nil, topics: [String]? = nil, participation: [Int64]? = nil, updatedAt: Date? = nil, updatedUtc: Double? = nil) {
         self.position = position
         self.name = name
         self.fullName = fullName
@@ -143,19 +143,19 @@ public struct GitHubRepository: Codable, JSONEncodable, Hashable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        position = try container.decode(Int.self, forKey: .position)
+        position = try container.decode(Int64.self, forKey: .position)
         name = try container.decode(String.self, forKey: .name)
         fullName = try container.decode(String.self, forKey: .fullName)
         owner = try container.decode(GitHubAccountPreview.self, forKey: .owner)
         link = try container.decode(String.self, forKey: .link)
-        id = try container.decodeIfPresent(Int.self, forKey: .id)
+        id = try container.decodeIfPresent(Int64.self, forKey: .id)
         description = try container.decodeIfPresent(String.self, forKey: .description)
         language = try container.decodeIfPresent(String.self, forKey: .language)
         languageColor = try container.decodeIfPresent(String.self, forKey: .languageColor)
-        stars = try container.decodeIfPresent(Int.self, forKey: .stars)
-        forks = try container.decodeIfPresent(Int.self, forKey: .forks)
-        issues = try container.decodeIfPresent(Int.self, forKey: .issues)
-        pullRequests = try container.decodeIfPresent(Int.self, forKey: .pullRequests)
+        stars = try container.decodeIfPresent(Int64.self, forKey: .stars)
+        forks = try container.decodeIfPresent(Int64.self, forKey: .forks)
+        issues = try container.decodeIfPresent(Int64.self, forKey: .issues)
+        pullRequests = try container.decodeIfPresent(Int64.self, forKey: .pullRequests)
         starsApproximate = try container.decodeIfPresent(Bool.self, forKey: .starsApproximate)
         forksApproximate = try container.decodeIfPresent(Bool.self, forKey: .forksApproximate)
         issuesApproximate = try container.decodeIfPresent(Bool.self, forKey: .issuesApproximate)
@@ -164,8 +164,8 @@ public struct GitHubRepository: Codable, JSONEncodable, Hashable {
         isFork = try container.decodeIfPresent(Bool.self, forKey: .isFork)
         license = try container.decodeIfPresent(String.self, forKey: .license)
         topics = try container.decodeIfPresent([String].self, forKey: .topics)
-        participation = try container.decodeIfPresent([Int].self, forKey: .participation)
-        updatedAt = try container.decodeIfPresent(String.self, forKey: .updatedAt)
+        participation = try container.decodeIfPresent([Int64].self, forKey: .participation)
+        updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
         updatedUtc = try container.decodeIfPresent(Double.self, forKey: .updatedUtc)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("position")

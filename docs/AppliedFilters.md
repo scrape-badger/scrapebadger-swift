@@ -4,7 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **languages** | **String** |  | 
-**stars** | **[Int]** |  | 
+**stars** | **[Int64]** |  | 
 **date** | **String** |  | [optional] 
 **sort** | **String** |  | 
 **verified** | **Bool** |  | 

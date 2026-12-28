@@ -12,25 +12,28 @@ import AnyCodable
 
 public struct Review: Codable, JSONEncodable, Hashable {
 
-    static let ratingRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 5, exclusiveMaximum: false, multipleOf: nil)
+    static let ratingRule = NumericRule<Int64>(minimum: 1, exclusiveMinimum: false, maximum: 5, exclusiveMaximum: false, multipleOf: nil)
     public var id: String
     public var url: String
     public var title: String?
     public var text: String
-    public var rating: Int
+    public var rating: Int64
     public var language: String?
     public var publishedAt: String?
+    /** Date of the experience. */
     public var experiencedAt: String?
     public var updatedAt: String?
-    public var likes: Int
+    public var likes: Int64
+    /** How the review was collected, e.g. Organic, Invitation. */
     public var source: String?
     public var isVerified: Bool
     public var verificationLevel: String?
     public var verificationSource: String?
     public var consumer: Consumer
+    /** The business's public reply. */
     public var reply: Reply?
 
-    public init(id: String, url: String, title: String? = nil, text: String, rating: Int, language: String? = nil, publishedAt: String? = nil, experiencedAt: String? = nil, updatedAt: String? = nil, likes: Int, source: String? = nil, isVerified: Bool, verificationLevel: String? = nil, verificationSource: String? = nil, consumer: Consumer, reply: Reply? = nil) {
+    public init(id: String, url: String, title: String? = nil, text: String, rating: Int64, language: String? = nil, publishedAt: String? = nil, experiencedAt: String? = nil, updatedAt: String? = nil, likes: Int64, source: String? = nil, isVerified: Bool, verificationLevel: String? = nil, verificationSource: String? = nil, consumer: Consumer, reply: Reply? = nil) {
         self.id = id
         self.url = url
         self.title = title
@@ -116,12 +119,12 @@ public struct Review: Codable, JSONEncodable, Hashable {
         url = try container.decode(String.self, forKey: .url)
         title = try container.decodeIfPresent(String.self, forKey: .title)
         text = try container.decode(String.self, forKey: .text)
-        rating = try container.decode(Int.self, forKey: .rating)
+        rating = try container.decode(Int64.self, forKey: .rating)
         language = try container.decodeIfPresent(String.self, forKey: .language)
         publishedAt = try container.decodeIfPresent(String.self, forKey: .publishedAt)
         experiencedAt = try container.decodeIfPresent(String.self, forKey: .experiencedAt)
         updatedAt = try container.decodeIfPresent(String.self, forKey: .updatedAt)
-        likes = try container.decode(Int.self, forKey: .likes)
+        likes = try container.decode(Int64.self, forKey: .likes)
         source = try container.decodeIfPresent(String.self, forKey: .source)
         isVerified = try container.decode(Bool.self, forKey: .isVerified)
         verificationLevel = try container.decodeIfPresent(String.self, forKey: .verificationLevel)

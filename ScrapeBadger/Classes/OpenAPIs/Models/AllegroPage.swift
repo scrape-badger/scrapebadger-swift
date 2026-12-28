@@ -16,19 +16,19 @@ public struct AllegroPage: Codable, JSONEncodable, Hashable {
     public var suggestedCategoryPath: [AllegroCategoryNode]?
     public var searchPhrase: String
     public var order: String
-    public var availableCount: Int?
-    public var productsCount: Int?
-    public var appliedFiltersCount: Int?
+    public var availableCount: Int64?
+    public var productsCount: Int64?
+    public var appliedFiltersCount: Int64?
     public var productsListing: Bool?
     public var resultSetTooLarge: Bool?
     public var market: String
-    public var page: Int
-    public var totalResults: Int
-    public var totalPages: Int
-    public var nextPage: Int?
+    public var page: Int64
+    public var totalResults: Int64
+    public var totalPages: Int64
+    public var nextPage: Int64?
     public var items: [AllegroItem]
 
-    public init(suggestedCategoryPath: [AllegroCategoryNode]? = nil, searchPhrase: String, order: String, availableCount: Int?, productsCount: Int?, appliedFiltersCount: Int?, productsListing: Bool?, resultSetTooLarge: Bool?, market: String, page: Int, totalResults: Int, totalPages: Int, nextPage: Int?, items: [AllegroItem]) {
+    public init(suggestedCategoryPath: [AllegroCategoryNode]? = nil, searchPhrase: String, order: String, availableCount: Int64?, productsCount: Int64?, appliedFiltersCount: Int64?, productsListing: Bool?, resultSetTooLarge: Bool?, market: String, page: Int64, totalResults: Int64, totalPages: Int64, nextPage: Int64?, items: [AllegroItem]) {
         self.suggestedCategoryPath = suggestedCategoryPath
         self.searchPhrase = searchPhrase
         self.order = order

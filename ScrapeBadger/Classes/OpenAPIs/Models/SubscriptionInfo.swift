@@ -21,12 +21,12 @@ public struct SubscriptionInfo: Codable, JSONEncodable, Hashable {
     public var currentPeriodEnd: Date?
     public var cancelAtPeriodEnd: Bool? = false
     public var cancelEffectiveAt: Date?
-    public var monthlyCredits: Int? = 0
+    public var monthlyCredits: Int64? = 0
     public var pendingPlanCode: String?
     public var pendingPlanTitle: String?
     public var pendingChangeEffectiveAt: Date?
 
-    public init(planCode: String, planTitle: String, billingCadence: String, status: String, currentPeriodStart: Date? = nil, currentPeriodEnd: Date? = nil, cancelAtPeriodEnd: Bool? = false, cancelEffectiveAt: Date? = nil, monthlyCredits: Int? = 0, pendingPlanCode: String? = nil, pendingPlanTitle: String? = nil, pendingChangeEffectiveAt: Date? = nil) {
+    public init(planCode: String, planTitle: String, billingCadence: String, status: String, currentPeriodStart: Date? = nil, currentPeriodEnd: Date? = nil, cancelAtPeriodEnd: Bool? = false, cancelEffectiveAt: Date? = nil, monthlyCredits: Int64? = 0, pendingPlanCode: String? = nil, pendingPlanTitle: String? = nil, pendingChangeEffectiveAt: Date? = nil) {
         self.planCode = planCode
         self.planTitle = planTitle
         self.billingCadence = billingCadence
