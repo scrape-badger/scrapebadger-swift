@@ -3947,6 +3947,7 @@ open class GoogleAPI {
      - parameter start: (query) Number of results to skip. (optional)
      - parameter freeShipping: (query) Only products with free shipping. (optional, default to false)
      - parameter onSale: (query) Only products on sale. (optional, default to false)
+     - parameter includeAds: (query) When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)
      - parameter safe: (query) SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to "off")
      - parameter nfpr: (query) &#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)
      - parameter tbs: (query) Google&#39;s own advanced filter string. (optional)
@@ -3962,8 +3963,8 @@ open class GoogleAPI {
      - parameter completion: completion handler to receive the data and the error objects
      */
     @discardableResult
-    open class func googleSearchProducts(q: String, gl: String? = nil, minPrice: Int64? = nil, maxPrice: Int64? = nil, sortBy: String? = nil, hl: String? = nil, domain: String? = nil, lr: String? = nil, page: Int64? = nil, start: Int64? = nil, freeShipping: Bool? = nil, onSale: Bool? = nil, safe: String? = nil, nfpr: Int64? = nil, tbs: String? = nil, shoprs: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
-        return googleSearchProductsWithRequestBuilder(q: q, gl: gl, minPrice: minPrice, maxPrice: maxPrice, sortBy: sortBy, hl: hl, domain: domain, lr: lr, page: page, start: start, freeShipping: freeShipping, onSale: onSale, safe: safe, nfpr: nfpr, tbs: tbs, shoprs: shoprs, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
+    open class func googleSearchProducts(q: String, gl: String? = nil, minPrice: Int64? = nil, maxPrice: Int64? = nil, sortBy: String? = nil, hl: String? = nil, domain: String? = nil, lr: String? = nil, page: Int64? = nil, start: Int64? = nil, freeShipping: Bool? = nil, onSale: Bool? = nil, includeAds: Bool? = nil, safe: String? = nil, nfpr: Int64? = nil, tbs: String? = nil, shoprs: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, apiResponseQueue: DispatchQueue = ScrapeBadgerAPI.apiResponseQueue, completion: @escaping ((_ data: AnyCodable?, _ error: Error?) -> Void)) -> RequestTask {
+        return googleSearchProductsWithRequestBuilder(q: q, gl: gl, minPrice: minPrice, maxPrice: maxPrice, sortBy: sortBy, hl: hl, domain: domain, lr: lr, page: page, start: start, freeShipping: freeShipping, onSale: onSale, includeAds: includeAds, safe: safe, nfpr: nfpr, tbs: tbs, shoprs: shoprs, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(response.body, nil)
@@ -3991,6 +3992,7 @@ open class GoogleAPI {
      - parameter start: (query) Number of results to skip. (optional)
      - parameter freeShipping: (query) Only products with free shipping. (optional, default to false)
      - parameter onSale: (query) Only products on sale. (optional, default to false)
+     - parameter includeAds: (query) When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)
      - parameter safe: (query) SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to "off")
      - parameter nfpr: (query) &#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)
      - parameter tbs: (query) Google&#39;s own advanced filter string. (optional)
@@ -4004,7 +4006,7 @@ open class GoogleAPI {
      - parameter idempotencyKey2: (query) Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func googleSearchProductsWithRequestBuilder(q: String, gl: String? = nil, minPrice: Int64? = nil, maxPrice: Int64? = nil, sortBy: String? = nil, hl: String? = nil, domain: String? = nil, lr: String? = nil, page: Int64? = nil, start: Int64? = nil, freeShipping: Bool? = nil, onSale: Bool? = nil, safe: String? = nil, nfpr: Int64? = nil, tbs: String? = nil, shoprs: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
+    open class func googleSearchProductsWithRequestBuilder(q: String, gl: String? = nil, minPrice: Int64? = nil, maxPrice: Int64? = nil, sortBy: String? = nil, hl: String? = nil, domain: String? = nil, lr: String? = nil, page: Int64? = nil, start: Int64? = nil, freeShipping: Bool? = nil, onSale: Bool? = nil, includeAds: Bool? = nil, safe: String? = nil, nfpr: Int64? = nil, tbs: String? = nil, shoprs: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil) -> RequestBuilder<AnyCodable> {
         let localVariablePath = "/v1/google/shopping/search"
         let localVariableURLString = ScrapeBadgerAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -4023,6 +4025,7 @@ open class GoogleAPI {
             "start": (wrappedValue: start?.encodeToJSON(), isExplode: true),
             "free_shipping": (wrappedValue: freeShipping?.encodeToJSON(), isExplode: true),
             "on_sale": (wrappedValue: onSale?.encodeToJSON(), isExplode: true),
+            "include_ads": (wrappedValue: includeAds?.encodeToJSON(), isExplode: true),
             "safe": (wrappedValue: safe?.encodeToJSON(), isExplode: true),
             "nfpr": (wrappedValue: nfpr?.encodeToJSON(), isExplode: true),
             "tbs": (wrappedValue: tbs?.encodeToJSON(), isExplode: true),

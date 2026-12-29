@@ -3298,7 +3298,7 @@ Name | Type | Description  | Notes
 
 # **googleSearchProducts**
 ```swift
-    open class func googleSearchProducts(q: String, gl: String? = nil, minPrice: Int64? = nil, maxPrice: Int64? = nil, sortBy: String? = nil, hl: String? = nil, domain: String? = nil, lr: String? = nil, page: Int64? = nil, start: Int64? = nil, freeShipping: Bool? = nil, onSale: Bool? = nil, safe: String? = nil, nfpr: Int64? = nil, tbs: String? = nil, shoprs: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, completion: @escaping (_ data: AnyCodable?, _ error: Error?) -> Void)
+    open class func googleSearchProducts(q: String, gl: String? = nil, minPrice: Int64? = nil, maxPrice: Int64? = nil, sortBy: String? = nil, hl: String? = nil, domain: String? = nil, lr: String? = nil, page: Int64? = nil, start: Int64? = nil, freeShipping: Bool? = nil, onSale: Bool? = nil, includeAds: Bool? = nil, safe: String? = nil, nfpr: Int64? = nil, tbs: String? = nil, shoprs: String? = nil, prefer: String? = nil, xCallbackURL: String? = nil, idempotencyKey: String? = nil, async: Bool? = nil, asyncWait: Int64? = nil, callbackUrl: String? = nil, idempotencyKey2: String? = nil, completion: @escaping (_ data: AnyCodable?, _ error: Error?) -> Void)
 ```
 
 Search products
@@ -3320,6 +3320,7 @@ let page = 987 // Int64 | Page number, starting at 0. (optional)
 let start = 987 // Int64 | Number of results to skip. (optional)
 let freeShipping = true // Bool | Only products with free shipping. (optional) (default to false)
 let onSale = true // Bool | Only products on sale. (optional) (default to false)
+let includeAds = true // Bool | When the results page has no sponsored products, read them from Google's ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional) (default to false)
 let safe = "safe_example" // String | SafeSearch: `active` or `off`. (optional) (default to "off")
 let nfpr = 987 // Int64 | `1` turns off results for a corrected spelling. (optional) (default to 0)
 let tbs = "tbs_example" // String | Google's own advanced filter string. (optional)
@@ -3333,7 +3334,7 @@ let callbackUrl = "callbackUrl_example" // String | Query form of `X-Callback-UR
 let idempotencyKey2 = "idempotencyKey2_example" // String | Query form of `Idempotency-Key`. Not sent to the scraper. (optional)
 
 // Search products
-GoogleAPI.googleSearchProducts(q: q, gl: gl, minPrice: minPrice, maxPrice: maxPrice, sortBy: sortBy, hl: hl, domain: domain, lr: lr, page: page, start: start, freeShipping: freeShipping, onSale: onSale, safe: safe, nfpr: nfpr, tbs: tbs, shoprs: shoprs, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2) { (response, error) in
+GoogleAPI.googleSearchProducts(q: q, gl: gl, minPrice: minPrice, maxPrice: maxPrice, sortBy: sortBy, hl: hl, domain: domain, lr: lr, page: page, start: start, freeShipping: freeShipping, onSale: onSale, includeAds: includeAds, safe: safe, nfpr: nfpr, tbs: tbs, shoprs: shoprs, prefer: prefer, xCallbackURL: xCallbackURL, idempotencyKey: idempotencyKey, async: async, asyncWait: asyncWait, callbackUrl: callbackUrl, idempotencyKey2: idempotencyKey2) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -3361,6 +3362,7 @@ Name | Type | Description  | Notes
  **start** | **Int64** | Number of results to skip. | [optional] 
  **freeShipping** | **Bool** | Only products with free shipping. | [optional] [default to false]
  **onSale** | **Bool** | Only products on sale. | [optional] [default to false]
+ **includeAds** | **Bool** | When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. | [optional] [default to false]
  **safe** | **String** | SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. | [optional] [default to &quot;off&quot;]
  **nfpr** | **Int64** | &#x60;1&#x60; turns off results for a corrected spelling. | [optional] [default to 0]
  **tbs** | **String** | Google&#39;s own advanced filter string. | [optional] 
