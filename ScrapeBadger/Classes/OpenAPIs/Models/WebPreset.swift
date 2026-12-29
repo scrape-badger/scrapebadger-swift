@@ -32,16 +32,19 @@ public struct WebPreset: Codable, JSONEncodable, Hashable {
     public var locked: [Locked]
     /** The recommended settings, or null when there is no preset. */
     public var preset: WebPresetSettings?
+    /** What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known. */
+    public var rendering: WebPresetSettings?
     /** Share of recent requests with this preset that returned the page (0 to 1), or null when there were too few. */
     public var successRate: Double?
     /** How many recent requests success_rate is over; 0 when it is null. */
     public var requests: Int64
 
-    public init(host: String, mode: Mode, locked: [Locked], preset: WebPresetSettings?, successRate: Double?, requests: Int64) {
+    public init(host: String, mode: Mode, locked: [Locked], preset: WebPresetSettings?, rendering: WebPresetSettings? = nil, successRate: Double?, requests: Int64) {
         self.host = host
         self.mode = mode
         self.locked = locked
         self.preset = preset
+        self.rendering = rendering
         self.successRate = successRate
         self.requests = requests
     }
@@ -51,6 +54,7 @@ public struct WebPreset: Codable, JSONEncodable, Hashable {
         case mode
         case locked
         case preset
+        case rendering
         case successRate = "success_rate"
         case requests
     }
@@ -63,6 +67,7 @@ public struct WebPreset: Codable, JSONEncodable, Hashable {
         try container.encode(mode, forKey: .mode)
         try container.encode(locked, forKey: .locked)
         try container.encode(preset, forKey: .preset)
+        try container.encodeIfPresent(rendering, forKey: .rendering)
         try container.encode(successRate, forKey: .successRate)
         try container.encode(requests, forKey: .requests)
     }
