@@ -22,7 +22,7 @@ PRs here, request changes via the [roadmap](https://github.com/scrape-badger/roa
 ## 🚀 Install
 
 ```
-.package(url: "https://github.com/scrape-badger/scrapebadger-swift", from: "0.2.2")
+.package(url: "https://github.com/scrape-badger/scrapebadger-swift", from: "0.3.0")
 ```
 
 ## ⚡ Quick start
@@ -274,6 +274,9 @@ Class | Method | HTTP request | Description
 *GeminiAPI* | [**geminiMeasureABrandSVisibilityInAGeminiAnswerPost**](docs/GeminiAPI.md#geminimeasureabrandsvisibilityinageminianswerpost) | **POST** /v1/gemini/brand-visibility | Measure a brand&#39;s visibility in a Gemini answer (POST)
 *GitHubAPI* | [**githubGetProfile**](docs/GitHubAPI.md#githubgetprofile) | **GET** /v1/github/profiles/{username} | Get profile
 *GitHubAPI* | [**githubGetRepository**](docs/GitHubAPI.md#githubgetrepository) | **GET** /v1/github/repositories/{owner}/{repo} | Get repository
+*GoogleAPI* | [**googleFlightBookingOptions**](docs/GoogleAPI.md#googleflightbookingoptions) | **GET** /v1/google/flights/booking_options | Flight booking options
+*GoogleAPI* | [**googleGetAnAd**](docs/GoogleAPI.md#googlegetanad) | **GET** /v1/google/ads/creative | Get an ad
+*GoogleAPI* | [**googleGetAnAdvertiser**](docs/GoogleAPI.md#googlegetanadvertiser) | **GET** /v1/google/ads/advertiser | Get an advertiser
 *GoogleAPI* | [**googleGetAuthorCitationsPerYearChart**](docs/GoogleAPI.md#googlegetauthorcitationsperyearchart) | **GET** /v1/google/scholar/author/citation | Get author citations-per-year chart
 *GoogleAPI* | [**googleGetBusinessPosts**](docs/GoogleAPI.md#googlegetbusinessposts) | **GET** /v1/google/maps/posts | Get business posts
 *GoogleAPI* | [**googleGetCitationFormatsForAScholarPaper**](docs/GoogleAPI.md#googlegetcitationformatsforascholarpaper) | **GET** /v1/google/scholar/cite | Get citation formats for a Scholar paper
@@ -302,17 +305,21 @@ Class | Method | HTTP request | Description
 *GoogleAPI* | [**googlePatentDetails**](docs/GoogleAPI.md#googlepatentdetails) | **GET** /v1/google/patents/detail | Patent details
 *GoogleAPI* | [**googleRelatedTopicsQueries**](docs/GoogleAPI.md#googlerelatedtopicsqueries) | **GET** /v1/google/trends/related | Related topics &amp; queries
 *GoogleAPI* | [**googleResolve**](docs/GoogleAPI.md#googleresolve) | **POST** /v1/google/resolve | Resolve
+*GoogleAPI* | [**googleSearchAds**](docs/GoogleAPI.md#googlesearchads) | **GET** /v1/google/ads/search | Search ads
+*GoogleAPI* | [**googleSearchAdvertisers**](docs/GoogleAPI.md#googlesearchadvertisers) | **GET** /v1/google/ads/advertisers | Search advertisers
 *GoogleAPI* | [**googleSearchGoogleImages**](docs/GoogleAPI.md#googlesearchgoogleimages) | **GET** /v1/google/images/search | Search Google Images
 *GoogleAPI* | [**googleSearchGoogleJobs**](docs/GoogleAPI.md#googlesearchgooglejobs) | **GET** /v1/google/jobs/search | Search Google Jobs
 *GoogleAPI* | [**googleSearchGoogleMapsPlaces**](docs/GoogleAPI.md#googlesearchgooglemapsplaces) | **GET** /v1/google/maps/search | Search Google Maps places
 *GoogleAPI* | [**googleSearchGoogleNews**](docs/GoogleAPI.md#googlesearchgooglenews) | **GET** /v1/google/news/search | Search Google News
 *GoogleAPI* | [**googleSearchGoogleScholar**](docs/GoogleAPI.md#googlesearchgooglescholar) | **GET** /v1/google/scholar/search | Search Google Scholar
+*GoogleAPI* | [**googleSearchGoogleTrends**](docs/GoogleAPI.md#googlesearchgoogletrends) | **GET** /v1/google/trends/search | Search Google Trends
 *GoogleAPI* | [**googleSearchGoogleVideos**](docs/GoogleAPI.md#googlesearchgooglevideos) | **GET** /v1/google/videos/search | Search Google Videos
 *GoogleAPI* | [**googleSearchHotels**](docs/GoogleAPI.md#googlesearchhotels) | **GET** /v1/google/hotels/search | Search hotels
 *GoogleAPI* | [**googleSearchPatents**](docs/GoogleAPI.md#googlesearchpatents) | **GET** /v1/google/patents/search | Search patents
 *GoogleAPI* | [**googleSearchProducts**](docs/GoogleAPI.md#googlesearchproducts) | **GET** /v1/google/shopping/search | Search products
 *GoogleAPI* | [**googleSearchScholarAuthorProfiles**](docs/GoogleAPI.md#googlesearchscholarauthorprofiles) | **GET** /v1/google/scholar/profiles | Search Scholar author profiles
 *GoogleAPI* | [**googleTrendingNews**](docs/GoogleAPI.md#googletrendingnews) | **GET** /v1/google/news/trending | Trending news
+*GoogleAPI* | [**googleTrendingNow**](docs/GoogleAPI.md#googletrendingnow) | **GET** /v1/google/trends/trending-now | Trending now
 *GoogleAPI* | [**googleTrendingSearches**](docs/GoogleAPI.md#googletrendingsearches) | **GET** /v1/google/trends/trending | Trending searches
 *GoogleAPI* | [**googleTrendsTopicAutocomplete**](docs/GoogleAPI.md#googletrendstopicautocomplete) | **GET** /v1/google/trends/autocomplete | Trends topic autocomplete
 *GooglePlayAPI* | [**googlePlayBrowseACategory**](docs/GooglePlayAPI.md#googleplaybrowseacategory) | **GET** /v1/google-play/categories/{category_id} | Browse a category
@@ -587,19 +594,29 @@ Class | Method | HTTP request | Description
 *TwitterAPI* | [**twitterCreateStreamMonitor**](docs/TwitterAPI.md#twittercreatestreammonitor) | **POST** /v1/twitter/stream/monitors | Create stream monitor
 *TwitterAPI* | [**twitterDeleteFilterRule**](docs/TwitterAPI.md#twitterdeletefilterrule) | **DELETE** /v1/twitter/stream/filter-rules/{rule_id} | Delete filter rule
 *TwitterAPI* | [**twitterDeleteStreamMonitor**](docs/TwitterAPI.md#twitterdeletestreammonitor) | **DELETE** /v1/twitter/stream/monitors/{monitor_id} | Delete stream monitor
+*TwitterAPI* | [**twitterGetAboutThisAccount**](docs/TwitterAPI.md#twittergetaboutthisaccount) | **GET** /v1/twitter/users/{username}/about | Get about this account
 *TwitterAPI* | [**twitterGetArticleById**](docs/TwitterAPI.md#twittergetarticlebyid) | **GET** /v1/twitter/tweets/article/{article_id} | Get article by ID
 *TwitterAPI* | [**twitterGetBroadcastDetails**](docs/TwitterAPI.md#twittergetbroadcastdetails) | **GET** /v1/twitter/spaces/broadcast/{broadcast_id} | Get broadcast details
 *TwitterAPI* | [**twitterGetCommunityDetails**](docs/TwitterAPI.md#twittergetcommunitydetails) | **GET** /v1/twitter/communities/{community_id} | Get community details
+*TwitterAPI* | [**twitterGetCommunityMembers**](docs/TwitterAPI.md#twittergetcommunitymembers) | **GET** /v1/twitter/communities/{community_id}/members | Get community members
+*TwitterAPI* | [**twitterGetCommunityModerators**](docs/TwitterAPI.md#twittergetcommunitymoderators) | **GET** /v1/twitter/communities/{community_id}/moderators | Get community moderators
 *TwitterAPI* | [**twitterGetCommunityNotes**](docs/TwitterAPI.md#twittergetcommunitynotes) | **GET** /v1/twitter/tweets/tweet/{tweet_id}/community_notes | Get community notes
 *TwitterAPI* | [**twitterGetCommunityTweets**](docs/TwitterAPI.md#twittergetcommunitytweets) | **GET** /v1/twitter/communities/{community_id}/tweets | Get community tweets
 *TwitterAPI* | [**twitterGetFilterRule**](docs/TwitterAPI.md#twittergetfilterrule) | **GET** /v1/twitter/stream/filter-rules/{rule_id} | Get filter rule
 *TwitterAPI* | [**twitterGetFilterRulePerPollRates**](docs/TwitterAPI.md#twittergetfilterruleperpollrates) | **GET** /v1/twitter/stream/filter-rules-pricing | Get filter rule per-poll rates
+*TwitterAPI* | [**twitterGetFollowerIds**](docs/TwitterAPI.md#twittergetfollowerids) | **GET** /v1/twitter/users/{username}/follower_ids | Get follower ids
+*TwitterAPI* | [**twitterGetFollowingIds**](docs/TwitterAPI.md#twittergetfollowingids) | **GET** /v1/twitter/users/{username}/following_ids | Get following ids
+*TwitterAPI* | [**twitterGetLatestFollowers**](docs/TwitterAPI.md#twittergetlatestfollowers) | **GET** /v1/twitter/users/{username}/latest_followers | Get latest followers
+*TwitterAPI* | [**twitterGetLatestFollowing**](docs/TwitterAPI.md#twittergetlatestfollowing) | **GET** /v1/twitter/users/{username}/latest_following | Get latest following
 *TwitterAPI* | [**twitterGetListDetails**](docs/TwitterAPI.md#twittergetlistdetails) | **GET** /v1/twitter/lists/{list_id}/detail | Get list details
+*TwitterAPI* | [**twitterGetListMembers**](docs/TwitterAPI.md#twittergetlistmembers) | **GET** /v1/twitter/lists/{list_id}/members | Get list members
+*TwitterAPI* | [**twitterGetListSubscribers**](docs/TwitterAPI.md#twittergetlistsubscribers) | **GET** /v1/twitter/lists/{list_id}/subscribers | Get list subscribers
 *TwitterAPI* | [**twitterGetListTweets**](docs/TwitterAPI.md#twittergetlisttweets) | **GET** /v1/twitter/lists/{list_id}/tweets | Get list tweets
 *TwitterAPI* | [**twitterGetPlaceDetails**](docs/TwitterAPI.md#twittergetplacedetails) | **GET** /v1/twitter/geo/places/{place_id} | Get place details
 *TwitterAPI* | [**twitterGetSimilarTweets**](docs/TwitterAPI.md#twittergetsimilartweets) | **GET** /v1/twitter/tweets/tweet/{tweet_id}/similar | Get similar tweets
 *TwitterAPI* | [**twitterGetSpaceDetails**](docs/TwitterAPI.md#twittergetspacedetails) | **GET** /v1/twitter/spaces/{space_id} | Get Space details
 *TwitterAPI* | [**twitterGetStreamMonitor**](docs/TwitterAPI.md#twittergetstreammonitor) | **GET** /v1/twitter/stream/monitors/{monitor_id} | Get stream monitor
+*TwitterAPI* | [**twitterGetTrendLocations**](docs/TwitterAPI.md#twittergettrendlocations) | **GET** /v1/twitter/trends/locations | Get trend locations
 *TwitterAPI* | [**twitterGetTrendingTopics**](docs/TwitterAPI.md#twittergettrendingtopics) | **GET** /v1/twitter/trends/ | Get trending topics
 *TwitterAPI* | [**twitterGetTrendsByLocation**](docs/TwitterAPI.md#twittergettrendsbylocation) | **GET** /v1/twitter/trends/place/{woeid} | Get trends by location
 *TwitterAPI* | [**twitterGetTweetDetails**](docs/TwitterAPI.md#twittergettweetdetails) | **GET** /v1/twitter/tweets/tweet/{tweet_id} | Get tweet details
@@ -614,9 +631,11 @@ Class | Method | HTTP request | Description
 *TwitterAPI* | [**twitterGetUserByUsername**](docs/TwitterAPI.md#twittergetuserbyusername) | **GET** /v1/twitter/users/{username}/by_username | Get user by username
 *TwitterAPI* | [**twitterGetUserFollowers**](docs/TwitterAPI.md#twittergetuserfollowers) | **GET** /v1/twitter/users/{username}/followers | Get user followers
 *TwitterAPI* | [**twitterGetUserFollowing**](docs/TwitterAPI.md#twittergetuserfollowing) | **GET** /v1/twitter/users/{username}/followings | Get user following
+*TwitterAPI* | [**twitterGetUserHighlights**](docs/TwitterAPI.md#twittergetuserhighlights) | **GET** /v1/twitter/users/{user_id}/highlights | Get user highlights
 *TwitterAPI* | [**twitterGetUserMentions**](docs/TwitterAPI.md#twittergetusermentions) | **GET** /v1/twitter/users/{username}/mentions | Get user mentions
 *TwitterAPI* | [**twitterGetUserSubscriptions**](docs/TwitterAPI.md#twittergetusersubscriptions) | **GET** /v1/twitter/users/{user_id}/subscriptions | Get user subscriptions
 *TwitterAPI* | [**twitterGetUserTweets**](docs/TwitterAPI.md#twittergetusertweets) | **GET** /v1/twitter/users/{username}/latest_tweets | Get user tweets
+*TwitterAPI* | [**twitterGetVerifiedFollowers**](docs/TwitterAPI.md#twittergetverifiedfollowers) | **GET** /v1/twitter/users/{user_id}/verified_followers | Get verified followers
 *TwitterAPI* | [**twitterListBillingLogs**](docs/TwitterAPI.md#twitterlistbillinglogs) | **GET** /v1/twitter/stream/billing-logs | List billing logs
 *TwitterAPI* | [**twitterListDeliveryLogsForAFilterRule**](docs/TwitterAPI.md#twitterlistdeliverylogsforafilterrule) | **GET** /v1/twitter/stream/filter-rules/{rule_id}/logs | List delivery logs for a filter rule
 *TwitterAPI* | [**twitterListFilterRules**](docs/TwitterAPI.md#twitterlistfilterrules) | **GET** /v1/twitter/stream/filter-rules | List filter rules
@@ -626,8 +645,10 @@ Class | Method | HTTP request | Description
 *TwitterAPI* | [**twitterRemoveWebhookFromMonitor**](docs/TwitterAPI.md#twitterremovewebhookfrommonitor) | **DELETE** /v1/twitter/stream/webhooks/{webhook_id} | Remove webhook from monitor
 *TwitterAPI* | [**twitterSearchCommunities**](docs/TwitterAPI.md#twittersearchcommunities) | **GET** /v1/twitter/communities/search | Search communities
 *TwitterAPI* | [**twitterSearchListTweets**](docs/TwitterAPI.md#twittersearchlisttweets) | **GET** /v1/twitter/lists/{list_id}/search_tweets | Search list tweets
+*TwitterAPI* | [**twitterSearchLists**](docs/TwitterAPI.md#twittersearchlists) | **GET** /v1/twitter/lists/search | Search lists
 *TwitterAPI* | [**twitterSearchPlaces**](docs/TwitterAPI.md#twittersearchplaces) | **GET** /v1/twitter/geo/search | Search places
 *TwitterAPI* | [**twitterSearchTweetsAcrossCommunities**](docs/TwitterAPI.md#twittersearchtweetsacrosscommunities) | **GET** /v1/twitter/communities/search_tweets | Search tweets across communities
+*TwitterAPI* | [**twitterSearchTweetsInACommunity**](docs/TwitterAPI.md#twittersearchtweetsinacommunity) | **GET** /v1/twitter/communities/{community_id}/search_tweets | Search tweets in a community
 *TwitterAPI* | [**twitterSearchUsers**](docs/TwitterAPI.md#twittersearchusers) | **GET** /v1/twitter/users/search_users | Search users
 *TwitterAPI* | [**twitterTestWebhookDelivery**](docs/TwitterAPI.md#twittertestwebhookdelivery) | **POST** /v1/twitter/stream/webhooks/test | Test webhook delivery
 *TwitterAPI* | [**twitterTwitterScraperHealthCheck**](docs/TwitterAPI.md#twittertwitterscraperhealthcheck) | **GET** /v1/twitter/health | Twitter scraper health check
