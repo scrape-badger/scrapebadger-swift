@@ -36,6 +36,17 @@ public struct WebScrapeRequest: Codable, JSONEncodable, Hashable {
         case markdown = "markdown"
         case text = "text"
     }
+    public enum WaitUntil: String, Codable, CaseIterable {
+        case commit = "commit"
+        case domcontentloaded = "domcontentloaded"
+        case load = "load"
+        case networkidle = "networkidle"
+    }
+    public enum Preset: String, Codable, CaseIterable {
+        case auto = "auto"
+        case prefer = "prefer"
+        case off = "off"
+    }
     /** The URL to scrape. Must be a valid HTTP or HTTPS URL. */
     public var url: String
     /** HTTP method. POST/PUT/PATCH require request_body. Default: GET. */
@@ -52,7 +63,7 @@ public struct WebScrapeRequest: Codable, JSONEncodable, Hashable {
     public var engine: Engine?
     /** Output format for the scraped content. Default: html. */
     public var format: Format?
-    /** Force JavaScript rendering. Default: false. */
+    /** Render the page in a browser. Default: false. */
     public var renderJs: Bool? = false
     /** CSS selector or XPath to wait for before extracting. */
     public var waitFor: String?
@@ -68,7 +79,7 @@ public struct WebScrapeRequest: Codable, JSONEncodable, Hashable {
     public var retryCount: Int64?
     /** Auto-retry on blocking page detection. Default: true. */
     public var retryOnBlock: Bool? = true
-    /** ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A per-host override that pins a country takes precedence. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries */
+    /** ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A host whose preset enforces a country keeps it; the response's preset.used.country is the country used. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries */
     public var country: String?
     /** Additional HTTP headers for the target request. */
     public var customHeaders: [String: String]?
@@ -86,8 +97,16 @@ public struct WebScrapeRequest: Codable, JSONEncodable, Hashable {
     public var aiExtract: Bool? = false
     /** Natural language instruction for AI extraction. */
     public var aiPrompt: String?
+    /** Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded. */
+    public var waitUntil: WaitUntil?
+    /** false returns the target's first answer (a 301 or 302 with its Location header) instead of following it. It is always an HTTP fetch, so it cannot be combined with render_js or other browser options. Default: true. */
+    public var followRedirects: Bool? = true
+    /** false returns whatever the target answered, including a page that looks blocked or empty, as a normal billed result. Use it for a site whose real pages are mistaken for a block. Default: true. */
+    public var blockDetection: Bool? = true
+    /** How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto. */
+    public var preset: Preset? = .auto
 
-    public init(url: String, method: Method? = nil, requestBody: String? = nil, contentType: String? = nil, proxyTier: ProxyTier? = nil, evalJs: String? = nil, engine: Engine? = nil, format: Format? = nil, renderJs: Bool? = false, waitFor: String? = nil, waitTimeout: Int64? = nil, waitAfterLoad: Int64? = nil, jsScenario: [[String: AnyCodable]]? = nil, sessionId: String? = nil, retryCount: Int64? = nil, retryOnBlock: Bool? = true, country: String? = nil, customHeaders: [String: String]? = nil, screenshot: Bool? = false, video: Bool? = false, antiBot: Bool? = false, escalate: Bool? = false, maxCost: Int64? = nil, aiExtract: Bool? = false, aiPrompt: String? = nil) {
+    public init(url: String, method: Method? = nil, requestBody: String? = nil, contentType: String? = nil, proxyTier: ProxyTier? = nil, evalJs: String? = nil, engine: Engine? = nil, format: Format? = nil, renderJs: Bool? = false, waitFor: String? = nil, waitTimeout: Int64? = nil, waitAfterLoad: Int64? = nil, jsScenario: [[String: AnyCodable]]? = nil, sessionId: String? = nil, retryCount: Int64? = nil, retryOnBlock: Bool? = true, country: String? = nil, customHeaders: [String: String]? = nil, screenshot: Bool? = false, video: Bool? = false, antiBot: Bool? = false, escalate: Bool? = false, maxCost: Int64? = nil, aiExtract: Bool? = false, aiPrompt: String? = nil, waitUntil: WaitUntil? = nil, followRedirects: Bool? = true, blockDetection: Bool? = true, preset: Preset? = .auto) {
         self.url = url
         self.method = method
         self.requestBody = requestBody
@@ -113,6 +132,10 @@ public struct WebScrapeRequest: Codable, JSONEncodable, Hashable {
         self.maxCost = maxCost
         self.aiExtract = aiExtract
         self.aiPrompt = aiPrompt
+        self.waitUntil = waitUntil
+        self.followRedirects = followRedirects
+        self.blockDetection = blockDetection
+        self.preset = preset
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -141,6 +164,10 @@ public struct WebScrapeRequest: Codable, JSONEncodable, Hashable {
         case maxCost = "max_cost"
         case aiExtract = "ai_extract"
         case aiPrompt = "ai_prompt"
+        case waitUntil = "wait_until"
+        case followRedirects = "follow_redirects"
+        case blockDetection = "block_detection"
+        case preset
     }
 
     // Encodable protocol methods
@@ -172,6 +199,10 @@ public struct WebScrapeRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(maxCost, forKey: .maxCost)
         try container.encodeIfPresent(aiExtract, forKey: .aiExtract)
         try container.encodeIfPresent(aiPrompt, forKey: .aiPrompt)
+        try container.encodeIfPresent(waitUntil, forKey: .waitUntil)
+        try container.encodeIfPresent(followRedirects, forKey: .followRedirects)
+        try container.encodeIfPresent(blockDetection, forKey: .blockDetection)
+        try container.encodeIfPresent(preset, forKey: .preset)
     }
 }
 

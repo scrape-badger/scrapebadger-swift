@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**webDetectAntiBotAndCaptchaSystems**](WebAPI.md#webdetectantibotandcaptchasystems) | **POST** /v1/web/detect | Detect anti-bot and CAPTCHA systems
 [**webExtractStructuredData**](WebAPI.md#webextractstructureddata) | **POST** /v1/web/extract | Extract structured data
+[**webGetAHostSPreset**](WebAPI.md#webgetahostspreset) | **GET** /v1/web/presets/{host} | Get a host&#39;s preset
 [**webPollAnAutoUnblockDiscoveryJob**](WebAPI.md#webpollanautounblockdiscoveryjob) | **GET** /v1/web/unblock/{job_id} | Poll an auto-unblock discovery job
 [**webScrapeAUrl**](WebAPI.md#webscrapeaurl) | **POST** /v1/web/scrape | Scrape a URL
 [**webTakeAScreenshot**](WebAPI.md#webtakeascreenshot) | **POST** /v1/web/screenshot | Take a screenshot
@@ -141,6 +142,56 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **webGetAHostSPreset**
+```swift
+    open class func webGetAHostSPreset(host: String, completion: @escaping (_ data: WebPreset?, _ error: Error?) -> Void)
+```
+
+Get a host's preset
+
+The engine, proxy tier and country we recommend for a host, what a request with them costs, and which settings are enforced there. Free: it fetches nothing.  A host without a preset answers 200 with ``mode: none``.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ScrapeBadger
+
+let host = "host_example" // String | Hostname, e.g. www.example.com.
+
+// Get a host's preset
+WebAPI.webGetAHostSPreset(host: host) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **host** | **String** | Hostname, e.g. www.example.com. | 
+
+### Return type
+
+[**WebPreset**](WebPreset.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **webPollAnAutoUnblockDiscoveryJob**
 ```swift
     open class func webPollAnAutoUnblockDiscoveryJob(jobId: String, completion: @escaping (_ data: AnyCodable?, _ error: Error?) -> Void)
@@ -198,14 +249,14 @@ Name | Type | Description  | Notes
 
 Scrape a URL
 
-Scrape a URL and return its content.  Callers pick their own request parameters (engine, proxy tier, country, JS rendering, …). When a host has a per-origin override, its access settings (engine chain, proxy tier/type/country, warm-up, injected headers) are used instead of the caller's, and the response's ``X-Proxy-Tier-Effective`` header names the tier billed; output settings (``render_js``, ``wait_for``, ``js_scenario``, ``format``, …) stay the caller's. A blocked target returns 422 ``blocking_page_detected`` at once, with ``block_kind``, ``vendor`` and, for a CAPTCHA wall, the gating ``captcha``. Repeated blocks on a host with no override start a background search for a working configuration, reported as ``unblock`` / ``X-Unblock`` (``discovering`` | ``cooldown`` | ``none``); once found it applies to later requests automatically.  The same request failing again and again can return 429 with Retry-After. Other URLs and changed request options (including credentials) are not affected, and validation errors do not count.  A plain ``google.com/search`` URL is answered by the Google Search API: same request shape, same response shape, billed at what it actually cost.
+Scrape a URL and return its content.  Some hosts have a preset: the engine, proxy tier and country that work best there. A parameter you set yourself wins over a recommended preset; an enforced preset always applies. ``preset`` in the request changes this (``auto`` | ``prefer`` | ``off``), and ``preset`` in the response says what was used, which of your parameters were ignored, and what we recommend. With ``raw_content`` the same is in the ``X-Preset-*`` headers.  The URL is fetched as you send it. ``requested_url``, ``initial_status_code`` and ``redirects`` report the redirects that were followed.  A blocked target returns 422 ``blocking_page_detected`` at once, with ``block_kind``, ``vendor`` and, for a CAPTCHA wall, the gating ``captcha``. Repeated blocks on a host with no preset start a background search for a working configuration, reported as ``unblock`` / ``X-Unblock`` (``discovering`` | ``cooldown`` | ``none``); once found it applies to later requests automatically.  The same request failing again and again can return 429 with Retry-After. Other URLs and changed request options (including credentials) are not affected, and validation errors do not count.  A plain ``google.com/search`` URL is answered by the Google Search API: same request shape, same response shape, billed at what it actually cost.
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ScrapeBadger
 
-let webScrapeRequest = WebScrapeRequest(url: "url_example", method: "method_example", requestBody: "requestBody_example", contentType: "contentType_example", proxyTier: "proxyTier_example", evalJs: "evalJs_example", engine: "engine_example", format: "format_example", renderJs: false, waitFor: "waitFor_example", waitTimeout: 123, waitAfterLoad: 123, jsScenario: ["TODO"], sessionId: "sessionId_example", retryCount: 123, retryOnBlock: false, country: "country_example", customHeaders: "TODO", screenshot: false, video: false, antiBot: false, escalate: false, maxCost: 123, aiExtract: false, aiPrompt: "aiPrompt_example") // WebScrapeRequest | 
+let webScrapeRequest = WebScrapeRequest(url: "url_example", method: "method_example", requestBody: "requestBody_example", contentType: "contentType_example", proxyTier: "proxyTier_example", evalJs: "evalJs_example", engine: "engine_example", format: "format_example", renderJs: false, waitFor: "waitFor_example", waitTimeout: 123, waitAfterLoad: 123, jsScenario: ["TODO"], sessionId: "sessionId_example", retryCount: 123, retryOnBlock: false, country: "country_example", customHeaders: "TODO", screenshot: false, video: false, antiBot: false, escalate: false, maxCost: 123, aiExtract: false, aiPrompt: "aiPrompt_example", waitUntil: "waitUntil_example", followRedirects: false, blockDetection: false, preset: "preset_example") // WebScrapeRequest | 
 let prefer = "prefer_example" // String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional)
 let xCallbackURL = "xCallbackURL_example" // String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional)
 let idempotencyKey = "idempotencyKey_example" // String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional)

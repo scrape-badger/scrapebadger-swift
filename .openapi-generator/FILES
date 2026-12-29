@@ -243,6 +243,8 @@ ScrapeBadger/Classes/OpenAPIs/Models/VintedStatus.swift
 ScrapeBadger/Classes/OpenAPIs/Models/VintedUserProfile.swift
 ScrapeBadger/Classes/OpenAPIs/Models/VintedUserSummary.swift
 ScrapeBadger/Classes/OpenAPIs/Models/WebDetectRequest.swift
+ScrapeBadger/Classes/OpenAPIs/Models/WebPreset.swift
+ScrapeBadger/Classes/OpenAPIs/Models/WebPresetSettings.swift
 ScrapeBadger/Classes/OpenAPIs/Models/WebScrapeRequest.swift
 ScrapeBadger/Classes/OpenAPIs/Models/WebhookCreate.swift
 ScrapeBadger/Classes/OpenAPIs/Models/WebhookDeliveries.swift
@@ -493,6 +495,8 @@ docs/WallapopAPI.md
 docs/WalmartAPI.md
 docs/WebAPI.md
 docs/WebDetectRequest.md
+docs/WebPreset.md
+docs/WebPresetSettings.md
 docs/WebScrapeRequest.md
 docs/WebhookCreate.md
 docs/WebhookDeliveries.md
